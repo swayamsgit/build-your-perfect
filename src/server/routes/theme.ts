@@ -4,7 +4,7 @@ import { DEFAULT, nearestPreset, sanitize } from '../../shared/theme';
 
 export const theme = new Hono();
 
-const MODELS = ['gemini-2.5-flash-lite', 'gemini-2.0-flash'];
+const MODELS = ['gemini-3.5-flash-lite', 'gemini-3.5-flash'];
 const DAILY = 6;
 const BLOCK = /(nazi|hitler|swastika|porn|nsfw|sex|nude|rape|kill yourself|slur|n[i1]gg|fag)/i;
 
@@ -51,7 +51,7 @@ theme.post('/generate', async (c) => {
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: SYS }] },
           contents: [{ role: 'user', parts: [{ text: `Theme idea: ${prompt}` }] }],
-          generationConfig: { responseMimeType: 'application/json', temperature: 0.9, maxOutputTokens: 1500 },
+          generationConfig: { responseMimeType: 'application/json', temperature: 0.9, maxOutputTokens: 4000 },
           safetySettings: ['HARM_CATEGORY_HARASSMENT', 'HARM_CATEGORY_HATE_SPEECH', 'HARM_CATEGORY_SEXUALLY_EXPLICIT', 'HARM_CATEGORY_DANGEROUS_CONTENT'].map((category) => ({ category, threshold: 'BLOCK_LOW_AND_ABOVE' })),
         }),
       });
