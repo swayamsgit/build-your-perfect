@@ -54,7 +54,9 @@ Item photos are from Wikimedia Commons under their open licenses (CC0, public do
 - band-accordion: [Blind accordion player.jpg](https://commons.wikimedia.org/wiki/File:Blind_accordion_player.jpg) by Tomascastelazo, CC BY-SA 3.0
 - band-banjo-player: [1870s Tree of Life Banjo at American Banjo Museum.jpg](https://commons.wikimedia.org/wiki/File:1870s_Tree_of_Life_Banjo_at_American_Banjo_Museum.jpg) by Jacqke, CC BY-SA 4.0
 - band-lead-guitarist: [Guitarra eléctrica.JPG](https://commons.wikimedia.org/wiki/File:Guitarra_el%C3%A9ctrica.JPG) by Rjcastillo, CC BY-SA 3.0
+- band-powerhouse-vocalist: [Rocknroll singer amk.jpg](https://commons.wikimedia.org/wiki/File:Rocknroll_singer_amk.jpg) by user:AngMoKio, CC BY-SA 2.5
 - band-saxophonist: [A Saxophone.jpg](https://commons.wikimedia.org/wiki/File:A_Saxophone.jpg) by Sally V, CC BY-SA 4.0
+- band-sound-engineer: [Audio mixer close up.jpg](https://commons.wikimedia.org/wiki/File:Audio_mixer_close_up.jpg) by Lchader, CC BY-SA 4.0
 - band-synth-wizard: [Electronic Dream Plant Wasp Synthesizer.jpg](https://commons.wikimedia.org/wiki/File:Electronic_Dream_Plant_Wasp_Synthesizer.jpg) by R.Bartz, CC BY-SA 2.5
 - band-tight-drummer: [A drum kit made by Mapex Drums - Cacon Photos- Copyleft - Creative Commons 06.jpg](https://commons.wikimedia.org/wiki/File:A_drum_kit_made_by_Mapex_Drums_-_Cacon_Photos-_Copyleft_-_Creative_Commons_06.jpg) by Mostafameraji, CC BY 4.0
 - band-trumpet: [Trompette - corps.JPG](https://commons.wikimedia.org/wiki/File:Trompette_-_corps.JPG) by Eusebius, CC BY 3.0
@@ -109,6 +111,14 @@ Item photos are from Wikimedia Commons under their open licenses (CC0, public do
 - dessert-vanilla-ice-cream: [Crumble and ice cream at Black Horse Inn, Nuthurst, West Sussex, England.jpg](https://commons.wikimedia.org/wiki/File:Crumble_and_ice_cream_at_Black_Horse_Inn,_Nuthurst,_West_Sussex,_England.jpg) by Acabashi, CC BY-SA 4.0
 - dessert-waffle: [Waffle, Baytree Waffle House, Remerton.jpg](https://commons.wikimedia.org/wiki/File:Waffle,_Baytree_Waffle_House,_Remerton.jpg) by Michael Rivera, CC BY-SA 4.0
 - dessert-warm-apple-pie: [Apple cake with vanilla ice cream 2.jpg](https://commons.wikimedia.org/wiki/File:Apple_cake_with_vanilla_ice_cream_2.jpg) by W.carter, CC0
+- house-balcony-with-sunset-view: [Luzern balcony sunset.jpg](https://commons.wikimedia.org/wiki/File:Luzern_balcony_sunset.jpg) by Sutski123, CC BY-SA 4.0
+- house-disco-basement: [Disco ball in home.jpg](https://commons.wikimedia.org/wiki/File:Disco_ball_in_home.jpg) by Santeri Viinamäki, CC BY-SA 4.0
+- house-fireplace-nook: [Fireplace-RM.jpg](https://commons.wikimedia.org/wiki/File:Fireplace-RM.jpg) by Ryan Mahle from Sherman Oaks, CA, USA, CC BY 2.0
+- house-home-cinema: [Dedicated home theater.jpg](https://commons.wikimedia.org/wiki/File:Dedicated_home_theater.jpg) by Geoff Sloan, CC BY 2.0
+- house-library-with-ladder: [Library ladder (40569782281).jpg](https://commons.wikimedia.org/wiki/File:Library_ladder_(40569782281).jpg) by Thomas Quine, CC BY 2.0
+- house-moat: [Osaka Castle Outer Moat and Osaka Business Park, November 2016.jpg](https://commons.wikimedia.org/wiki/File:Osaka_Castle_Outer_Moat_and_Osaka_Business_Park,_November_2016.jpg) by Martin Falbisoner, CC BY-SA 4.0
+- house-rooftop-infinity-pool: [Infinity Edge Pool, Mauritius.JPG](https://commons.wikimedia.org/wiki/File:Infinity_Edge_Pool,_Mauritius.JPG) by Martin Falbisoner, CC BY-SA 4.0
+- house-treehouse-office: [Treehouse at Balaclava School.jpg](https://commons.wikimedia.org/wiki/File:Treehouse_at_Balaclava_School.jpg) by Batcsg1, CC BY 4.0
 - island-coconut-peeler: [Coconuts - single and cracked open.jpg](https://commons.wikimedia.org/wiki/File:Coconuts_-_single_and_cracked_open.jpg) by Ivar Leidus, CC BY-SA 4.0
 - island-fishing-line: [Fishing reel 2025 G1.jpg](https://commons.wikimedia.org/wiki/File:Fishing_reel_2025_G1.jpg) by George Chernilevsky, CC BY 4.0
 - island-phone-no-signal: [Smartphone display screen.jpg](https://commons.wikimedia.org/wiki/File:Smartphone_display_screen.jpg) by Skitterphoto, CC0
@@ -169,6 +179,9 @@ Edited, Public domain
 - pizza-roasted-garlic: [Roasted garlic toast.jpg](https://commons.wikimedia.org/wiki/File:Roasted_garlic_toast.jpg) by Fumikas Sagisavas, CC0
 - pizza-san-marzano-sauce: [Fresh Tomato Sauce (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Fresh_Tomato_Sauce_(Unsplash).jpg) by Dennis Klein klein2, CC0
 - pizza-sweetcorn: [VegCorn.jpg](https://commons.wikimedia.org/wiki/File:VegCorn.jpg) by The original Uploader was wstoakLL at English Wikipedia, Public domain
+- trip-maldives-overwater-villa: [Rock breakwater and overwater bungalows on a white beach, Maldives (DSC05427).jpg](https://commons.wikimedia.org/wiki/File:Rock_breakwater_and_overwater_bungalows_on_a_white_beach,_Maldives_(DSC05427).jpg) by Tetiana Stepanets, CC BY-SA 4.0
+- trip-paris-in-spring: [Paris - The Eiffel Tower in spring - 2307.jpg](https://commons.wikimedia.org/wiki/File:Paris_-_The_Eiffel_Tower_in_spring_-_2307.jpg) by Jorge Royan, CC BY-SA 3.0
+- trip-swiss-alps-cabin: [Champéry Principal Street Valais Alps of Switzerland.jpg](https://commons.wikimedia.org/wiki/File:Champ%C3%A9ry_Principal_Street_Valais_Alps_of_Switzerland.jpg) by Snapshots Of  The Past, CC BY-SA 2.0
 - wardrobe-cargo-shorts: [Cargo shorts.jpg](https://commons.wikimedia.org/wiki/File:Cargo_shorts.jpg) by Punker1999, CC0
 - wardrobe-comfy-white-sneakers: [Converse Jack Purcell sneakers on white canvas.jpg](https://commons.wikimedia.org/wiki/File:Converse_Jack_Purcell_sneakers_on_white_canvas.jpg) by Mizael Contreras, CC BY-SA 4.0
 - wardrobe-flip-flops: [Flip Flops on feet.jpg](https://commons.wikimedia.org/wiki/File:Flip_Flops_on_feet.jpg) by Dandro08, CC BY-SA 4.0
