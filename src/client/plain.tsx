@@ -3,7 +3,7 @@ import { tierOf, MODES, type Item, type Mode } from '../shared/modes';
 import { BUDGET, MAX_PICKS, ROUNDS, dailyModeFor, emojiLine, grade, seatLeft, seatScore, seatSpent, todayKey, type Seat } from '../shared/engine';
 import type { InitResponse } from '../shared/api';
 import { postComment } from './api';
-import { reduce, TICK, type G } from './logic';
+import { reduce, TICK, type G, type Remote } from './logic';
 import { cssVars, Count, PurseChip, type Meta } from './ui';
 
 export type UiMode = 'fight' | 'plain';
@@ -22,14 +22,16 @@ const Slots = ({ seat, label, me }: { seat: Seat; label: string; me?: boolean })
   </div>
 );
 
-export const PlainPlay = ({ start, onDone, label }: { start: G; onDone: (g: G) => void; label: string }) => {
-  const [g, dispatch] = useReducer(reduce, start);
+export const PlainPlay = ({ start, onDone, label, remote }: { start: G; onDone: (g: G) => void; label: string; remote?: Remote }) => {
+  const [lg, ldispatch] = useReducer(reduce, start);
+  const g = remote ? start : lg;
+  const dispatch = remote ? remote.dispatch : ldispatch;
   const [hit, setHit] = useState<'you' | 'rival' | null>(null);
   const doneRef = useRef(false);
   const item = g.setup.items[g.round] as Item;
 
   useEffect(() => {
-    if (g.phase !== 'bidding') return;
+    if (remote || g.phase !== 'bidding') return;
     if (g.turn !== 'rival') return;
     const id = setTimeout(() => dispatch({ t: 'rival' }), g.holder === null ? 1000 : TICK);
     return () => clearTimeout(id);
@@ -44,6 +46,7 @@ export const PlainPlay = ({ start, onDone, label }: { start: G; onDone: (g: G) =
       setHit(g.outcome.who);
       setTimeout(() => setHit(null), 600);
     }
+    if (remote) return;
     const id = setTimeout(() => dispatch({ t: 'next' }), 1700);
     return () => clearTimeout(id);
   }, [g.phase, g.round, g.outcome]);
@@ -146,7 +149,7 @@ export const PlainPlay = ({ start, onDone, label }: { start: G; onDone: (g: G) =
         ) : (
           <div className="prow"><span className="wait">{g.phase === 'sold' ? '…' : full ? 'Hand full' : broke ? 'Broke' : g.rival.name.split(' ').pop() + ' is thinking…'}</span></div>
         )}
-        <small>{label}</small>
+        <small>{remote ? (remote.away ? 'Opponent looks away… their turns auto-fold' : g.turn === 'you' && g.phase === 'bidding' ? `Your move · ${remote.left}s` : g.phase === 'sold' ? 'Next lot coming…' : `Their move · ${remote.left}s`) : label}</small>
       </div>
     </div>
   );
@@ -227,7 +230,7 @@ export const PlainResults = ({ g, meta, onHome, onAgain }: { g: G; meta: Meta; o
   );
 };
 
-export const PlainHome = ({ init, onDaily, onPractice, ui, setUi }: { init: InitResponse | null; onDaily: () => void; onPractice: (m: Mode) => void; ui: UiMode; setUi: (u: UiMode) => void }) => {
+export const PlainHome = ({ init, onDaily, onPractice, onVersus, ui, setUi }: { init: InitResponse | null; onDaily: () => void; onPractice: (m: Mode) => void; onVersus: () => void; ui: UiMode; setUi: (u: UiMode) => void }) => {
   const date = init?.date ?? todayKey();
   const mode = dailyModeFor(date);
   const rv = init?.rival;
@@ -250,6 +253,7 @@ export const PlainHome = ({ init, onDaily, onPractice, ui, setUi }: { init: Init
           <div className="vs">VS <i>{rv ? `${rv.emoji} ${rv.name}` : '…'}</i>{rv?.kind === 'ghost' ? 'a real redditor' : 'bot'}</div>
         </div>
         <button className="cta" onClick={onDaily}>{init?.played ? 'See today’s result' : 'Play today’s draft'}</button>
+        <button className="cta alt" onClick={onVersus}>Versus: friend or human</button>
         <div className="rules">
           <div><b>$20</b>to spend</div>
           <div><b>8</b>items drop</div>

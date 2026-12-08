@@ -6,6 +6,10 @@ Made with Devvit Web (React, Express, Redis) for the Reddit Game of the Day hack
 
 There is also a Plain mode, a flat sticker-style version of the same bidding game, switchable from the home screen.
 
+## Versus (multiplayer)
+
+Tap Versus on the home screen to play a real person in the same live bidding war. Play a friend gives you a four letter room code to share, your friend taps Join with code. Find a random human drops you in a queue and pairs you with the next person who shows up, falling back to a bot after 20 seconds. Both players get the same eight lots, bids alternate with a 20 second turn clock, and the match state lives on the server in Redis. Run out the clock or leave and the lot goes to the other side.
+
 ## The fight
 
 The auction is staged as a boxing match. Mr. Gavel is the ref, your rival is across the ring, and every bid is a punch. When someone quits, the towel flies, the loser hits the canvas and a card slams in showing what was just won. Each rival has their own mouth: Hype Kyle screams, Gran Doris heckles, The Sniper says almost nothing, Tightwad Tom checks with his wife.

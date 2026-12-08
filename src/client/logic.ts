@@ -142,3 +142,5 @@ export const initGame = (mode: Mode, seed: number, daily: boolean, date: string,
   return startRound(base, 0);
 };
 
+
+export type Remote = { dispatch: (a: Act) => void; left: number; away: boolean };

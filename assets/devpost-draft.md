@@ -35,3 +35,5 @@ Devvit Web, React, TypeScript, Express, Redis, SVG, WebAudio
 - Video: (under 1 min, optional)
 
 There's also a plain sticker-style mode of the same bidding game, one tap away on the home screen.
+
+There's also a Versus mode for a real opponent. Tap Play a friend, send them the four letter room code, and you're in the same live bidding war with the same eight lots and a turn clock. Or tap Find a random human and it pairs you with whoever else is in the queue, with a bot standing in if nobody shows.

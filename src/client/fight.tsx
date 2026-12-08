@@ -6,7 +6,7 @@ import { BUDGET, MAX_PICKS, ROUNDS, dailyModeFor, emojiLine, grade, hashStr, sea
 import type { InitResponse } from '../shared/api';
 import { postComment } from './api';
 import type { UiMode } from './plain';
-import { reduce, TICK, type G } from './logic';
+import { reduce, TICK, type G, type Remote } from './logic';
 import { Count, type Meta, PurseChip } from './ui';
 import { bust, CAST, glove, type CastId, type Mood } from './cast';
 import { sfx } from './sfx';
@@ -141,8 +141,10 @@ const Arena = () => (
 
 /* ---------------------------------------------------------------- play */
 
-export const FightPlay = ({ start, onDone, label }: { start: G; onDone: (g: G) => void; label: string }) => {
-  const [g, dispatch] = useReducer(reduce, start);
+export const FightPlay = ({ start, onDone, label, remote }: { start: G; onDone: (g: G) => void; label: string; remote?: Remote }) => {
+  const [lg, ldispatch] = useReducer(reduce, start);
+  const g = remote ? start : lg;
+  const dispatch = remote ? remote.dispatch : ldispatch;
   const [sub, setSub] = useState(0);
   const [shake, setShake] = useState(0);
   const doneRef = useRef(false);
@@ -165,7 +167,7 @@ export const FightPlay = ({ start, onDone, label }: { start: G; onDone: (g: G) =
 
   const [amt, setAmt] = useState(1);
   useEffect(() => {
-    if (g.phase !== 'bidding' || g.turn !== 'rival') return;
+    if (remote || g.phase !== 'bidding' || g.turn !== 'rival') return;
     const id = setTimeout(() => dispatch({ t: 'rival' }), g.holder === null ? 1100 : TICK);
     return () => clearTimeout(id);
   }, [g.phase, g.turn, g.price, g.key]);
@@ -185,8 +187,8 @@ export const FightPlay = ({ start, onDone, label }: { start: G; onDone: (g: G) =
     const w = g.outcome?.who;
     const a = setTimeout(() => { setSub(1); if (w === 'you') sfx.win(); else if (w === 'rival') sfx.lose(); }, 520);
     const b = setTimeout(() => setSub(2), 1500);
-    const c = setTimeout(() => dispatch({ t: 'next' }), 2350);
-    return () => { clearTimeout(a); clearTimeout(b); clearTimeout(c); };
+    const c = remote ? undefined : setTimeout(() => dispatch({ t: 'next' }), 2350);
+    return () => { clearTimeout(a); clearTimeout(b); if (c) clearTimeout(c); };
   }, [g.phase, g.round, g.outcome]);
 
   useEffect(() => {
@@ -319,7 +321,7 @@ export const FightPlay = ({ start, onDone, label }: { start: G; onDone: (g: G) =
         ) : (
           <div className="row"><div className="msg">{sold ? '…' : thinking ? `${short(rname, 14)} is thinking…` : '…'}</div></div>
         )}
-        <small>{label}</small>
+        <small>{remote ? (remote.away ? 'Opponent looks away… their turns auto-fold' : myTurn ? `Your move · ${remote.left}s` : sold ? 'Next lot coming…' : `Their move · ${remote.left}s`) : label}</small>
       </div>
     </div>
   );
@@ -421,7 +423,7 @@ export const FightResults = ({ g, meta, onHome, onAgain }: { g: G; meta: Meta; o
 
 /* ---------------------------------------------------------------- home */
 
-export const FightHome = ({ init, onDaily, onPractice, ui, setUi }: { init: InitResponse | null; onDaily: () => void; onPractice: (m: Mode) => void; ui: UiMode; setUi: (u: UiMode) => void }) => {
+export const FightHome = ({ init, onDaily, onPractice, onVersus, ui, setUi }: { init: InitResponse | null; onDaily: () => void; onPractice: (m: Mode) => void; onVersus: () => void; ui: UiMode; setUi: (u: UiMode) => void }) => {
   const date = init?.date ?? todayKey();
   const mode = dailyModeFor(date);
   const rv = init?.rival;
@@ -447,6 +449,7 @@ export const FightHome = ({ init, onDaily, onPractice, ui, setUi }: { init: Init
           </div>
         </div>
         <button className="f-cta big" onClick={() => { sfx.unlock(); sfx.bell(); onDaily(); }}>{init?.played ? "See tonight's result" : 'Enter the ring'}</button>
+        <button className="f-cta" onClick={() => { sfx.unlock(); onVersus(); }}>Versus · friend or human</button>
         <div className="f-rules"><div><b>$20</b>to spend</div><div><b>8</b>lots</div><div><b>5</b>max in hand</div></div>
         <div className="f-cast">
           <h4>The opponents</h4>

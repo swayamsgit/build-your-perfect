@@ -401,3 +401,24 @@ html[data-theme=f] .toast{background:#000;color:#fff;border-radius:0}
 .purse-chip b { font: 400 17px/1 var(--disp); color: #ffd23f; letter-spacing: .03em; }
 .purse-chip:not(.on) { opacity: .8; }
 :root[data-purse='off'] .f-rl i, :root[data-purse='off'] .wallet:not(.me) b, :root[data-purse='off'] .f-shelf-h b.rv { visibility: hidden; }
+
+.vs-wrap { max-width: 440px; margin: 0 auto; padding: 18px 16px 24px; display: flex; flex-direction: column; gap: 12px; color: var(--cream, #f6e8c3); height: 100%; overflow-y: auto; }
+.vs-wrap h2 { font: 400 44px/1 var(--disp); text-transform: uppercase; margin: 0; }
+.vs-back { align-self: flex-start; background: none; border: 0; color: inherit; font: 700 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; padding: 4px 0; }
+.vs-sub { margin: 0; font: 700 12px/1.4 var(--mono); letter-spacing: .04em; opacity: .85; }
+.vs-sel { display: flex; flex-direction: column; gap: 4px; font: 700 10px var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+.vs-sel select { background: #1b1440; color: #f6e8c3; border: 3px solid #111; border-radius: 8px; padding: 10px; font: 700 14px var(--mono); }
+.vs-btn { background: #26262d; color: #fff; border: 4px solid #111; border-radius: 12px; box-shadow: 0 5px 0 #111; padding: 14px 10px 11px; font: 400 24px/1 var(--disp); text-transform: uppercase; display: flex; flex-direction: column; gap: 4px; align-items: center; }
+.vs-btn small { font: 700 10px var(--mono); letter-spacing: .08em; opacity: .75; text-transform: none; }
+.vs-btn.gold { background: #ffd23f; color: #111; }
+.vs-btn:active { transform: translateY(4px); box-shadow: 0 1px 0 #111; }
+.vs-btn:disabled { opacity: .5; }
+.vs-code { background: #111; color: #ffd23f; border: 4px solid #ffd23f; border-radius: 12px; font: 400 56px/1 var(--disp); text-align: center; letter-spacing: .3em; padding: 12px 0 12px .3em; width: 100%; }
+.vs-code.big { border-style: dashed; }
+.vs-msg { font: 700 12px var(--mono); background: #111; color: #ffd23f; padding: 10px; border-radius: 8px; text-align: center; }
+.vs-spin { width: 54px; height: 54px; border: 6px solid #ffd23f33; border-top-color: #ffd23f; border-radius: 50%; margin: 10px auto; animation: vsspin 1s linear infinite; }
+@keyframes vsspin { to { transform: rotate(360deg); } }
+.vs-over { position: absolute; inset: 0; background: #0d0a1fee; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; color: #f6e8c3; z-index: 50; text-align: center; padding: 20px; }
+.vs-over small { font: 700 12px var(--mono); letter-spacing: .2em; color: #ffd23f; }
+.vs-over b { font: 400 30px/1.1 var(--disp); text-transform: uppercase; }
+.vs-over i { font: 400 90px/1 var(--disp); font-style: normal; color: #ffd23f; }

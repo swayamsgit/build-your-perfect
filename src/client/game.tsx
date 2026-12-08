@@ -2,19 +2,21 @@ import './index.css';
 import './fight.css';
 import { StrictMode, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { type Mode } from '../shared/modes';
+import { MODES, type Mode } from '../shared/modes';
 import { BOTS, ROUNDS, botLimit, dailyModeFor, hashStr, seatScore, todayKey, type Seat } from '../shared/engine';
 import type { InitResponse, Rival, SubmitResponse } from '../shared/api';
 import { getInit, postSubmit } from './api';
 import { initGame, type G } from './logic';
 import type { Meta } from './ui';
 import { PlainHome, PlainPlay, PlainResults, type UiMode } from './plain';
+import { Versus } from './versus';
 import { FightHome, FightPlay, FightResults } from './fight';
 
 type View =
   | { v: 'home' }
   | { v: 'play'; g: G; daily: boolean; n: number }
-  | { v: 'res'; g: G; meta: Meta };
+  | { v: 'vs' }
+  | { v: 'res'; g: G; meta: Meta; vs?: boolean };
 
 const App = () => {
   const [init, setInit] = useState<InitResponse | null>(null);
@@ -93,13 +95,14 @@ const App = () => {
     []
   );
 
-  const modeOf = useMemo(() => (view.v === 'home' ? null : view.g.setup.mode), [view]);
+  const modeOf = useMemo(() => (view.v === 'home' || view.v === 'vs' ? null : view.g.setup.mode), [view]);
   useEffect(() => {
     const c = modeOf?.color ?? dailyModeFor(init?.date ?? todayKey()).color;
     document.documentElement.style.setProperty('--c', c);
   }, [modeOf, init]);
 
-  if (view.v === 'home') return (ui === 'fight' ? <FightHome init={init} onDaily={playDaily} onPractice={playPractice} ui={ui} setUi={setUiP} /> : <PlainHome init={init} onDaily={playDaily} onPractice={playPractice} ui={ui} setUi={setUiP} />);
+  if (view.v === 'vs') return <Versus ui={ui} onHome={() => setView({ v: 'home' })} onBot={(id) => playPractice(MODES.find((m) => m.id === id) ?? dailyModeFor(todayKey()))} onFinish={(fin) => setView({ v: 'res', g: fin, meta: { daily: false, res: null, init: initRef.current }, vs: true })} />;
+  if (view.v === 'home') return (ui === 'fight' ? <FightHome init={init} onDaily={playDaily} onPractice={playPractice} onVersus={() => setView({ v: 'vs' })} ui={ui} setUi={setUiP} /> : <PlainHome init={init} onDaily={playDaily} onPractice={playPractice} onVersus={() => setView({ v: 'vs' })} ui={ui} setUi={setUiP} />);
   const Play = ui === 'fight' ? FightPlay : PlainPlay;
   const Results = ui === 'fight' ? FightResults : PlainResults;
   if (view.v === 'play')
@@ -116,7 +119,7 @@ const App = () => {
       g={view.g}
       meta={view.meta}
       onHome={() => setView({ v: 'home' })}
-      onAgain={() => (view.meta.daily ? setView({ v: 'home' }) : playPractice(view.g.setup.mode))}
+      onAgain={() => (view.vs ? setView({ v: 'vs' }) : view.meta.daily ? setView({ v: 'home' }) : playPractice(view.g.setup.mode))}
     />
   );
 };
