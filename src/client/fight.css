@@ -1,5 +1,5 @@
 html[data-theme='fight'] {
-  --bg: var(--bg,#14102b); --cream: var(--cream,#f6e8c3); --gold: var(--gold,#ffd23f); --red: var(--red,#d1261b); --blue: #2d6cdf; --ink: #111; --panel: var(--panel,#231a4d); --panel2: var(--panel2,#2e2362);
+  --bg: #14102b; --cream: #f6e8c3; --gold: #ffd23f; --red: #d1261b; --blue: #2d6cdf; --ink: #111; --panel: #231a4d; --panel2: #2e2362;
   --disp: 'Anton', 'Impact', 'Arial Narrow Bold', sans-serif; --mono: 'Space Mono', ui-monospace, Menlo, monospace;
 }
 html[data-theme='fight'], html[data-theme='fight'] body, html[data-theme='fight'] #root { background: var(--bg,#14102b); color: var(--cream); font-family: var(--mono); }
