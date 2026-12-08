@@ -2,10 +2,12 @@ import { BuildScene } from './scene';
 import { Pic } from './pic';
 import { useEffect, useLayoutEffect, useReducer, useRef, useState } from 'react';
 import { MODES, tierOf, type Item, type Mode } from '../shared/modes';
-import { BUDGET, MAX_PICKS, ROUNDS, dailyModeFor, emojiLine, grade, hashStr, seatLeft, seatScore, seatSpent, todayKey, type Seat } from '../shared/engine';
+import { BOTS, BUDGET, MAX_PICKS, ROUNDS, dailyModeFor, emojiLine, grade, hashStr, seatLeft, seatScore, seatSpent, todayKey, type Seat } from '../shared/engine';
 import type { InitResponse } from '../shared/api';
 import { postComment } from './api';
 import type { UiMode } from './plain';
+import { CUR, nameOf, ThemeStudio } from './themes';
+import type { Theme } from '../shared/theme';
 import { reduce, TICK, type G, type Remote } from './logic';
 import { Count, type Meta, PurseChip } from './ui';
 import { bust, CAST, glove, type CastId, type Mood } from './cast';
@@ -21,6 +23,7 @@ const Toggle = ({ ui, setUi }: { ui: UiMode; setUi: (u: UiMode) => void }) => (
   <div className="uitoggle">
     <button className={ui === 'fight' ? 'on' : ''} onClick={() => setUi('fight')}>Fight Night</button>
     <button className={ui === 'plain' ? 'on' : ''} onClick={() => setUi('plain')}>Plain</button>
+    <button className={ui === 'custom' ? 'on' : ''} onClick={() => setUi('custom')}>Custom</button>
   </div>
 );
 const useTicker = (ms = 110) => {
@@ -124,17 +127,17 @@ const Shelf = ({ seat, label, mini, justRound, mode }: { seat: Seat; label: stri
 
 const Arena = () => (
   <svg className="f-arena" viewBox="0 0 390 520" aria-hidden="true">
-    <rect width="390" height="520" fill="#14102b" />
+    <rect width="390" height="520" style={{ fill: 'var(--a-bg, #14102b)' }} />
     <polygon points="165,0 225,0 340,400 50,400" fill="#fff6c8" opacity=".1" />
-    <g fill="#2c2358">{[30, 82, 140, 205, 262, 322, 372].map((x, i) => <circle key={i} className="cr" style={{ animationDelay: `${i * 0.17}s` }} cx={x} cy={166 + (i % 2) * 6} r="21" />)}<rect y="178" width="390" height="40" /></g>
-    <g fill="#3b2f76">{[8, 60, 112, 172, 232, 292, 346].map((x, i) => <circle key={i} className="cr" style={{ animationDelay: `${i * 0.23}s` }} cx={x} cy={206 + (i % 2) * 5} r="24" />)}<rect y="218" width="390" height="60" /></g>
-    <g fill="#52409e" opacity=".8"><path d="M44 184l4 -10l4 10z M300 190l4 -10l4 10z M158 182l4 -10l4 10z" /></g>
-    <rect y="396" width="390" height="124" fill="#c9302c" />
-    <polygon points="0,396 390,396 390,424 0,424" fill="#8e1f1c" />
+    <g style={{ fill: 'var(--a-c1, #2c2358)' }}>{[30, 82, 140, 205, 262, 322, 372].map((x, i) => <circle key={i} className="cr" style={{ animationDelay: `${i * 0.17}s` }} cx={x} cy={166 + (i % 2) * 6} r="21" />)}<rect y="178" width="390" height="40" /></g>
+    <g style={{ fill: 'var(--a-c2, #3b2f76)' }}>{[8, 60, 112, 172, 232, 292, 346].map((x, i) => <circle key={i} className="cr" style={{ animationDelay: `${i * 0.23}s` }} cx={x} cy={206 + (i % 2) * 5} r="24" />)}<rect y="218" width="390" height="60" /></g>
+    <g style={{ fill: 'var(--a-c3, #52409e)' }} opacity=".8"><path d="M44 184l4 -10l4 10z M300 190l4 -10l4 10z M158 182l4 -10l4 10z" /></g>
+    <rect y="396" width="390" height="124" style={{ fill: 'var(--a-mat, #c9302c)' }} />
+    <polygon points="0,396 390,396 390,424 0,424" style={{ fill: 'var(--a-mat2, #8e1f1c)' }} />
     <g stroke="#f6e8c3" strokeWidth="4" opacity=".9"><path d="M0 468H390" /></g>
     <rect x="22" y="262" width="14" height="138" fill="#222" stroke="#111" strokeWidth="3" />
     <rect x="354" y="262" width="14" height="138" fill="#222" stroke="#111" strokeWidth="3" />
-    <g fill="none" strokeWidth="8"><path d="M29 286H361" stroke="#1d4ed8" /><path d="M29 326H361" stroke="#f6e8c3" /><path d="M29 366H361" stroke="#d1261b" /></g>
+    <g fill="none" strokeWidth="8"><path d="M29 286H361" style={{ stroke: 'var(--a-r1, #1d4ed8)' }} /><path d="M29 326H361" style={{ stroke: 'var(--a-r2, #f6e8c3)' }} /><path d="M29 366H361" style={{ stroke: 'var(--a-r3, #d1261b)' }} /></g>
     <g fill="none" stroke="#111" strokeWidth="2.5" opacity=".4"><path d="M29 282H361M29 322H361M29 362H361" /></g>
   </svg>
 );
@@ -152,7 +155,7 @@ export const FightPlay = ({ start, onDone, label, remote }: { start: G; onDone: 
   const [sc, setSc] = useState(1);
   const item = g.setup.items[g.round] as Item;
   const rid = faceFor(g.rival);
-  const rname = g.rival.name;
+  const rname = nameOf(g.rival);
   const first = g.round < 2;
 
   useLayoutEffect(() => {
@@ -218,11 +221,11 @@ export const FightPlay = ({ start, onDone, label, remote }: { start: G; onDone: 
   } else { ym = 'think'; rm = 'think'; }
 
   const seed = g.round * 7 + p * 3 + hashStr(rname);
-  const rl = LINES[rid as 'kyle'];
+  const rl = CUR ? { bid: CUR.rivalBid, drop: CUR.rivalDrop, win: CUR.rivalWin } : LINES[rid as 'kyle'];
   let gavelSay: string;
-  if (sold) gavelSay = w === 'you' ? pick(LINES.gavel.soldYou, seed) : w === 'rival' ? pick(LINES.gavel.soldRival, seed) : LINES.gavel.none[0];
+  if (sold) gavelSay = w === 'you' ? pick(CUR?.soldYou ?? LINES.gavel.soldYou, seed) : w === 'rival' ? pick(CUR?.soldRival ?? LINES.gavel.soldRival, seed) : LINES.gavel.none[0];
   else if (open) gavelSay = g.turn === 'you' ? `Lot ${g.round + 1}: ${item.name}! Who opens?` : `Lot ${g.round + 1}: ${item.name}!`;
-  else gavelSay = fill(pick(LINES.gavel.bid, seed), p);
+  else gavelSay = fill(pick(CUR?.gavelBid ?? LINES.gavel.bid, seed), p);
   let rivSay: string;
   if (sold) rivSay = w === 'you' ? pick(rl.drop, seed) : w === 'rival' ? pick(rl.win, seed) : '...';
   else rivSay = open ? (g.turn === 'rival' ? '...' : rid === 'sniper' ? '...' : 'Bring it.') : g.holder === 'you' && g.turn === 'rival' ? '...' : pick(rl.bid, seed + (p >> 1));
@@ -379,14 +382,14 @@ export const FightResults = ({ g, meta, onHome, onAgain }: { g: G; meta: Meta; o
             <div className={`f-verdict ${won ? 'w' : tie ? 't' : 'l'}`}>{won ? 'KNOCKOUT!' : tie ? 'DRAW!' : 'OUTBID!'}</div>
             <div className="f-sc"><Count to={me} /><span>–</span><Count to={them} /></div>
           </div>
-          <div className={`pod ${!won && !tie ? 'w' : ''}`}><StaticFace id={rid} mood={theirMood} /><b>{short(g.rival.name.toUpperCase(), 11)}</b></div>
+          <div className={`pod ${!won && !tie ? 'w' : ''}`}><StaticFace id={rid} mood={theirMood} /><b>{short(nameOf(g.rival).toUpperCase(), 11)}</b></div>
         </div>
         <div className="f-grade"><b>{gr.label}</b> · {gr.line}</div>
         <div className="f-scene-wrap"><BuildScene seat={g.you} mode={g.setup.mode} base={400} step={300} /><span className="tag">YOUR BUILD</span></div>
-        <div className="f-scene-wrap"><BuildScene seat={g.rival} mode={g.setup.mode} base={700} step={300} /><span className="tag">{short(g.rival.name.toUpperCase(), 14)}'S BUILD</span></div>
+        <div className="f-scene-wrap"><BuildScene seat={g.rival} mode={g.setup.mode} base={700} step={300} /><span className="tag">{short(nameOf(g.rival).toUpperCase(), 14)}'S BUILD</span></div>
         <div className="f-displays">
           <Display seat={g.you} title="Your build" win={won} delay={300} />
-          <Display seat={g.rival} title={short(g.rival.name, 14)} win={!won && !tie} delay={500} />
+          <Display seat={g.rival} title={short(nameOf(g.rival), 14)} win={!won && !tie} delay={500} />
         </div>
         <div className="f-stats">
           <div><b>${seatSpent(g.you)}</b><span>spent</span></div>
@@ -423,7 +426,7 @@ export const FightResults = ({ g, meta, onHome, onAgain }: { g: G; meta: Meta; o
 
 /* ---------------------------------------------------------------- home */
 
-export const FightHome = ({ init, onDaily, onPractice, onVersus, ui, setUi }: { init: InitResponse | null; onDaily: () => void; onPractice: (m: Mode) => void; onVersus: () => void; ui: UiMode; setUi: (u: UiMode) => void }) => {
+export const FightHome = ({ init, onDaily, onPractice, onVersus, ui, setUi, theme, onTheme }: { theme?: Theme | null; onTheme?: (t: Theme) => void; init: InitResponse | null; onDaily: () => void; onPractice: (m: Mode) => void; onVersus: () => void; ui: UiMode; setUi: (u: UiMode) => void }) => {
   const date = init?.date ?? todayKey();
   const mode = dailyModeFor(date);
   const rv = init?.rival;
@@ -432,13 +435,15 @@ export const FightHome = ({ init, onDaily, onPractice, onVersus, ui, setUi }: { 
     <div className="f-app">
       <div className="f-home">
         <div className="f-bar"><Toggle ui={ui} setUi={setUi} /><Sound /></div>
+        {ui === 'custom' && theme && onTheme && <ThemeStudio theme={theme} onChange={onTheme} />}
         <Logo />
+        {ui === 'custom' && CUR && <div className="th-tag">{CUR.tagline}</div>}
         <div className="f-bill">
           <div className="ribbon">TONIGHT'S MAIN EVENT</div>
           <div className="vsrow">
             <div className="side"><StaticFace id="you" mood="smug" /><b>YOU</b></div>
             <div className="mid"><div className="vs">VS</div><div className="md">{mode.emoji}</div></div>
-            <div className="side"><StaticFace id={rid} mood="shout" /><b>{short((rv?.name ?? 'Hype Kyle').toUpperCase(), 11)}</b></div>
+            <div className="side"><StaticFace id={rid} mood="shout" /><b>{short((rv ? (rv.kind === 'bot' && CUR ? CUR.rivals[BOTS.findIndex((b) => b.id === rv.botId)] ?? rv.name : rv.name) : 'Hype Kyle').toUpperCase(), 11)}</b></div>
           </div>
           <div className="evt"><b>{mode.name}</b><span>{mode.tagline}</span></div>
           <div className="chips">
@@ -448,14 +453,14 @@ export const FightHome = ({ init, onDaily, onPractice, onVersus, ui, setUi }: { 
             {init && init.rank && <span>you: <b>#{init.rank}</b></span>}
           </div>
         </div>
-        <button className="f-cta big" onClick={() => { sfx.unlock(); sfx.bell(); onDaily(); }}>{init?.played ? "See tonight's result" : 'Enter the ring'}</button>
+        <button className="f-cta big" onClick={() => { sfx.unlock(); sfx.bell(); onDaily(); }}>{init?.played ? "See tonight's result" : CUR?.cta ?? 'Enter the ring'}</button>
         <button className="f-cta" onClick={() => { sfx.unlock(); onVersus(); }}>Versus · friend or human</button>
         <div className="f-rules"><div><b>$20</b>to spend</div><div><b>8</b>lots</div><div><b>5</b>max in hand</div></div>
         <div className="f-cast">
           <h4>The opponents</h4>
           <div className="row">
             {RIVALS.map((r) => (
-              <div key={r} className="c"><StaticFace id={r} mood={r === 'sniper' ? 'idle' : 'smug'} /><b>{CAST[r].name.split(' ').pop()}</b></div>
+              <div key={r} className="c"><StaticFace id={r} mood={r === 'sniper' ? 'idle' : 'smug'} /><b>{CUR ? (CUR.rivals[BOTS.findIndex((b) => b.id === r)] ?? CAST[r].name).split(' ').pop() : CAST[r].name.split(' ').pop()}</b></div>
             ))}
           </div>
         </div>

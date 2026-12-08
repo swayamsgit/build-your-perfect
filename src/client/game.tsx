@@ -10,6 +10,8 @@ import { initGame, type G } from './logic';
 import type { Meta } from './ui';
 import { PlainHome, PlainPlay, PlainResults, type UiMode } from './plain';
 import { Versus } from './versus';
+import { setCur, applyTheme, loadTheme, saveTheme } from './themes';
+import { PRESETS, type Theme } from '../shared/theme';
 import { FightHome, FightPlay, FightResults } from './fight';
 
 type View =
@@ -22,9 +24,12 @@ const App = () => {
   const [init, setInit] = useState<InitResponse | null>(null);
   const [view, setView] = useState<View>({ v: 'home' });
   const initRef = useRef<InitResponse | null>(null);
-  const [ui, setUi] = useState<UiMode>(() => { try { return localStorage.getItem('byp:ui') === 'plain' ? 'plain' : 'fight'; } catch { return 'fight'; } });
+  const [ui, setUi] = useState<UiMode>(() => { try { const u = localStorage.getItem('byp:ui'); return u === 'plain' || u === 'custom' ? u : 'fight'; } catch { return 'fight'; } });
   const setUiP = (u: UiMode) => { setUi(u); try { localStorage.setItem('byp:ui', u); } catch { /* ignore */ } };
-  useEffect(() => { document.documentElement.dataset.theme = ui === 'fight' ? 'fight' : 'c'; }, [ui]);
+  const [theme, setTheme] = useState<Theme>(() => loadTheme() ?? PRESETS[0]!);
+  setCur(ui === 'custom' ? theme : null);
+  useEffect(() => { document.documentElement.dataset.theme = ui === 'plain' ? 'c' : 'fight'; applyTheme(ui === 'custom' ? theme : null); }, [ui, theme]);
+  const onTheme = (t: Theme) => { saveTheme(t); setTheme(t); };
 
   useEffect(() => {
     getInit().then((i) => { setInit(i); initRef.current = i; }).catch(() => undefined);
@@ -102,9 +107,9 @@ const App = () => {
   }, [modeOf, init]);
 
   if (view.v === 'vs') return <Versus ui={ui} onHome={() => setView({ v: 'home' })} onBot={(id) => playPractice(MODES.find((m) => m.id === id) ?? dailyModeFor(todayKey()))} onFinish={(fin) => setView({ v: 'res', g: fin, meta: { daily: false, res: null, init: initRef.current }, vs: true })} />;
-  if (view.v === 'home') return (ui === 'fight' ? <FightHome init={init} onDaily={playDaily} onPractice={playPractice} onVersus={() => setView({ v: 'vs' })} ui={ui} setUi={setUiP} /> : <PlainHome init={init} onDaily={playDaily} onPractice={playPractice} onVersus={() => setView({ v: 'vs' })} ui={ui} setUi={setUiP} />);
-  const Play = ui === 'fight' ? FightPlay : PlainPlay;
-  const Results = ui === 'fight' ? FightResults : PlainResults;
+  if (view.v === 'home') return (ui !== 'plain' ? <FightHome init={init} onDaily={playDaily} onPractice={playPractice} onVersus={() => setView({ v: 'vs' })} ui={ui} setUi={setUiP} theme={theme} onTheme={onTheme} /> : <PlainHome init={init} onDaily={playDaily} onPractice={playPractice} onVersus={() => setView({ v: 'vs' })} ui={ui} setUi={setUiP} />);
+  const Play = ui !== 'plain' ? FightPlay : PlainPlay;
+  const Results = ui !== 'plain' ? FightResults : PlainResults;
   if (view.v === 'play')
     return (
       <Play

@@ -41,9 +41,23 @@
       "asUser": [
         "SUBMIT_COMMENT"
       ]
+    },
+    "http": {
+      "domains": [
+        "generativelanguage.googleapis.com"
+      ]
     }
   },
   "dev": {
     "subreddit": "build_your_perfe_dev2"
+  },
+  "settings": {
+    "global": {
+      "GEMINI_KEY": {
+        "type": "string",
+        "label": "Gemini API key",
+        "isSecret": true
+      }
+    }
   }
 }

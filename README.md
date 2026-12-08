@@ -31,6 +31,16 @@ Won items land in a scene of the thing you are building. In Battlestation the de
 
 The rival is the most recent human who played that day. Their drop limits were recorded, so you are bidding against their real instincts, even if they are asleep. If nobody has played yet, one of four bots steps in, each with its own style. Practice mode runs any of the 20 modes against bots. Only the daily draft counts for the leaderboard and the streak.
 
+## Custom theme
+
+Third switch on the home screen, next to Fight Night and Plain. Pick one of eight built-in looks, tweak the colors and font, or type an idea ("batman themed ui", "pirate ship") and an AI designer writes a theme: palette, font, rival names, auctioneer lines and button text. Everything it returns is checked on the server (colors forced dark with readable text, strings trimmed to a safe character set, fonts limited to five). If the AI is busy, out of daily tries (6 per player) or the idea is not allowed, the game falls back to the closest built-in look. Fight Night and Plain are never touched by it.
+
+## Fetch Domains
+
+- `generativelanguage.googleapis.com`: Google Gemini API. Used only by the Custom theme designer. The server sends the short theme idea the player typed (up to 60 characters) and nothing else: no usernames, no Reddit content. The API key is stored as a Devvit app secret.
+
+Reddit data is never sent to the model and is not used for training. See [TERMS.md](TERMS.md) and [PRIVACY.md](PRIVACY.md).
+
 ## Reddit side
 
 - The finished build can be posted to the thread as a comment, as the player, with one tap.

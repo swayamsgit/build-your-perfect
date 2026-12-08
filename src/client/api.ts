@@ -19,3 +19,8 @@ export const duelAct = (cid: string, code: string, t: 'bid' | 'fold', amt?: numb
 export const duelCancel = (cid: string, code: string) => post('cancel', { cid, code });
 export const duelState = async (cid: string, code: string): Promise<DuelRes> =>
   j(await fetch(`/api/duel/state?cid=${encodeURIComponent(cid)}&code=${encodeURIComponent(code)}`));
+
+export type ThemeRes = { ok: boolean; theme?: unknown; source?: 'ai' | 'cache' | 'preset'; message?: string; left?: number };
+export const themeGenerate = async (prompt: string): Promise<ThemeRes> =>
+  j(await fetch('/api/theme/generate', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ prompt }) }));
+export const themeStatus = async (): Promise<{ ai: boolean }> => j(await fetch('/api/theme/status'));

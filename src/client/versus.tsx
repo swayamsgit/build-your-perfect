@@ -148,7 +148,7 @@ export const Versus = ({ ui, onHome, onBot, onFinish }: { ui: UiMode; onHome: ()
     const since = Date.now() - recv.current;
     const startsIn = Math.max(0, view.startsIn - since);
     const left = Math.max(0, Math.ceil((view.turnLeft - since) / 1000));
-    const Play = ui === 'fight' ? FightPlay : PlainPlay;
+    const Play = ui !== 'plain' ? FightPlay : PlainPlay;
     return (
       <div style={{ position: 'relative', height: '100%' }}>
         <Play

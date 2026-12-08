@@ -6,7 +6,7 @@ import { postComment } from './api';
 import { reduce, TICK, type G, type Remote } from './logic';
 import { cssVars, Count, PurseChip, type Meta } from './ui';
 
-export type UiMode = 'fight' | 'plain';
+export type UiMode = 'fight' | 'plain' | 'custom';
 const Slots = ({ seat, label, me }: { seat: Seat; label: string; me?: boolean }) => (
   <div className={`row ${me ? 'me' : 'rival'}`}>
     <label>{label}</label>
@@ -237,7 +237,7 @@ export const PlainHome = ({ init, onDaily, onPractice, onVersus, ui, setUi }: { 
   return (
     <div className="app" style={cssVars(mode)}>
       <div className="home">
-        <div className="uitoggle"><button className={ui === 'fight' ? 'on' : ''} onClick={() => setUi('fight')}>Fight Night</button><button className={ui === 'plain' ? 'on' : ''} onClick={() => setUi('plain')}>Plain</button></div>
+        <div className="uitoggle"><button className={ui === 'fight' ? 'on' : ''} onClick={() => setUi('fight')}>Fight Night</button><button className={ui === 'plain' ? 'on' : ''} onClick={() => setUi('plain')}>Plain</button><button className={ui === 'custom' ? 'on' : ''} onClick={() => setUi('custom')}>Custom</button></div>
         <div className="logo"><span className="b">Build your</span><span className="p">Perfect</span></div>
         <div className="meta">
           <span className="chip">{date}</span>
