@@ -161,7 +161,7 @@ export const FightPlay = ({ start, onDone, label, remote }: { start: G; onDone: 
   useLayoutEffect(() => {
     const el = wrapRef.current;
     if (!el) return;
-    const f = () => setSc(Math.max(0.5, Math.min(1.25, el.clientWidth / 390, el.clientHeight / 520)));
+    const f = () => setSc(Math.max(0.5, Math.min(window.innerWidth >= 900 ? 2 : 1.25, el.clientWidth / 390, el.clientHeight / 520)));
     f();
     const ro = new ResizeObserver(f);
     ro.observe(el);
@@ -436,6 +436,7 @@ export const FightHome = ({ init, onDaily, onPractice, onVersus, ui, setUi, them
       <div className="f-home">
         <div className="f-bar"><Toggle ui={ui} setUi={setUi} /><Sound /></div>
         {ui === 'custom' && theme && onTheme && <ThemeStudio theme={theme} onChange={onTheme} />}
+        <div className="hcols"><div className="hl">
         <Logo />
         {ui === 'custom' && CUR && <div className="th-tag">{CUR.tagline}</div>}
         <div className="f-bill">
@@ -456,6 +457,7 @@ export const FightHome = ({ init, onDaily, onPractice, onVersus, ui, setUi, them
         <button className="f-cta big" onClick={() => { sfx.unlock(); sfx.bell(); onDaily(); }}>{init?.played ? "See tonight's result" : CUR?.cta ?? 'Enter the ring'}</button>
         <button className="f-cta" onClick={() => { sfx.unlock(); onVersus(); }}>Versus · friend or human</button>
         <div className="f-rules"><div><b>$20</b>to spend</div><div><b>8</b>lots</div><div><b>5</b>max in hand</div></div>
+        </div><div className="hr">
         <div className="f-cast">
           <h4>The opponents</h4>
           <div className="row">
@@ -478,6 +480,7 @@ export const FightHome = ({ init, onDaily, onPractice, onVersus, ui, setUi, them
             </button>
           ))}
         </div>
+        </div></div>
         <div className="f-end" />
       </div>
     </div>
