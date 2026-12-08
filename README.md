@@ -183,9 +183,17 @@ Edited, Public domain
 - pizza-roasted-garlic: [Roasted garlic toast.jpg](https://commons.wikimedia.org/wiki/File:Roasted_garlic_toast.jpg) by Fumikas Sagisavas, CC0
 - pizza-san-marzano-sauce: [Fresh Tomato Sauce (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Fresh_Tomato_Sauce_(Unsplash).jpg) by Dennis Klein klein2, CC0
 - pizza-sweetcorn: [VegCorn.jpg](https://commons.wikimedia.org/wiki/File:VegCorn.jpg) by The original Uploader was wstoakLL at English Wikipedia, Public domain
+- trip-camping-by-a-lake: [Charles William Jefferys - In the YMCA Tent at the Camp, Niagara on the Lake (CWM 19710261-0207).jpeg](https://commons.wikimedia.org/wiki/File:Charles_William_Jefferys_-_In_the_YMCA_Tent_at_the_Camp,_Niagara_on_the_Lake_(CWM_19710261-0207).jpeg) by Charles William Jefferys, Public domain
+- trip-iceland-road-trip: [Cap Vestrahorn from Vikurfjall Ring Road.JPG](https://commons.wikimedia.org/wiki/File:Cap_Vestrahorn_from_Vikurfjall_Ring_Road.JPG) by Borvan53, CC BY-SA 3.0
+- trip-kyoto-temple-week: [Sunlight through clouds and view of Ginkaku-ji Temple from above, Kyoto, Japan.jpg](https://commons.wikimedia.org/wiki/File:Sunlight_through_clouds_and_view_of_Ginkaku-ji_Temple_from_above,_Kyoto,_Japan.jpg) by Basile Morin, CC BY-SA 4.0
+- trip-layover-at-a-mall: [Berlin Brandenburg Airport Terminal 1.jpg](https://commons.wikimedia.org/wiki/File:Berlin_Brandenburg_Airport_Terminal_1.jpg) by Arne Müseler, CC BY-SA 3.0 de
 - trip-maldives-overwater-villa: [Rock breakwater and overwater bungalows on a white beach, Maldives (DSC05427).jpg](https://commons.wikimedia.org/wiki/File:Rock_breakwater_and_overwater_bungalows_on_a_white_beach,_Maldives_(DSC05427).jpg) by Tetiana Stepanets, CC BY-SA 4.0
+- trip-new-york-in-winter: [Battery Park City New York January 2018 002.jpg](https://commons.wikimedia.org/wiki/File:Battery_Park_City_New_York_January_2018_002.jpg) by King of Hearts, CC BY-SA 4.0
 - trip-paris-in-spring: [Paris - The Eiffel Tower in spring - 2307.jpg](https://commons.wikimedia.org/wiki/File:Paris_-_The_Eiffel_Tower_in_spring_-_2307.jpg) by Jorge Royan, CC BY-SA 3.0
+- trip-staycation: [Reception lounge at Amantaka luxury Resort & Hotel at blue hour in Luang Prabang Laos.jpg](https://commons.wikimedia.org/wiki/File:Reception_lounge_at_Amantaka_luxury_Resort_%26_Hotel_at_blue_hour_in_Luang_Prabang_Laos.jpg) by Basile Morin, CC BY-SA 4.0
 - trip-swiss-alps-cabin: [Champéry Principal Street Valais Alps of Switzerland.jpg](https://commons.wikimedia.org/wiki/File:Champ%C3%A9ry_Principal_Street_Valais_Alps_of_Switzerland.jpg) by Snapshots Of  The Past, CC BY-SA 2.0
+- trip-theme-park-trip: [Roller coaster, MandDs Theme Park, Strathclyde Country Park - geograph.org.uk - 1027304.jpg](https://commons.wikimedia.org/wiki/File:Roller_coaster,_MandDs_Theme_Park,_Strathclyde_Country_Park_-_geograph.org.uk_-_1027304.jpg) by Mike Pennington, CC BY-SA 2.0
+- trip-week-long-cruise: [Cruise ship in the Port of Nagasaki, 20240814 0829 3199.jpg](https://commons.wikimedia.org/wiki/File:Cruise_ship_in_the_Port_of_Nagasaki,_20240814_0829_3199.jpg) by Jakub Hałun, CC BY 4.0
 - wardrobe-cargo-shorts: [Cargo shorts.jpg](https://commons.wikimedia.org/wiki/File:Cargo_shorts.jpg) by Punker1999, CC0
 - wardrobe-comfy-white-sneakers: [Converse Jack Purcell sneakers on white canvas.jpg](https://commons.wikimedia.org/wiki/File:Converse_Jack_Purcell_sneakers_on_white_canvas.jpg) by Mizael Contreras, CC BY-SA 4.0
 - wardrobe-flip-flops: [Flip Flops on feet.jpg](https://commons.wikimedia.org/wiki/File:Flip_Flops_on_feet.jpg) by Dandro08, CC BY-SA 4.0
@@ -199,3 +207,11 @@ Derivative work:  Radomianin, CC BY-SA 4.0
 - wardrobe-tracksuit: [Tracksuit pants (AM 2017.66.26-15).jpg](https://commons.wikimedia.org/wiki/File:Tracksuit_pants_(AM_2017.66.26-15).jpg) by Adidas, CC BY 4.0
 - wardrobe-waterproof-boots: [Old friends.jpg](https://commons.wikimedia.org/wiki/File:Old_friends.jpg) by Herbythyme, CC BY-SA 4.0
 - wardrobe-wool-scarf: [Dura-Europos archival photograph, YUAG negative number 1933'510c-a~01 -object-id-3285.jpg](https://commons.wikimedia.org/wiki/File:Dura-Europos_archival_photograph,_YUAG_negative_number_1933%27510c-a~01_-object-id-3285.jpg) by anonymous, CC0
+- weekend-call-an-old-friend: [Telephone in the Botanical Garden of Sao Paulo.jpg](https://commons.wikimedia.org/wiki/File:Telephone_in_the_Botanical_Garden_of_Sao_Paulo.jpg) by Wilfredo Rodríguez (Wilfredor), CC0
+- weekend-day-hike: [Landscape during Laugavegur hiking trail 2-CA reduced.jpg](https://commons.wikimedia.org/wiki/File:Landscape_during_Laugavegur_hiking_trail_2-CA_reduced.jpg) by Chmee2/Valtameri, CC BY 3.0
+- weekend-deep-clean-the-flat: [Variety of car cleaning and care products in hardware store in Germany.jpg](https://commons.wikimedia.org/wiki/File:Variety_of_car_cleaning_and_care_products_in_hardware_store_in_Germany.jpg) by Pittigrilli, CC0
+- weekend-game-marathon: [Xbox-360-Wireless-Controller-White.jpg](https://commons.wikimedia.org/wiki/File:Xbox-360-Wireless-Controller-White.jpg) by Evan-Amos, Public domain
+- weekend-movie-night: [Popcorn for movie night.jpg](https://commons.wikimedia.org/wiki/File:Popcorn_for_movie_night.jpg) by Lauren Stephan, CC BY-SA 4.0
+- weekend-read-a-book-outdoors: [Me reading a book on a park.jpg](https://commons.wikimedia.org/wiki/File:Me_reading_a_book_on_a_park.jpg) by Anne C, CC BY 4.0
+- weekend-sleep-until-noon: [Mother and newborn sleeping on a bamboo bed near a campfire in a house in Don Det Laos.jpg](https://commons.wikimedia.org/wiki/File:Mother_and_newborn_sleeping_on_a_bamboo_bed_near_a_campfire_in_a_house_in_Don_Det_Laos.jpg) by Basile Morin, CC BY-SA 4.0
+- weekend-slow-home-cooked-lunch: [Home cooked meal with a beverage.jpg](https://commons.wikimedia.org/wiki/File:Home_cooked_meal_with_a_beverage.jpg) by Midget Skeeter, CC BY-SA 4.0
