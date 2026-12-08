@@ -20,7 +20,7 @@ Won items land in a scene of the thing you are building. In Battlestation the de
 
 ## How a round works
 
-1. Every day has one mode out of 20 (house, forever meal, garage, wardrobe, battlestation, wedding, bunker and more). Everyone gets the same eight items in the same order.
+1. Every day has one mode out of 20 (house, forever meal, garage, wardrobe, battlestation, wedding, bunker and more). Everyone gets the same ten items in the same order.
 2. A lot comes up with a tier, S to D. The real score stays hidden until the end.
 3. Either you or the rival opens at any price. Raise with the stepper or the +$1 / +$3 / +$5 chips, go all in, or give up to throw in the towel. Your bid can never go over your remaining budget.
 4. Last one in wins the item and pays the price the other player dropped at. A tie is settled by a seeded draw.
@@ -31,9 +31,13 @@ Won items land in a scene of the thing you are building. In Battlestation the de
 
 The rival is the most recent human who played that day. Their drop limits were recorded, so you are bidding against their real instincts, even if they are asleep. If nobody has played yet, one of four bots steps in, each with its own style. Practice mode runs any of the 20 modes against bots. Only the daily draft counts for the leaderboard and the streak.
 
+## Phone and laptop
+
+The layout is built for both. On a phone the game is one tight column. In the expanded laptop window the home screen, the bidding screen and the results split into two columns that fit without scrolling. Every screen has a Back button, and mid match there is an Exit with a confirm.
+
 ## Custom theme
 
-Third switch on the home screen, next to Fight Night and Plain. Pick one of eight built-in looks, tweak the colors and font, or type an idea ("batman themed ui", "pirate ship") and an AI designer writes a theme: palette, font, rival names, auctioneer lines and button text. Everything it returns is checked on the server (colors forced dark with readable text, strings trimmed to a safe character set, fonts limited to five). If the AI is busy, out of daily tries (6 per player) or the idea is not allowed, the game falls back to the closest built-in look. Fight Night and Plain are never touched by it.
+Third switch on the home screen, next to Fight Night and Plain. Pick one of eight built-in looks, tweak the colors and font, or type an idea ("batman themed ui", "pirate ship") and an AI designer writes a theme: palette, font, rival names, auctioneer lines, button text and what the fighters wear. Outfits are picked from 16 hats, 10 face accessories and 8 outfit styles, so a pirate idea gets tricorn hats and eyepatches and a dark vigilante idea gets cowls and capes. Names and costumes are always original. Everything it returns is checked on the server (colors forced dark with readable text, strings trimmed to a safe character set, fonts limited to five). If the AI is busy, out of daily tries (10 per player) or the idea is not allowed, the game falls back to the closest built-in look. Fight Night and Plain are never touched by it.
 
 ## Fetch Domains
 
