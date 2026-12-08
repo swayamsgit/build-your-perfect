@@ -2,7 +2,7 @@ import { Hono } from 'hono';
 import { redis, reddit } from '@devvit/web/server';
 import { MODES } from '../../shared/modes';
 import { dailyModeFor, todayKey } from '../../shared/engine';
-import { doBid, doFold, newMatch, normalize, startMatch, viewOf, type Match } from '../../shared/duel';
+import { doBid, doFold, doQuit, newMatch, normalize, startMatch, viewOf, type Match } from '../../shared/duel';
 
 export const duel = new Hono();
 
@@ -127,6 +127,17 @@ duel.post('/cancel', async (c) => {
     await redis.del(key(m.code));
     const q = await redis.get('duel:queue');
     if (q === m.code) await redis.del('duel:queue');
+  }
+  return c.json({ ok: true });
+});
+
+duel.post('/leave', async (c) => {
+  const b = await c.req.json<{ cid: string; code: string }>();
+  const m = await load(String(b.code ?? ''));
+  if (m) {
+    const me = seatOf(m, String(b.cid ?? ''));
+    if (me !== null && m.status === 'live') { doQuit(m, me); await save(m); }
+    else if (me !== null && m.status === 'waiting' && me === 0) { await redis.del(key(m.code)); }
   }
   return c.json({ ok: true });
 });

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { BOTS, type Seat } from '../shared/engine';
 import { DEFAULT, FONTS, PRESETS, cssVarsOf, sanitize, type FontId, type Theme } from '../shared/theme';
+import { BackBtn } from './ui';
 import { themeGenerate, themeStatus } from './api';
 
 export let CUR: Theme | null = null;
@@ -31,7 +32,7 @@ export const nameOf = (s: Seat): string => {
   return s.name;
 };
 
-export const ThemeStudio = ({ theme, onChange }: { theme: Theme; onChange: (t: Theme) => void }) => {
+export const ThemeStudio = ({ theme, onChange, onBack }: { theme: Theme; onChange: (t: Theme) => void; onBack?: () => void }) => {
   const [prompt, setPrompt] = useState('');
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState('');
@@ -54,7 +55,7 @@ export const ThemeStudio = ({ theme, onChange }: { theme: Theme; onChange: (t: T
 
   return (
     <div className="th-studio">
-      <div className="th-h"><b>Custom theme</b><span>{theme.name}</span></div>
+      <div className="th-h">{onBack && <BackBtn onClick={onBack} label="Back" />}<b>Custom theme</b><span>{theme.name}</span></div>
       <div className="th-ai">
         <input value={prompt} maxLength={60} placeholder={ai ? 'Describe a look: "batman themed ui"' : 'Describe a look (picks closest preset)'} onChange={(e) => setPrompt(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') void gen(); }} />
         <button disabled={busy || prompt.trim().length < 3} onClick={() => void gen()}>{busy ? '…' : ai ? 'Generate' : 'Go'}</button>

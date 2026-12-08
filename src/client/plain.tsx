@@ -4,7 +4,7 @@ import { BUDGET, MAX_PICKS, ROUNDS, dailyModeFor, emojiLine, grade, seatLeft, se
 import type { InitResponse } from '../shared/api';
 import { postComment } from './api';
 import { reduce, TICK, type G, type Remote } from './logic';
-import { cssVars, Count, PurseChip, type Meta } from './ui';
+import { BackBtn, LeaveConfirm, cssVars, Count, PurseChip, type Meta } from './ui';
 
 export type UiMode = 'fight' | 'plain' | 'custom';
 const Slots = ({ seat, label, me }: { seat: Seat; label: string; me?: boolean }) => (
@@ -22,11 +22,12 @@ const Slots = ({ seat, label, me }: { seat: Seat; label: string; me?: boolean })
   </div>
 );
 
-export const PlainPlay = ({ start, onDone, label, remote }: { start: G; onDone: (g: G) => void; label: string; remote?: Remote }) => {
+export const PlainPlay = ({ start, onDone, label, remote, onExit, versus }: { start: G; onDone: (g: G) => void; label: string; remote?: Remote; onExit?: () => void; versus?: boolean }) => {
   const [lg, ldispatch] = useReducer(reduce, start);
   const g = remote ? start : lg;
   const dispatch = remote ? remote.dispatch : ldispatch;
   const [hit, setHit] = useState<'you' | 'rival' | null>(null);
+  const [conf, setConf] = useState(false);
   const doneRef = useRef(false);
   const item = g.setup.items[g.round] as Item;
 
@@ -70,6 +71,7 @@ export const PlainPlay = ({ start, onDone, label, remote }: { start: G; onDone: 
   return (
     <div className="app" style={cssVars(g.setup.mode)}>
       <div className="gtop">
+        {onExit && <BackBtn onClick={() => setConf(true)} label="Exit" />}
         <div className="gtitle">
           <small>Build your perfect</small>
           <em>{g.setup.mode.name}</em>
@@ -151,6 +153,7 @@ export const PlainPlay = ({ start, onDone, label, remote }: { start: G; onDone: 
         )}
         <small>{remote ? (remote.away ? 'Opponent looks away… their turns auto-fold' : g.turn === 'you' && g.phase === 'bidding' ? `Your move · ${remote.left}s` : g.phase === 'sold' ? 'Next lot coming…' : `Their move · ${remote.left}s`) : label}</small>
       </div>
+      {conf && onExit && <LeaveConfirm versus={versus} onStay={() => setConf(false)} onLeave={onExit} />}
     </div>
   );
 };
@@ -197,6 +200,7 @@ export const PlainResults = ({ g, meta, onHome, onAgain }: { g: G; meta: Meta; o
   };
   return (
     <div className="app" style={cssVars(g.setup.mode)}>
+      <BackBtn fixed onClick={onHome} label="Back" />
       <div className="res">
         <div className="verdict">
           <div className={`big ${won ? 'w' : tie ? 't' : 'l'}`}>{won ? 'You win' : tie ? 'Dead heat' : 'Outbid'}</div>

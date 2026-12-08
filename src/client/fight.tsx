@@ -9,7 +9,7 @@ import type { UiMode } from './plain';
 import { CUR, nameOf, ThemeStudio } from './themes';
 import type { Theme } from '../shared/theme';
 import { reduce, TICK, type G, type Remote } from './logic';
-import { Count, type Meta, PurseChip } from './ui';
+import { BackBtn, Count, LeaveConfirm, type Meta, PurseChip } from './ui';
 import { bust, CAST, glove, type CastId, type Mood } from './cast';
 import { sfx } from './sfx';
 
@@ -144,11 +144,12 @@ const Arena = () => (
 
 /* ---------------------------------------------------------------- play */
 
-export const FightPlay = ({ start, onDone, label, remote }: { start: G; onDone: (g: G) => void; label: string; remote?: Remote }) => {
+export const FightPlay = ({ start, onDone, label, remote, onExit, versus }: { start: G; onDone: (g: G) => void; label: string; remote?: Remote; onExit?: () => void; versus?: boolean }) => {
   const [lg, ldispatch] = useReducer(reduce, start);
   const g = remote ? start : lg;
   const dispatch = remote ? remote.dispatch : ldispatch;
   const [sub, setSub] = useState(0);
+  const [conf, setConf] = useState(false);
   const [shake, setShake] = useState(0);
   const doneRef = useRef(false);
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -247,6 +248,7 @@ export const FightPlay = ({ start, onDone, label, remote }: { start: G; onDone: 
   return (
     <div className="f-app">
       <div className="f-top">
+        {onExit && <BackBtn onClick={() => setConf(true)} label="Exit" />}
         <div className="f-title"><small>Lot {g.round + 1} of {ROUNDS}</small><b>{g.setup.mode.name}</b></div>
         <div className="f-pips">{Array.from({ length: ROUNDS }, (_, i) => <i key={i} className={i < g.round ? 'on' : i === g.round ? 'cur' : ''} />)}</div>
         <Sound />
@@ -326,6 +328,7 @@ export const FightPlay = ({ start, onDone, label, remote }: { start: G; onDone: 
         )}
         <small>{remote ? (remote.away ? 'Opponent looks away… their turns auto-fold' : myTurn ? `Your move · ${remote.left}s` : sold ? 'Next lot coming…' : `Their move · ${remote.left}s`) : label}</small>
       </div>
+      {conf && onExit && <LeaveConfirm versus={versus} onStay={() => setConf(false)} onLeave={onExit} />}
     </div>
   );
 };
@@ -374,6 +377,7 @@ export const FightResults = ({ g, meta, onHome, onAgain }: { g: G; meta: Meta; o
   const theirMood: Mood = won ? 'ko' : tie ? 'think' : 'smug';
   return (
     <div className="f-app f-resapp">
+      <BackBtn fixed onClick={onHome} label="Back" />
       {won && <div className="f-confetti">{Array.from({ length: 36 }, (_, i) => <i key={i} style={{ left: `${(i * 29) % 100}%`, background: ['#ffd23f', '#d1261b', '#f6e8c3', '#2d6cdf'][i % 4], animationDelay: `${(i % 9) * 0.12}s`, animationDuration: `${2 + (i % 5) * 0.3}s` }} />)}</div>}
       <div className="f-res">
         <div className="f-podium">
@@ -435,7 +439,7 @@ export const FightHome = ({ init, onDaily, onPractice, onVersus, ui, setUi, them
     <div className="f-app">
       <div className="f-home">
         <div className="f-bar"><Toggle ui={ui} setUi={setUi} /><Sound /></div>
-        {ui === 'custom' && theme && onTheme && <ThemeStudio theme={theme} onChange={onTheme} />}
+        {ui === 'custom' && theme && onTheme && <ThemeStudio theme={theme} onChange={onTheme} onBack={() => setUi('fight')} />}
         <div className="hcols"><div className="hl">
         <Logo />
         {ui === 'custom' && CUR && <div className="th-tag">{CUR.tagline}</div>}

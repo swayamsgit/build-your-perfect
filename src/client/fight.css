@@ -305,3 +305,4 @@ html[data-theme='c'] .uitoggle { margin: 0 0 8px; border-color: #111; }
   .f-modes { grid-template-columns: repeat(4, 1fr); }
 }
 @media (min-width: 900px) and (max-height: 640px) { .f-app:has(.f-stagewrap) .f-shelf.mini { display: none; } }
+.f-top .byp-back + .f-title b { font-size: 21px; }

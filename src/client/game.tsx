@@ -117,6 +117,7 @@ const App = () => {
         start={view.g}
         label={view.daily ? 'Daily draft · counts for the board' : 'Practice · no score saved'}
         onDone={(g) => void onDone(g, view.daily)}
+        onExit={() => setView({ v: 'home' })}
       />
     );
   return (

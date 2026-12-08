@@ -29,6 +29,7 @@ export type Match = {
   outcome: { who: 0 | 1 | null; price: number } | null;
   deadline: number;
   soldAt: number;
+  quit?: 0 | 1;
   v: number;
 };
 
@@ -186,6 +187,7 @@ export type DView = {
   startsIn: number;
   turnLeft: number;
   oppAway: boolean;
+  quit: 0 | 1 | null;
   v: number;
 };
 
@@ -197,7 +199,7 @@ export const viewOf = (m: Match, me: 0 | 1, now: number): DView => ({
   modeId: m.modeId,
   seed: m.seed,
   names: [m.p[0]?.name ?? '…', m.p[1]?.name ?? '…'],
-  picks: m.picks,
+  picks: m.quit === undefined ? m.picks : m.picks.map((a, i) => (i === m.quit ? [] : a)),
   round: m.round,
   phase: m.phase,
   price: m.price,
@@ -211,5 +213,14 @@ export const viewOf = (m: Match, me: 0 | 1, now: number): DView => ({
   startsIn: Math.max(0, m.deadline - TURN_MS - now),
   turnLeft: m.phase === 'bidding' ? Math.max(0, m.deadline - now) : 0,
   oppAway: now - (m.p[other(me)]?.seen ?? 0) > 15000,
+  quit: m.quit ?? null,
   v: m.v,
 });
+
+export const doQuit = (m: Match, i: 0 | 1): boolean => {
+  if (m.status !== 'live') return false;
+  m.quit = i;
+  m.status = 'done';
+  m.v++;
+  return true;
+};

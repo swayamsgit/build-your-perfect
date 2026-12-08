@@ -35,3 +35,17 @@ export const PurseChip = ({ left, name }: { left: number; name: string }) => {
     </button>
   );
 };
+
+export const BackBtn = ({ onClick, label = 'Back', fixed }: { onClick: () => void; label?: string; fixed?: boolean }) => (
+  <button className={`byp-back ${fixed ? 'fx' : ''}`} onClick={onClick} aria-label={label}><span>‹</span>{label}</button>
+);
+
+export const LeaveConfirm = ({ onStay, onLeave, versus }: { onStay: () => void; onLeave: () => void; versus?: boolean | undefined }) => (
+  <div className="byp-conf" role="dialog" aria-modal="true">
+    <div className="box">
+      <b>Leave this match?</b>
+      <p>{versus ? 'Your opponent gets the win and is told you left.' : 'Your progress on this draft is lost.'}</p>
+      <div className="r"><button className="stay" onClick={onStay}>Keep playing</button><button className="out" onClick={onLeave}>Leave</button></div>
+    </div>
+  </div>
+);

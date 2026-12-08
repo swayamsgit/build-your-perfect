@@ -24,3 +24,4 @@ export type ThemeRes = { ok: boolean; theme?: unknown; source?: 'ai' | 'cache' |
 export const themeGenerate = async (prompt: string): Promise<ThemeRes> =>
   j(await fetch('/api/theme/generate', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ prompt }) }));
 export const themeStatus = async (): Promise<{ ai: boolean }> => j(await fetch('/api/theme/status'));
+export const duelLeave = (cid: string, code: string) => post('leave', { cid, code });

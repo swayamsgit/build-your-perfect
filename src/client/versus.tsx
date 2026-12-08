@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { MODES } from '../shared/modes';
 import { BUDGET, makeSetup, type Seat } from '../shared/engine';
 import { modeById, type DView } from '../shared/duel';
-import { duelAct, duelCancel, duelCreate, duelJoin, duelQueue, duelState, type DuelRes } from './api';
+import { duelAct, duelCancel, duelLeave, duelCreate, duelJoin, duelQueue, duelState, type DuelRes } from './api';
 import type { Act, G, Side } from './logic';
 import { FightPlay } from './fight';
 import { PlainPlay } from './plain';
@@ -154,9 +154,14 @@ export const Versus = ({ ui, onHome, onBot, onFinish }: { ui: UiMode; onHome: ()
         <Play
           start={g}
           label=""
+          versus
           remote={{ dispatch: act, left, away: view.oppAway }}
-          onDone={(fin) => { if (doneRef.current) return; doneRef.current = true; onFinish(fin); }}
+          onExit={() => { void duelLeave(cid, code).catch(() => undefined); onHome(); }}
+          onDone={(fin) => { if (doneRef.current) return; doneRef.current = true; if (view.quit !== null) setTimeout(() => onFinish(fin), 2400); else onFinish(fin); }}
         />
+        {view.quit !== null && view.quit !== view.me && (
+          <div className="vs-over"><small>OPPONENT LEFT</small><b>You win the match</b></div>
+        )}
         {view.status === 'live' && startsIn > 0 && view.round === 0 && (
           <div className="vs-over">
             <small>MATCH FOUND</small>
