@@ -10,7 +10,7 @@ Build Your Perfect turns the "$20, build your perfect ___" trend into a daily ga
 
 Every day has one theme: Battlestation, Wedding, Apocalypse Bunker, Dessert Table, Heist Crew and 15 more. Eight items come up one at a time, each with a tier from S to D and a score you can't see. The price starts at $1 and climbs on every bell. Stay in, or throw in the towel. The last one in wins the item and pays what the other player quit at. You get $20 and five slots. After lot eight the hidden scores come out and the better build wins.
 
-It's staged as a boxing match. Mr. Gavel refs, every price tick is a punch, the loser hits the canvas and throws a towel, and a card slams in with whatever just got won. Each rival has a mouth on them. Hype Kyle screams, Gran Doris heckles, The Sniper barely speaks, Tightwad Tom has to ask his wife. Won items go on a shelf, and at the end both builds sit side by side on display.
+It's staged as a boxing match. Mr. Gavel refs, every price tick is a punch, the loser hits the canvas and throws a towel, and a card slams in with whatever just got won. Each rival has a mouth on them. Hype Kyle screams, Gran Doris heckles, The Sniper barely speaks, Tightwad Tom has to ask his wife. Won items don't just sit in a list. They land in a little scene of the thing you're building. In Battlestation your empty desk fills up as you win: the ultrawide monitor drops in with its screen glowing, the lamp flickers on, the plant sways, the RGB strip cycles, and a Standing desk physically lifts the whole setup. At the end both builds sit side by side so you can see who got the better room.
 
 ## Why it works on Reddit
 

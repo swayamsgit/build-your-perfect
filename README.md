@@ -10,6 +10,8 @@ The auction is staged as a boxing match. Mr. Gavel is the ref, your rival is acr
 
 Everything on screen is drawn in code. The characters are SVG busts with eight moods each (blink, sweat, KO, heart eyes and so on), no image files.
 
+Won items land in a scene of the thing you are building. In Battlestation the desk starts empty and fills up as you win: monitor, keyboard, lamp, plant, chair, router, RGB strip and so on, each drawn in SVG and animated. Other modes show your items on a themed backdrop. The results screen shows both builds as scenes.
+
 There is also a Plain mode, a flat sticker-style version of the same game, switchable from the home screen.
 
 ## How a round works
