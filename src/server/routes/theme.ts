@@ -9,13 +9,34 @@ const DAILY = 6;
 const BLOCK = /(nazi|hitler|swastika|porn|nsfw|sex|nude|rape|kill yourself|slur|n[i1]gg|fag)/i;
 
 const SYS = `You design a visual theme for a mobile auction game called Build Your Perfect. The player gives a short theme idea (a movie, a vibe, a place). Reply with ONE JSON object only.
-Rules: dark moody background (bg must be a very dark hex), bright accent colors. Keep text short and playful, never offensive, no real people's full names, no slurs.
+Rules: NEVER use real franchise, movie, game, cartoon or celebrity character names or trademarks anywhere (no Joker, Batman, Plankton, Mario and so on). Invent original characters and an original title that are only inspired by the vibe of the idea. Dark moody background (bg must be a very dark hex), bright accent colors. Keep text short and playful, never offensive, no real people's full names, no slurs.
 Fields: name (max 22 chars), bg, gold (main accent), red (second accent), blue (third accent), cream (light text), font (one of: anton, bangers, pixel, cinzel, marker), cta (max 22 chars, button text for entering the auction), tagline (max 40 chars), ref (name of the auctioneer, max 16 chars), rivals (array of exactly 4 short character names, max 16 chars each, fitting the theme), gavelBid (3 short auctioneer lines asking for a bid, use {p} for price), soldYou (3 lines when the player wins a lot), soldRival (3 lines when the rival wins a lot), rivalBid (3 taunts when the rival raises), rivalDrop (3 lines when the rival gives up), rivalWin (3 lines when the rival wins). Lines max 38 chars.`;
 
 const hash = (s: string) => {
   let h = 5381;
   for (const c of s) h = ((h * 33) ^ c.charCodeAt(0)) >>> 0;
   return h.toString(36);
+};
+
+
+const BANNED = /\b(batman|robin|joker|riddler|penguin|catwoman|bane|alfred|gotham|superman|spider-?man|mario|luigi|bowser|pikachu|spongebob|patrick|squidward|plankton|krabs|sandy|mickey|minnie|donald|goofy|elsa|anna|barbie|ken|harry|potter|hermione|voldemort|dumbledore|darth|vader|yoda|luke|skywalker|jedi|sith|thanos|hulk|thor|loki|iron ?man|shrek|simpsons?|homer|bart|naruto|goku|sonic|zelda|link|ganon|pokemon|disney|marvel|dc|jack sparrow|mortal kombat|minecraft|creeper|steve|fortnite|batcave|bat-cave|bikini bottom|bat|dark knight|gordon|bruce wayne|wayne|mr\.? krabs|gary|bubble bass|larry)\b/i;
+const FILL_NAMES = ['Mr Vex', 'Dame Ember', 'Old Crow', 'Lady Static', 'Big Moth', 'Captain Dusk'];
+const GENERIC = ['Do I hear {p}?', 'Going once at {p}!', 'Who will top {p}?'];
+const clean = (t: import('../../shared/theme').Theme, prompt: string): import('../../shared/theme').Theme => {
+  const words = prompt.toLowerCase().split(/\s+/).filter((w) => w.length >= 4 && !/^(themed|theme|style|with|from|that|this|game|ui)$/.test(w));
+  const bad = (x: string) => BANNED.test(x) || words.some((w) => x.toLowerCase().includes(w));
+  const nm = (x: string, i: number) => (bad(x) ? FILL_NAMES[i % FILL_NAMES.length]! : x);
+  const ln = (a: string[]) => { const o = a.map((x) => (bad(x) ? '' : x)).filter(Boolean); return o.length ? o : GENERIC; };
+  return {
+    ...t,
+    name: bad(t.name) ? 'Custom Night' : t.name,
+    tagline: bad(t.tagline) ? 'Your look. Your rules.' : t.tagline,
+    cta: bad(t.cta) ? 'Enter the ring' : t.cta,
+    ref: nm(t.ref, 4),
+    rivals: t.rivals.map((x, i) => nm(x, i)) as typeof t.rivals,
+    gavelBid: ln(t.gavelBid), soldYou: ln(t.soldYou), soldRival: ln(t.soldRival),
+    rivalBid: ln(t.rivalBid), rivalDrop: ln(t.rivalDrop), rivalWin: ln(t.rivalWin),
+  };
 };
 
 const apiKey = async (): Promise<string | undefined> => {
@@ -59,7 +80,7 @@ theme.post('/generate', async (c) => {
       const j = (await r.json()) as { candidates?: { content?: { parts?: { text?: string }[] } }[] };
       const txt = j.candidates?.[0]?.content?.parts?.[0]?.text;
       if (!txt) continue;
-      const t = sanitize({ ...(JSON.parse(txt) as object), id: 'ai' }, DEFAULT);
+      const t = clean(sanitize({ ...(JSON.parse(txt) as object), id: 'ai' }, DEFAULT), prompt);
       await redis.set(ck, JSON.stringify(t), { expiration: new Date(Date.now() + 7 * 86400 * 1000) });
       return c.json({ ok: true, theme: t, source: 'ai' });
     } catch { /* try next */ }
