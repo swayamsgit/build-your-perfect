@@ -33,5 +33,5 @@ Devvit Web, React, TypeScript, Express, Redis, SVG, WebAudio
 
 - App: https://developers.reddit.com/apps/build-your-perfect
 - Demo post: https://www.reddit.com/r/BuildYourPerfect/comments/1yg48u8/build_your_perfect_todays_20_draft_5_items_one/
-- Code: (GitHub link, pending)
+- Code: https://github.com/swayamsgit/build-your-perfect
 - Video: (under 1 min, optional)

@@ -1,3 +1,4 @@
+import { BuildScene } from './scene';
 import { useEffect, useLayoutEffect, useReducer, useRef, useState } from 'react';
 import { MODES, tierOf, type Item, type Mode } from '../shared/modes';
 import { BUDGET, MAX_PICKS, ROUNDS, dailyModeFor, emojiLine, grade, hashStr, seatLeft, seatScore, seatSpent, todayKey, type Seat } from '../shared/engine';
@@ -94,7 +95,14 @@ const fill = (s: string, p: number) => s.replace('{p}', String(p)).replace('{q}'
 
 /* ---------------------------------------------------------------- shelf */
 
-const Shelf = ({ seat, label, mini, justRound }: { seat: Seat; label: string; mini?: boolean; justRound?: number | undefined }) => (
+const Shelf = ({ seat, label, mini, justRound, mode }: { seat: Seat; label: string; mini?: boolean; justRound?: number | undefined; mode?: Mode }) => mode && mode.id === 'desk' && !mini ? (
+  <div className="f-shelf scn">
+    <div className="f-shelf-h"><span>{label}</span><b>${seatLeft(seat)} left</b></div>
+    <BuildScene seat={seat} mode={mode} base={250} step={0} crop />
+  </div>
+) : mode && mode.id === 'desk' && mini ? (
+  <div className="f-rl"><span>{label}</span><b>{seat.picks.map((p) => p.item.emoji).join(' ') || '…'}</b><i>${seatLeft(seat)} left</i></div>
+) : (
   <div className={`f-shelf ${mini ? 'mini' : ''}`}>
     <div className="f-shelf-h"><span>{label}</span><b>${seatLeft(seat)} left</b></div>
     <div className="f-slots">
@@ -279,8 +287,8 @@ export const FightPlay = ({ start, onDone, label }: { start: G; onDone: (g: G) =
           </div>
         </div>
       </div>
-      <Shelf seat={g.you} label="Your shelf" justRound={sold && w === 'you' ? g.round : undefined} />
-      <Shelf seat={g.rival} label={short(rname, 14)} mini justRound={sold && w === 'rival' ? g.round : undefined} />
+      <Shelf seat={g.you} mode={g.setup.mode} label="Your shelf" justRound={sold && w === 'you' ? g.round : undefined} />
+      <Shelf seat={g.rival} mode={g.setup.mode} label={short(rname, 14)} mini justRound={sold && w === 'rival' ? g.round : undefined} />
       <button className="f-drop" disabled={!youIn} onClick={() => { sfx.tap(); dispatch({ t: 'drop' }); }}>
         <span>{youIn ? 'Throw in the towel' : sold ? '…' : seatLeft(g.you) < 1 ? "You're broke" : 'Hand full'}</span>
         <small>{label}</small>
@@ -344,6 +352,8 @@ export const FightResults = ({ g, meta, onHome, onAgain }: { g: G; meta: Meta; o
           <div className={`pod ${!won && !tie ? 'w' : ''}`}><StaticFace id={rid} mood={theirMood} /><b>{short(g.rival.name.toUpperCase(), 11)}</b></div>
         </div>
         <div className="f-grade"><b>{gr.label}</b> · {gr.line}</div>
+        <div className="f-scene-wrap"><BuildScene seat={g.you} mode={g.setup.mode} base={400} step={300} /><span className="tag">YOUR BUILD</span></div>
+        <div className="f-scene-wrap"><BuildScene seat={g.rival} mode={g.setup.mode} base={700} step={300} /><span className="tag">{short(g.rival.name.toUpperCase(), 14)}'S BUILD</span></div>
         <div className="f-displays">
           <Display seat={g.you} title="Your build" win={won} delay={300} />
           <Display seat={g.rival} title={short(g.rival.name, 14)} win={!won && !tie} delay={500} />

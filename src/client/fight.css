@@ -222,3 +222,21 @@ html[data-theme='c'] .uitoggle { margin: 0 0 8px; border-color: #111; }
 .f-confetti { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 15; }
 .f-confetti i { position: absolute; top: -12px; width: 8px; height: 14px; animation: fall 2.6s linear both; }
 @keyframes fall { to { transform: translateY(560px) rotate(540deg); } }
+
+/* build scenes */
+.sc { display: block; width: 100%; height: auto; border: 3px solid #111; border-radius: 8px; background: #111; }
+.sc-in { transform-box: fill-box; transform-origin: 50% 100%; animation: scin .6s cubic-bezier(.2,1.7,.4,1) both; }
+@keyframes scin { 0% { opacity: 0; transform: translateY(-26px) scale(.4); } 70% { opacity: 1; } 100% { opacity: 1; transform: none; } }
+.blink { animation: blk 1.1s steps(2) infinite; } .blink.b2 { animation-delay: .4s; }
+@keyframes blk { 50% { opacity: .2; } }
+.wifi { animation: wf 1.6s ease-in-out infinite; } @keyframes wf { 50% { opacity: .35; } }
+.rgbstrip, .rgbglow { animation: rgb 3s linear infinite; } @keyframes rgb { to { filter: hue-rotate(360deg); } }
+.lampglow { animation: lg 3s ease-in-out infinite; } @keyframes lg { 50% { opacity: .12; } }
+.steam { animation: st 2s ease-in-out infinite; } @keyframes st { 50% { transform: translateY(-3px); opacity: .2; } }
+.sway { transform-box: fill-box; transform-origin: 50% 100%; animation: sw 3s ease-in-out infinite; } @keyframes sw { 50% { transform: rotate(3deg); } }
+.f-scene-wrap { margin: 6px 0 8px; position: relative; }
+.f-scene-wrap .tag { position: absolute; left: 8px; top: 8px; font: 400 14px var(--disp); background: #111; color: var(--gold); padding: 2px 8px; border-radius: 4px; }
+.f-shelf.scn .sc { border-width: 2px; } @media (max-height: 640px) { .f-shelf.scn .sc { max-height: 92px; } }
+.f-rl { display: flex; align-items: center; gap: 8px; padding: 4px 8px; background: #231a4e; border: 2px solid #111; border-radius: 6px; margin-top: 4px; font: 400 12px var(--disp); color: #cfc6ff; text-transform: uppercase; white-space: nowrap; overflow: hidden; }
+.f-rl b { flex: 1; font: 400 14px var(--disp); letter-spacing: 2px; overflow: hidden; text-overflow: ellipsis; }
+.f-rl i { font: 700 10px var(--mono); color: var(--gold); font-style: normal; }
