@@ -87,6 +87,11 @@ Item photos are from Wikimedia Commons under their open licenses (CC0, public do
 - car-sports-coupe: [1959 Buckle Sports Coupe (20348154230).jpg](https://commons.wikimedia.org/wiki/File:1959_Buckle_Sports_Coupe_(20348154230).jpg) by Jeremy from Sydney, Australia, CC BY 2.0
 - car-tractor: [Tractor New Holland T6.165 plowing (Zadobrova, Ljubljana).jpg](https://commons.wikimedia.org/wiki/File:Tractor_New_Holland_T6.165_plowing_(Zadobrova,_Ljubljana).jpg) by Petar Milošević, CC BY-SA 4.0
 - car-used-police-car: [Swedish police car with lights on.jpg](https://commons.wikimedia.org/wiki/File:Swedish_police_car_with_lights_on.jpg) by ThibautRe, CC BY-SA 4.0
+- crew-climber: [Summitting Island Peak.jpg](https://commons.wikimedia.org/wiki/File:Summitting_Island_Peak.jpg) by Mountaineer, CC BY 3.0
+- crew-guy-on-the-phone: [Man talking on the phone in Montréal-Pierre Elliott Trudeau International Airport 006.jpg](https://commons.wikimedia.org/wiki/File:Man_talking_on_the_phone_in_Montr%C3%A9al-Pierre_Elliott_Trudeau_International_Airport_006.jpg) by Wilfredo Rodríguez (Wilfredor), CC0
+- crew-hacker: [SC2012 Benoit and the Mandelbrots.jpg](https://commons.wikimedia.org/wiki/File:SC2012_Benoit_and_the_Mandelbrots.jpg) by Steve Welburn, CC BY-SA 2.0
+- crew-lockpick: [Lock pick gun.jpg](https://commons.wikimedia.org/wiki/File:Lock_pick_gun.jpg) by Photograph:  wdwd, CC BY-SA 4.0
+- crew-the-cook: [Chef cooking fish from Lake Malawi.jpg](https://commons.wikimedia.org/wiki/File:Chef_cooking_fish_from_Lake_Malawi.jpg) by AmyAbroad, CC BY-SA 4.0
 - desk-cooling-pad: [Laptop cooler.JPG](https://commons.wikimedia.org/wiki/File:Laptop_cooler.JPG) by User:Littletung, CC BY-SA 3.0
 - desk-cup-warmer: [Atom Editor coffee mug, 2025-05-04.jpeg](https://commons.wikimedia.org/wiki/File:Atom_Editor_coffee_mug,_2025-05-04.jpeg) by Nylki, CC BY-SA 4.0
 - desk-desk-plant: [Modern workspace with a laptop, books, an apple, and a small potted plant on a bright desk.jpg](https://commons.wikimedia.org/wiki/File:Modern_workspace_with_a_laptop,_books,_an_apple,_and_a_small_potted_plant_on_a_bright_desk.jpg) by Shixart1985, CC BY 2.0
@@ -131,6 +136,10 @@ Item photos are from Wikimedia Commons under their open licenses (CC0, public do
 - island-volleyball-named-dave: [Beach volleyball ball.png](https://commons.wikimedia.org/wiki/File:Beach_volleyball_ball.png) by Beach_volleyball_ball.jpg: Thue
 derivative work: Amada44  ta, Public domain
 - island-water-bottle: [Metal Water Bottles.jpeg](https://commons.wikimedia.org/wiki/File:Metal_Water_Bottles.jpeg) by Amraepowell, CC0
+- lair-global-surveillance-wall: [Diagnostic monitors in the control room of Wendelstein 7-X.jpg](https://commons.wikimedia.org/wiki/File:Diagnostic_monitors_in_the_control_room_of_Wendelstein_7-X.jpg) by Siarhei Besarab, CC BY-SA 4.0
+- lair-robot-butler: [Ameca Generation 1.jpg](https://commons.wikimedia.org/wiki/File:Ameca_Generation_1.jpg) by Willy Jackson, CC BY-SA 4.0
+- lair-shark-tank: [Male whale shark at Georgia Aquarium.jpg](https://commons.wikimedia.org/wiki/File:Male_whale_shark_at_Georgia_Aquarium.jpg) by Zac Wolf, CC BY-SA 2.5
+- lair-volcano-base: [Tavurvur volcano edit.jpg](https://commons.wikimedia.org/wiki/File:Tavurvur_volcano_edit.jpg) by Taro Taylor  edit by Richard Bartz, CC BY 2.0
 - meal-avocado: [Avocado Hass - single and halved.jpg](https://commons.wikimedia.org/wiki/File:Avocado_Hass_-_single_and_halved.jpg) by Ivar Leidus, CC BY-SA 4.0
 - meal-bananas: [Bunch of bananas on sale.jpg](https://commons.wikimedia.org/wiki/File:Bunch_of_bananas_on_sale.jpg) by Wilfredo Rodríguez (Wilfredor), CC0
 - meal-broccoli: [Romanesco broccoli 2025 G2.jpg](https://commons.wikimedia.org/wiki/File:Romanesco_broccoli_2025_G2.jpg) by George Chernilevsky, CC BY 4.0
@@ -207,10 +216,12 @@ Derivative work:  Radomianin, CC BY-SA 4.0
 - wardrobe-tracksuit: [Tracksuit pants (AM 2017.66.26-15).jpg](https://commons.wikimedia.org/wiki/File:Tracksuit_pants_(AM_2017.66.26-15).jpg) by Adidas, CC BY 4.0
 - wardrobe-waterproof-boots: [Old friends.jpg](https://commons.wikimedia.org/wiki/File:Old_friends.jpg) by Herbythyme, CC BY-SA 4.0
 - wardrobe-wool-scarf: [Dura-Europos archival photograph, YUAG negative number 1933'510c-a~01 -object-id-3285.jpg](https://commons.wikimedia.org/wiki/File:Dura-Europos_archival_photograph,_YUAG_negative_number_1933%27510c-a~01_-object-id-3285.jpg) by anonymous, CC0
+- weekend-bakery-trip: [Bread Ahead Vanilla Doughnuts.jpg](https://commons.wikimedia.org/wiki/File:Bread_Ahead_Vanilla_Doughnuts.jpg) by Catherine Sharman, CC BY 2.0
+- weekend-board-game-night: [Board game pieces.jpg](https://commons.wikimedia.org/wiki/File:Board_game_pieces.jpg) by Mshuang2, CC0
 - weekend-call-an-old-friend: [Telephone in the Botanical Garden of Sao Paulo.jpg](https://commons.wikimedia.org/wiki/File:Telephone_in_the_Botanical_Garden_of_Sao_Paulo.jpg) by Wilfredo Rodríguez (Wilfredor), CC0
 - weekend-day-hike: [Landscape during Laugavegur hiking trail 2-CA reduced.jpg](https://commons.wikimedia.org/wiki/File:Landscape_during_Laugavegur_hiking_trail_2-CA_reduced.jpg) by Chmee2/Valtameri, CC BY 3.0
-- weekend-deep-clean-the-flat: [Variety of car cleaning and care products in hardware store in Germany.jpg](https://commons.wikimedia.org/wiki/File:Variety_of_car_cleaning_and_care_products_in_hardware_store_in_Germany.jpg) by Pittigrilli, CC0
 - weekend-game-marathon: [Xbox-360-Wireless-Controller-White.jpg](https://commons.wikimedia.org/wiki/File:Xbox-360-Wireless-Controller-White.jpg) by Evan-Amos, Public domain
+- weekend-long-bath: [Bathtub of Khan Pool Suite in Amantaka luxury Resort & Hotel in Luang Prabang Laos.jpg](https://commons.wikimedia.org/wiki/File:Bathtub_of_Khan_Pool_Suite_in_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg) by Basile Morin, CC BY-SA 4.0
 - weekend-movie-night: [Popcorn for movie night.jpg](https://commons.wikimedia.org/wiki/File:Popcorn_for_movie_night.jpg) by Lauren Stephan, CC BY-SA 4.0
 - weekend-read-a-book-outdoors: [Me reading a book on a park.jpg](https://commons.wikimedia.org/wiki/File:Me_reading_a_book_on_a_park.jpg) by Anne C, CC BY 4.0
 - weekend-sleep-until-noon: [Mother and newborn sleeping on a bamboo bed near a campfire in a house in Don Det Laos.jpg](https://commons.wikimedia.org/wiki/File:Mother_and_newborn_sleeping_on_a_bamboo_bed_near_a_campfire_in_a_house_in_Don_Det_Laos.jpg) by Basile Morin, CC BY-SA 4.0
