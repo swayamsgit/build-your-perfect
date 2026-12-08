@@ -263,3 +263,5 @@ html[data-theme='c'] .uitoggle { margin: 0 0 8px; border-color: #111; }
 .f-bidbar .towel.big { flex: 1; font-size: 18px; padding: 12px; }
 .f-bidbar .msg { flex: 1; color: #cfc6ff; font: 700 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; display: flex; align-items: center; justify-content: center; padding: 8px; }
 .f-bidbar > small { font: 700 9px var(--mono); letter-spacing: .12em; color: #8c82c4; text-align: center; }
+
+.f-sp-tag { font: 700 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: #ffd23f; text-align: center; margin-top: -2px; }
