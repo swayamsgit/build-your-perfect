@@ -472,3 +472,4 @@ html[data-theme=f] .toast{background:#000;color:#fff;border-radius:0}
 }
 
 @media (min-width: 900px) and (max-height: 620px) { html[data-theme] .app:has(.home) .rules { display: none; } html[data-theme] .app:has(.home) .modes { grid-template-columns: repeat(4, 1fr); } html[data-theme] .app:has(.home) .mode { min-height: 40px; padding: 5px 7px; } html[data-theme] .app:has(.home) .mode .n { font-size: 14px; } html[data-theme] .app:has(.home) .logo { font-size: 44px; } }
+.home .hl > *, .home .hr > *, .res .rl > *, .res .rr > *, .res .rl2 > * { flex-shrink: 0; }
