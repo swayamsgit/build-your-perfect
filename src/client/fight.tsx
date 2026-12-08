@@ -7,7 +7,7 @@ import type { InitResponse } from '../shared/api';
 import { postComment } from './api';
 import type { UiMode } from './plain';
 import { reduce, TICK, type G } from './logic';
-import { Count, type Meta } from './ui';
+import { Count, type Meta, PurseChip } from './ui';
 import { bust, CAST, glove, type CastId, type Mood } from './cast';
 import { sfx } from './sfx';
 
@@ -105,7 +105,7 @@ const Shelf = ({ seat, label, mini, justRound, mode }: { seat: Seat; label: stri
   <div className="f-rl"><span>{label}</span><b>{seat.picks.map((p) => p.item.emoji).join(' ') || '…'}</b><i>${seatLeft(seat)} left</i></div>
 ) : (
   <div className={`f-shelf ${mini ? 'mini' : ''}`}>
-    <div className="f-shelf-h"><span>{label}</span><b>${seatLeft(seat)} left</b></div>
+    <div className="f-shelf-h"><span>{label}</span><b className={mini ? "rv" : ""}>${seatLeft(seat)} left</b></div>
     <div className="f-slots">
       {Array.from({ length: MAX_PICKS }, (_, i) => {
         const p = seat.picks[i];
@@ -298,6 +298,7 @@ export const FightPlay = ({ start, onDone, label }: { start: G; onDone: (g: G) =
       </div>
       <Shelf seat={g.you} mode={g.setup.mode} label="Your shelf" justRound={sold && w === 'you' ? g.round : undefined} />
       <Shelf seat={g.rival} mode={g.setup.mode} label={short(rname, 14)} mini justRound={sold && w === 'rival' ? g.round : undefined} />
+      <PurseChip left={seatLeft(g.rival)} name={rname} />
       <div className={`f-bidbar ${myTurn ? 'my' : ''}`}>
         {myTurn && g.youCap >= 1 && canRaise ? (
           <>

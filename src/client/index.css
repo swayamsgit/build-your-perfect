@@ -391,8 +391,13 @@ html[data-theme=f] .toast{background:#000;color:#fff;border-radius:0}
 .pbid .prow { display: flex; gap: 6px; align-items: stretch; }
 .pbid .prow button { flex: 1; background: #26262d; color: #fff; border-radius: 5px; font-family: var(--disp); text-transform: uppercase; font-size: 18px; padding: 11px 4px 9px; box-shadow: 0 4px 0 #111; }
 .pbid .prow button:active { transform: translateY(3px); box-shadow: 0 1px 0 #111; }
-.pbid .prow b { flex: 0 0 70px; display: flex; align-items: center; justify-content: center; font-family: var(--disp); font-size: 30px; color: var(--accent, #ffd23f); }
+.pbid .prow b { flex: 0 0 70px; display: flex; align-items: center; justify-content: center; font-family: var(--disp); font-size: 30px; color: #111; }
 .pbid .prow .go { flex: 2.4; background: var(--accent, #ffd23f); color: #111; }
 .pbid .prow .quit { background: var(--red); box-shadow: 0 4px 0 #8f1d12; }
 .pbid .wait { flex: 1; text-align: center; padding: 16px 0; font-family: var(--mono); font-size: 13px; color: #aaa; }
 .pbid small { text-align: center; font-family: var(--mono); font-size: 11px; opacity: .6; }
+
+.purse-chip { display: flex; justify-content: space-between; align-items: center; width: 100%; gap: 8px; padding: 7px 12px; border-radius: 999px; border: 3px solid #111; background: #26262d; color: #cfc6ff; font: 700 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; box-shadow: 0 3px 0 #111; margin: 0 0 8px; }
+.purse-chip b { font: 400 17px/1 var(--disp); color: #ffd23f; letter-spacing: .03em; }
+.purse-chip:not(.on) { opacity: .8; }
+:root[data-purse='off'] .f-rl i, :root[data-purse='off'] .wallet:not(.me) b, :root[data-purse='off'] .f-shelf-h b.rv { visibility: hidden; }

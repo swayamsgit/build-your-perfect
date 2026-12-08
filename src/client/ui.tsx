@@ -23,3 +23,15 @@ export const Count = ({ to, ms = 700 }: { to: number; ms?: number }) => {
 
 export type Meta = { daily: boolean; res?: SubmitResponse | null; init?: InitResponse | null };
 
+
+export const PurseChip = ({ left, name }: { left: number; name: string }) => {
+  const [on, setOn] = useState(() => { try { return localStorage.getItem('byp:purse') !== 'off'; } catch { return true; } });
+  useEffect(() => { document.documentElement.dataset.purse = on ? 'on' : 'off'; }, [on]);
+  const flip = () => { const n = !on; setOn(n); try { localStorage.setItem('byp:purse', n ? 'on' : 'off'); } catch { /* ignore */ } };
+  return (
+    <button className={`purse-chip ${on ? 'on' : ''}`} onClick={flip}>
+      <span>{on ? '👁' : '🙈'} {name.length > 14 ? name.slice(0, 13) + '…' : name}'s purse</span>
+      <b>{on ? `$${left}` : 'tap to peek'}</b>
+    </button>
+  );
+};

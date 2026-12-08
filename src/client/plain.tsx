@@ -4,7 +4,7 @@ import { BUDGET, MAX_PICKS, ROUNDS, dailyModeFor, emojiLine, grade, seatLeft, se
 import type { InitResponse } from '../shared/api';
 import { postComment } from './api';
 import { reduce, TICK, type G } from './logic';
-import { cssVars, Count, type Meta } from './ui';
+import { cssVars, Count, PurseChip, type Meta } from './ui';
 
 export type UiMode = 'fight' | 'plain';
 const Slots = ({ seat, label, me }: { seat: Seat; label: string; me?: boolean }) => (
@@ -125,6 +125,7 @@ export const PlainPlay = ({ start, onDone, label }: { start: G; onDone: (g: G) =
         <Slots seat={g.rival} label={g.rival.emoji + ' ' + (g.rival.name.split(' ').pop() ?? '')} />
         <Slots seat={g.you} label="You" me />
       </div>
+      <PurseChip left={seatLeft(g.rival)} name={g.rival.name} />
       <div className="pbid">
         {canRaise ? (
           <>
