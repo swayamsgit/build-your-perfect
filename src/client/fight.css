@@ -240,3 +240,11 @@ html[data-theme='c'] .uitoggle { margin: 0 0 8px; border-color: #111; }
 .f-rl { display: flex; align-items: center; gap: 8px; padding: 4px 8px; background: #231a4e; border: 2px solid #111; border-radius: 6px; margin-top: 4px; font: 400 12px var(--disp); color: #cfc6ff; text-transform: uppercase; white-space: nowrap; overflow: hidden; }
 .f-rl b { flex: 1; font: 400 14px var(--disp); letter-spacing: 2px; overflow: hidden; text-overflow: ellipsis; }
 .f-rl i { font: 700 10px var(--mono); color: var(--gold); font-style: normal; }
+
+/* photos */
+.pic { display: block; object-fit: cover; border-radius: 8px; border: 2px solid #111; background: #eee; }
+.f-slot .pic { width: 34px; height: 34px; border-radius: 5px; border-width: 1.5px; }
+.f-shelf.mini .f-slot .pic { width: 22px; height: 22px; }
+.f-disp .it .e .pic { width: 34px; height: 34px; border-radius: 5px; }
+.f-belt-i .pic { width: 44px; height: 44px; border-radius: 8px; margin: 0 auto; }
+.f-reveal .em .pic { width: 118px; height: 118px; border-radius: 12px; border-width: 3px; margin: 0 auto; box-shadow: 0 6px 0 rgba(0,0,0,.25); }

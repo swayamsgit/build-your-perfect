@@ -1,4 +1,5 @@
 import { BuildScene } from './scene';
+import { Pic } from './pic';
 import { useEffect, useLayoutEffect, useReducer, useRef, useState } from 'react';
 import { MODES, tierOf, type Item, type Mode } from '../shared/modes';
 import { BUDGET, MAX_PICKS, ROUNDS, dailyModeFor, emojiLine, grade, hashStr, seatLeft, seatScore, seatSpent, todayKey, type Seat } from '../shared/engine';
@@ -110,7 +111,7 @@ const Shelf = ({ seat, label, mini, justRound, mode }: { seat: Seat; label: stri
         const p = seat.picks[i];
         return (
           <div key={i} className={`f-slot ${p ? 'full' : ''} ${p && p.round === justRound ? 'new' : ''}`}>
-            {p ? (<><span className="e">{p.item.emoji}</span><i>${p.paid}</i></>) : <span className="ph">{i + 1}</span>}
+            {p ? (<><span className="e"><Pic item={p.item} /></span><i>${p.paid}</i></>) : <span className="ph">{i + 1}</span>}
           </div>
         );
       })}
@@ -242,7 +243,7 @@ export const FightPlay = ({ start, onDone, label }: { start: G; onDone: (g: G) =
           <div key={shake} className={`f-stage ${shake > 0 ? 'shake' : ''}`} style={{ transform: `scale(${sc})` }}>
             <Arena />
             <div className="f-belt">
-              <div className="f-belt-i" key={g.round}>{item.emoji}</div>
+              <div className="f-belt-i" key={g.round}><Pic item={item} /></div>
               <div className="f-belt-n">{item.name}</div>
               <div className={`f-tier t${tier}`}>{tier}</div>
             </div>
@@ -272,7 +273,7 @@ export const FightPlay = ({ start, onDone, label }: { start: G; onDone: (g: G) =
                 <div className="rays" />
                 <div className="card">
                   <div className={`f-tier t${tier}`}>{tier}</div>
-                  <div className="em">{item.emoji}</div>
+                  <div className="em"><Pic item={item} /></div>
                   <div className="nm">{item.name}</div>
                   <div className="pd">{w === 'you' ? 'YOURS' : short(rname.toUpperCase(), 10) + "'S"} · ${g.outcome!.price}</div>
                 </div>
@@ -307,7 +308,7 @@ const Display = ({ seat, title, win, delay }: { seat: Seat; title: string; win: 
         const p = seat.picks[i];
         return p ? (
           <div key={i} className="it" style={{ animationDelay: `${delay + i * 170}ms` }}>
-            <span className="e">{p.item.emoji}</span>
+            <span className="e"><Pic item={p.item} /></span>
             <span className="n">{p.item.name}</span>
             <span className="v"><i>${p.paid}</i><b>{p.item.score}</b></span>
           </div>

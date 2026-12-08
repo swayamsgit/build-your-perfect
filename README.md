@@ -46,3 +46,22 @@ npx devvit upload
 `src/shared` holds the 20 modes and the deterministic auction engine, `src/server` is the Express API, `src/client` is the React UI (`fight.tsx` is Fight Night, `plain.tsx` is the sticker mode, `cast.ts` draws the characters).
 
 Fonts: Anton and Space Mono (SIL OFL), shipped through @fontsource.
+
+## Photo credits
+
+Item photos are from Wikimedia Commons under their open licenses (CC0, public domain, CC BY, CC BY-SA). Cropped square and resized. Items without a photo use drawn art.
+
+- desk-cooling-pad: [Laptop cooler.JPG](https://commons.wikimedia.org/wiki/File:Laptop_cooler.JPG) by User:Littletung, CC BY-SA 3.0
+- desk-cup-warmer: [Atom Editor coffee mug, 2025-05-04.jpeg](https://commons.wikimedia.org/wiki/File:Atom_Editor_coffee_mug,_2025-05-04.jpeg) by Nylki, CC BY-SA 4.0
+- desk-desk-plant: [Modern workspace with a laptop, books, an apple, and a small potted plant on a bright desk.jpg](https://commons.wikimedia.org/wiki/File:Modern_workspace_with_a_laptop,_books,_an_apple,_and_a_small_potted_plant_on_a_bright_desk.jpg) by Shixart1985, CC BY 2.0
+- desk-ergonomic-chair: [Buerostuhl (fcm).jpg](https://commons.wikimedia.org/wiki/File:Buerostuhl_(fcm).jpg) by Photograph:  Frank C. Müller, Baden-Baden, CC BY-SA 4.0
+- desk-fibre-internet: [Optical fiber connectors-optical patch cable-01ASD.jpg](https://commons.wikimedia.org/wiki/File:Optical_fiber_connectors-optical_patch_cable-01ASD.jpg) by Asurnipal, CC BY-SA 4.0
+- desk-light-up-rgb-strip: [RGB LED Strip.jpg](https://commons.wikimedia.org/wiki/File:RGB_LED_Strip.jpg) by Alexdarek, CC BY 4.0
+- desk-mechanical-keyboard: [Mechanical Keyboard.jpg](https://commons.wikimedia.org/wiki/File:Mechanical_Keyboard.jpg) by SolarMainframe, CC BY-SA 4.0
+- desk-noise-cancelling-headphones: [Headphones 1.jpg](https://commons.wikimedia.org/wiki/File:Headphones_1.jpg) by No machine-readable author provided. PJ assumed (based on co, CC BY-SA 3.0
+- desk-old-floppy-drive: [3.5-inch floppy disk drive (3).JPG](https://commons.wikimedia.org/wiki/File:3.5-inch_floppy_disk_drive_(3).JPG) by CyberXRef, CC BY-SA 3.0
+- desk-precision-mouse: [A wireless computer mouse.jpg](https://commons.wikimedia.org/wiki/File:A_wireless_computer_mouse.jpg) by Pixloom, CC BY-SA 4.0
+- desk-standing-desk: [Standing desk with stool.jpeg](https://commons.wikimedia.org/wiki/File:Standing_desk_with_stool.jpeg) by Kcida10 at English Wikipedia, CC0
+- desk-surge-protector: [APC SurgeArrest Surge Protector Power Strip (48968398472).jpg](https://commons.wikimedia.org/wiki/File:APC_SurgeArrest_Surge_Protector_Power_Strip_(48968398472).jpg) by Tony Webster from Minneapolis, Minnesota, United States, CC BY 2.0
+- desk-ultrawide-monitor: [Monitor ultrawide 21 9.jpg](https://commons.wikimedia.org/wiki/File:Monitor_ultrawide_21_9.jpg) by Lipsbaterando, CC BY-SA 4.0
+- desk-warm-desk-lamp: [A desk lamp.jpg](https://commons.wikimedia.org/wiki/File:A_desk_lamp.jpg) by AirbusA330772673, CC BY-SA 4.0
