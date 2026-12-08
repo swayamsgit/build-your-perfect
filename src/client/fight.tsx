@@ -460,7 +460,7 @@ export const FightHome = ({ init, onDaily, onPractice, onVersus, ui, setUi, them
         </div>
         <button className="f-cta big" onClick={() => { sfx.unlock(); sfx.bell(); onDaily(); }}>{init?.played ? "See tonight's result" : CUR?.cta ?? 'Enter the ring'}</button>
         <button className="f-cta" onClick={() => { sfx.unlock(); onVersus(); }}>Versus · friend or human</button>
-        <div className="f-rules"><div><b>$20</b>to spend</div><div><b>8</b>lots</div><div><b>5</b>max in hand</div></div>
+        <div className="f-rules"><div><b>$20</b>to spend</div><div><b>10</b>lots</div><div><b>5</b>max in hand</div></div>
         </div><div className="hr">
         <div className="f-cast">
           <h4>The opponents</h4>

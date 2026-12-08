@@ -2,7 +2,7 @@ import { MODES, type Item, type Mode } from './modes';
 
 export const BUDGET = 20;
 export const MAX_PICKS = 5;
-export const ROUNDS = 8;
+export const ROUNDS = 10;
 
 export const hashStr = (s: string): number => {
   let h = 2166136261;

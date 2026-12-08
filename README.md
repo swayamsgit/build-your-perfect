@@ -1,6 +1,6 @@
 # Build Your Perfect
 
-A daily Reddit game for two. You get $20 and eight items come up for auction one at a time. Either side can open the bid at any amount, and the opener is random per lot. Then it is a real bidding war: the rival raises $1, or $2 to $3 when it badly wants the lot, and you raise by $1, by a custom amount, or throw in the towel. Whoever quits first loses the lot, and the top bidder pays their own bid. Five items max, then the hidden scores come out and the better build wins.
+A daily Reddit game for two. You get $20 and ten items come up for auction one at a time. Either side can open the bid at any amount, and the opener is random per lot. Then it is a real bidding war: the rival raises $1, or $2 to $3 when it badly wants the lot, and you raise by $1, by a custom amount, or throw in the towel. Whoever quits first loses the lot, and the top bidder pays their own bid. Five items max, then the hidden scores come out and the better build wins.
 
 Made with Devvit Web (React, Express, Redis) for the Reddit Game of the Day hackathon. It runs as an interactive post, and the whole thing is one card in the feed that opens into a full-screen ring.
 
@@ -8,7 +8,7 @@ There is also a Plain mode, a flat sticker-style version of the same bidding gam
 
 ## Versus (multiplayer)
 
-Tap Versus on the home screen to play a real person in the same live bidding war. Play a friend gives you a four letter room code to share, your friend taps Join with code. Find a random human drops you in a queue and pairs you with the next person who shows up, falling back to a bot after 20 seconds. Both players get the same eight lots, bids alternate with a 20 second turn clock, and the match state lives on the server in Redis. Run out the clock or leave and the lot goes to the other side.
+Tap Versus on the home screen to play a real person in the same live bidding war. Play a friend gives you a four letter room code to share, your friend taps Join with code. Find a random human drops you in a queue and pairs you with the next person who shows up, falling back to a bot after 20 seconds. Both players get the same ten lots, bids alternate with a 20 second turn clock, and the match state lives on the server in Redis. Run out the clock or leave and the lot goes to the other side.
 
 ## The fight
 
@@ -25,7 +25,7 @@ Won items land in a scene of the thing you are building. In Battlestation the de
 3. Either you or the rival opens at any price. Raise with the stepper or the +$1 / +$3 / +$5 chips, go all in, or give up to throw in the towel. Your bid can never go over your remaining budget.
 4. Last one in wins the item and pays the price the other player dropped at. A tie is settled by a seeded draw.
 5. You can hold five items and spend $20 in total. Spend early and you will be broke when the S-tier shows up.
-6. After lot eight the scores are revealed and both builds go on display shelves.
+6. After lot ten the scores are revealed and both builds go on display shelves.
 
 ## Who you fight
 

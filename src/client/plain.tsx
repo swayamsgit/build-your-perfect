@@ -260,7 +260,7 @@ export const PlainHome = ({ init, onDaily, onPractice, onVersus, ui, setUi }: { 
         <button className="cta alt" onClick={onVersus}>Versus: friend or human</button>
         <div className="rules">
           <div><b>$20</b>to spend</div>
-          <div><b>8</b>items drop</div>
+          <div><b>10</b>items drop</div>
           <div><b>5</b>max in hand</div>
         </div>
         <div className="sec"><span>Practice vs bots</span><span>{MODES.length} modes</span></div>
