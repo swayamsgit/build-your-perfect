@@ -71,26 +71,97 @@ export const DeskScene = ({ seat, base = 0, step = 120, crop }: { seat: Seat; ba
 };
 
 /* Everything else: items laid out on a themed backdrop */
+type Kind = 'table' | 'outdoor' | 'dark' | 'stage' | 'room';
+const KIND: Record<string, Kind> = {
+  meal: 'table', dessert: 'table', pizza: 'table', morning: 'table',
+  trip: 'outdoor', island: 'outdoor', weekend: 'outdoor', pet: 'outdoor',
+  bunker: 'dark', lair: 'dark', crew: 'dark',
+  band: 'stage', power: 'stage', party: 'stage', startup: 'stage',
+};
+
+const Backdrop = ({ kind, color }: { kind: Kind; color: string }) => {
+  if (kind === 'table') {
+    return (
+      <g>
+        <rect width="300" height="200" fill={color} />
+        <rect width="300" height="200" fill="#000" opacity=".25" />
+        <g fill="#fff" opacity=".16">{Array.from({ length: 10 }, (_, i) => <rect key={i} x={i * 32 - 8} y="0" width="16" height="200" />)}</g>
+        <g fill="#fff" opacity=".12">{Array.from({ length: 7 }, (_, i) => <rect key={i} x="0" y={i * 32 - 4} width="300" height="14" />)}</g>
+        <ellipse cx="150" cy="154" rx="138" ry="40" fill="#000" opacity=".3" />
+        <ellipse cx="150" cy="146" rx="138" ry="40" fill="#f4f1ea" stroke="#111" strokeWidth="3" />
+        <ellipse cx="150" cy="146" rx="112" ry="30" fill="#e5dfcf" stroke="#111" strokeWidth="1.5" />
+      </g>
+    );
+  }
+  if (kind === 'outdoor') {
+    return (
+      <g>
+        <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#3aa0e8" /><stop offset="1" stopColor="#ffd7a1" /></linearGradient></defs>
+        <rect width="300" height="200" fill="url(#sky)" />
+        <circle cx="236" cy="48" r="22" fill="#fff2b3" stroke="#111" strokeWidth="2.5" />
+        <g fill="#fff" opacity=".9"><ellipse cx="60" cy="40" rx="30" ry="9" /><ellipse cx="82" cy="34" rx="20" ry="9" /><ellipse cx="170" cy="62" rx="26" ry="7" /></g>
+        <path d="M0 126q60 -22 130 -4t170 -8v90H0z" fill={color} stroke="#111" strokeWidth="3" />
+        <path d="M0 160q80 -14 150 0t150 -6v46H0z" fill="#e9c98a" stroke="#111" strokeWidth="3" />
+      </g>
+    );
+  }
+  if (kind === 'dark') {
+    return (
+      <g>
+        <rect width="300" height="200" fill="#2a2d31" />
+        <g stroke="#1d1f22" strokeWidth="2">{[0, 40, 80, 120].map((y) => <path key={y} d={`M0 ${y}H300`} />)}{[30, 90, 150, 210, 270].map((x) => <path key={x} d={`M${x} 0V150`} />)}</g>
+        <path d="M150 0V20" stroke="#111" strokeWidth="3" /><path d="M126 36l12 -16h24l12 16z" fill="#ffb347" stroke="#111" strokeWidth="2" />
+        <polygon points="130,36 170,36 230,170 70,170" fill="#ffd27a" opacity=".12" className="lampglow" />
+        <rect y="150" width="300" height="50" fill="#3a3d42" />
+        <g>{Array.from({ length: 12 }, (_, i) => <polygon key={i} points={`${i * 28 - 10},196 ${i * 28 + 8},196 ${i * 28 + 20},178 ${i * 28 + 2},178`} fill={i % 2 ? '#111' : color} opacity=".85" />)}</g>
+        <rect y="150" width="300" height="3" fill="#111" />
+      </g>
+    );
+  }
+  if (kind === 'stage') {
+    return (
+      <g>
+        <rect width="300" height="200" fill="#16102a" />
+        <g fill={color} opacity=".95"><path d="M0 0h58q-8 70 -10 150H0z" /><path d="M300 0h-58q8 70 10 150h48z" /></g>
+        <g stroke="#000" opacity=".25" strokeWidth="3">{[14, 28, 42].map((x) => <path key={x} d={`M${x} 0V150`} />)}{[258, 272, 286].map((x) => <path key={x} d={`M${x} 0V150`} />)}</g>
+        <polygon points="130,0 170,0 250,150 50,150" fill="#fff6c8" opacity=".14" className="lampglow" />
+        <rect y="146" width="300" height="54" fill="#6b4a2b" stroke="#111" strokeWidth="3" />
+        <g stroke="#4d3320" strokeWidth="2">{[0, 50, 100, 150, 200, 250].map((x) => <path key={x} d={`M${x} 146L${x - 14} 200`} />)}</g>
+        <g fill="#ffd23f">{[40, 90, 150, 210, 260].map((x) => <circle key={x} cx={x} cy="10" r="4" className="blink" />)}</g>
+      </g>
+    );
+  }
+  return (
+    <g>
+      <rect width="300" height="200" fill={color} />
+      <rect width="300" height="200" fill="#000" opacity=".3" />
+      <g fill="#fff" opacity=".07">{Array.from({ length: 9 }, (_, i) => <circle key={i} cx={20 + i * 34} cy={24 + (i % 3) * 14} r={30 + (i % 4) * 6} />)}</g>
+      <rect x="196" y="22" width="64" height="46" rx="3" fill="#0e1c33" stroke="#111" strokeWidth="3" /><path d="M228 22V68M196 45H260" stroke="#111" strokeWidth="2" />
+      <rect y="150" width="300" height="50" fill="#8a5a33" stroke="#111" strokeWidth="3" />
+      <g stroke="#6a4325" strokeWidth="2">{[160, 176, 192].map((y) => <path key={y} d={`M0 ${y}H300`} />)}</g>
+      <ellipse cx="150" cy="172" rx="120" ry="14" fill="#d1261b" opacity=".85" stroke="#111" strokeWidth="2" />
+    </g>
+  );
+};
+
 export const SpreadScene = ({ seat, mode, base = 0, step = 120 }: { seat: Seat; mode: Mode; base?: number; step?: number }) => {
   const n = seat.picks.length;
-  const pos = [[50, 108], [150, 92], [250, 108], [100, 150], [200, 150]];
+  const kind = KIND[mode.id] ?? 'room';
+  const pos = kind === 'table'
+    ? [[56, 112], [150, 96], [244, 112], [104, 140], [196, 140]]
+    : [[48, 104], [150, 90], [252, 104], [98, 144], [202, 144]];
   return (
     <svg className="sc" viewBox="0 0 300 200" role="img" aria-label="Your build">
-      <rect width="300" height="200" fill={mode.color} />
-      <rect width="300" height="200" fill="#000" opacity=".28" />
-      <g fill="#fff" opacity=".07">{Array.from({ length: 9 }, (_, i) => <circle key={i} cx={20 + i * 34} cy={24 + (i % 3) * 14} r={30 + (i % 4) * 6} />)}</g>
-      <ellipse cx="150" cy="150" rx="140" ry="40" fill="#000" opacity=".25" />
-      <ellipse cx="150" cy="144" rx="140" ry="40" fill="#f6e8c3" stroke="#111" strokeWidth="3" />
-      <ellipse cx="150" cy="144" rx="124" ry="33" fill="none" stroke="#111" strokeWidth="1.5" strokeDasharray="4 5" opacity=".4" />
-      {!n && <text x="150" y="150" textAnchor="middle" fontFamily="Bangers, Impact, sans-serif" fontSize="20" fill="#111" opacity=".4">NOTHING YET</text>}
+      <Backdrop kind={kind} color={mode.color} />
+      {!n && <text x="150" y="160" textAnchor="middle" fontFamily="Bangers, Impact, sans-serif" fontSize="20" fill="#111" opacity=".4">NOTHING YET</text>}
       {seat.picks.map((p, i) => {
         const [x, y] = pos[i] ?? [150, 120];
         return (
           <g key={p.item.id} className="sc-in" style={{ animationDelay: `${base + i * step}ms`, transformOrigin: `${x}px ${y}px` }}>
-            <ellipse cx={x} cy={y + 20} rx="22" ry="5" fill="#000" opacity=".25" />
-            <text x={x} y={y + 14} textAnchor="middle" fontSize="44">{p.item.emoji}</text>
-            <rect x={x - 28} y={y + 24} width="56" height="12" rx="3" fill="#111" />
-            <text x={x} y={y + 33.5} textAnchor="middle" fontFamily="ui-monospace, monospace" fontWeight="700" fontSize="8" fill="#ffd23f">{p.item.name.length > 11 ? p.item.name.slice(0, 10) + '…' : p.item.name}</text>
+            <ellipse cx={x} cy={y + 22} rx="22" ry="5" fill="#000" opacity=".3" />
+            <text x={x} y={y + 16} textAnchor="middle" fontSize="46">{p.item.emoji}</text>
+            <circle cx={x} cy={y - 2} r="27" fill="#fff" opacity=".13" /><rect x={x - 38} y={y + 26} width="76" height="12" rx="3" fill="#111" />
+            <text x={x} y={y + 35.5} textAnchor="middle" fontFamily="ui-monospace, monospace" fontWeight="700" fontSize="8" fill="#ffd23f">{p.item.name.length > 17 ? p.item.name.slice(0, 16) + '…' : p.item.name}</text>
           </g>
         );
       })}
