@@ -136,6 +136,8 @@ Item photos are from Wikimedia Commons under their open licenses (CC0, public do
 - island-volleyball-named-dave: [Beach volleyball ball.png](https://commons.wikimedia.org/wiki/File:Beach_volleyball_ball.png) by Beach_volleyball_ball.jpg: Thue
 derivative work: Amada44  ta, Public domain
 - island-water-bottle: [Metal Water Bottles.jpeg](https://commons.wikimedia.org/wiki/File:Metal_Water_Bottles.jpeg) by Amraepowell, CC0
+- lair-dramatic-organ: [Laon Cathedral Organ 01.JPG](https://commons.wikimedia.org/wiki/File:Laon_Cathedral_Organ_01.JPG) by Uoaei1, CC BY-SA 4.0
+- lair-evil-lab: [Barbara McClintock (1902-1992) shown in her laboratory in 1947.jpg](https://commons.wikimedia.org/wiki/File:Barbara_McClintock_(1902-1992)_shown_in_her_laboratory_in_1947.jpg) by Smithsonian Institution/Science Service; Restored by Adam Cu, Public domain
 - lair-global-surveillance-wall: [Diagnostic monitors in the control room of Wendelstein 7-X.jpg](https://commons.wikimedia.org/wiki/File:Diagnostic_monitors_in_the_control_room_of_Wendelstein_7-X.jpg) by Siarhei Besarab, CC BY-SA 4.0
 - lair-robot-butler: [Ameca Generation 1.jpg](https://commons.wikimedia.org/wiki/File:Ameca_Generation_1.jpg) by Willy Jackson, CC BY-SA 4.0
 - lair-shark-tank: [Male whale shark at Georgia Aquarium.jpg](https://commons.wikimedia.org/wiki/File:Male_whale_shark_at_Georgia_Aquarium.jpg) by Zac Wolf, CC BY-SA 2.5
@@ -192,6 +194,10 @@ Edited, Public domain
 - pizza-roasted-garlic: [Roasted garlic toast.jpg](https://commons.wikimedia.org/wiki/File:Roasted_garlic_toast.jpg) by Fumikas Sagisavas, CC0
 - pizza-san-marzano-sauce: [Fresh Tomato Sauce (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Fresh_Tomato_Sauce_(Unsplash).jpg) by Dennis Klein klein2, CC0
 - pizza-sweetcorn: [VegCorn.jpg](https://commons.wikimedia.org/wiki/File:VegCorn.jpg) by The original Uploader was wstoakLL at English Wikipedia, Public domain
+- startup-fancy-office: [Modern office development in the Zabłocie district, 2026, Kraków, Poland.jpg](https://commons.wikimedia.org/wiki/File:Modern_office_development_in_the_Zab%C5%82ocie_district,_2026,_Krak%C3%B3w,_Poland.jpg) by Igor123121, CC BY 4.0
+- startup-free-coffee-machine: [Coffee machine 2022.jpg](https://commons.wikimedia.org/wiki/File:Coffee_machine_2022.jpg) by Abdulla Al Muhairi, CC0
+- startup-great-engineer: [Alper Koçer.jpg](https://commons.wikimedia.org/wiki/File:Alper_Ko%C3%A7er.jpg) by Alper Koçer, CC BY-SA 4.0
+- startup-sharp-designer: [Logo designer using pen and paper.jpg](https://commons.wikimedia.org/wiki/File:Logo_designer_using_pen_and_paper.jpg) by Claireneon, CC BY-SA 4.0
 - trip-camping-by-a-lake: [Charles William Jefferys - In the YMCA Tent at the Camp, Niagara on the Lake (CWM 19710261-0207).jpeg](https://commons.wikimedia.org/wiki/File:Charles_William_Jefferys_-_In_the_YMCA_Tent_at_the_Camp,_Niagara_on_the_Lake_(CWM_19710261-0207).jpeg) by Charles William Jefferys, Public domain
 - trip-iceland-road-trip: [Cap Vestrahorn from Vikurfjall Ring Road.JPG](https://commons.wikimedia.org/wiki/File:Cap_Vestrahorn_from_Vikurfjall_Ring_Road.JPG) by Borvan53, CC BY-SA 3.0
 - trip-kyoto-temple-week: [Sunlight through clouds and view of Ginkaku-ji Temple from above, Kyoto, Japan.jpg](https://commons.wikimedia.org/wiki/File:Sunlight_through_clouds_and_view_of_Ginkaku-ji_Temple_from_above,_Kyoto,_Japan.jpg) by Basile Morin, CC BY-SA 4.0
@@ -216,6 +222,15 @@ Derivative work:  Radomianin, CC BY-SA 4.0
 - wardrobe-tracksuit: [Tracksuit pants (AM 2017.66.26-15).jpg](https://commons.wikimedia.org/wiki/File:Tracksuit_pants_(AM_2017.66.26-15).jpg) by Adidas, CC BY 4.0
 - wardrobe-waterproof-boots: [Old friends.jpg](https://commons.wikimedia.org/wiki/File:Old_friends.jpg) by Herbythyme, CC BY-SA 4.0
 - wardrobe-wool-scarf: [Dura-Europos archival photograph, YUAG negative number 1933'510c-a~01 -object-id-3285.jpg](https://commons.wikimedia.org/wiki/File:Dura-Europos_archival_photograph,_YUAG_negative_number_1933%27510c-a~01_-object-id-3285.jpg) by anonymous, CC0
+- wedding-amazing-food: [A wedding banquet in buffet style.jpg](https://commons.wikimedia.org/wiki/File:A_wedding_banquet_in_buffet_style.jpg) by Pauloleong2002, CC BY-SA 4.0
+- wedding-castle-venue: [Schloss Neuschwanstein 2013.jpg](https://commons.wikimedia.org/wiki/File:Schloss_Neuschwanstein_2013.jpg) by Thomas Wolf, www.foto-tw.de, CC BY-SA 3.0 de
+- wedding-drone-video: [2019-07-31-Lough Hyne-0828.jpg](https://commons.wikimedia.org/wiki/File:2019-07-31-Lough_Hyne-0828.jpg) by Superbass, CC BY-SA 4.0
+- wedding-fireworks-finale: [Фейерверк в морском порту Сочи 9 мая 2015 года.jpg](https://commons.wikimedia.org/wiki/File:%D0%A4%D0%B5%D0%B9%D0%B5%D1%80%D0%B2%D0%B5%D1%80%D0%BA_%D0%B2_%D0%BC%D0%BE%D1%80%D1%81%D0%BA%D0%BE%D0%BC_%D0%BF%D0%BE%D1%80%D1%82%D1%83_%D0%A1%D0%BE%D1%87%D0%B8_9_%D0%BC%D0%B0%D1%8F_2015_%D0%B3%D0%BE%D0%B4%D0%B0.jpg) by Илья Бунин, CC BY-SA 4.0
+- wedding-great-photographer: [Female Russian photographer with the Antonov An-225 overhead.jpg](https://commons.wikimedia.org/wiki/File:Female_Russian_photographer_with_the_Antonov_An-225_overhead.jpg) by Dmitry Terekhov from Odintsovo, Russian Federation, CC BY-SA 2.0
+- wedding-live-band: [James Hetfield with Metallica -- 7 October 2004.jpg](https://commons.wikimedia.org/wiki/File:James_Hetfield_with_Metallica_--_7_October_2004.jpg) by DallasFletcher, CC BY-SA 4.0
+- wedding-open-bar: [Bartender at Sylvarum cocktail bar, Alicante.jpg](https://commons.wikimedia.org/wiki/File:Bartender_at_Sylvarum_cocktail_bar,_Alicante.jpg) by Kartoman, CC0
+- wedding-plated-dessert-course: [Dessert Plate MET 66654.jpg](https://commons.wikimedia.org/wiki/File:Dessert_Plate_MET_66654.jpg) by Bow Porcelain Factory, CC0
+- wedding-wildflower-arches: [Abingdon OurLady&StEdmund SouthPorch.jpg](https://commons.wikimedia.org/wiki/File:Abingdon_OurLady%26StEdmund_SouthPorch.jpg) by Motacilla, CC BY-SA 4.0
 - weekend-bakery-trip: [Bread Ahead Vanilla Doughnuts.jpg](https://commons.wikimedia.org/wiki/File:Bread_Ahead_Vanilla_Doughnuts.jpg) by Catherine Sharman, CC BY 2.0
 - weekend-board-game-night: [Board game pieces.jpg](https://commons.wikimedia.org/wiki/File:Board_game_pieces.jpg) by Mshuang2, CC0
 - weekend-call-an-old-friend: [Telephone in the Botanical Garden of Sao Paulo.jpg](https://commons.wikimedia.org/wiki/File:Telephone_in_the_Botanical_Garden_of_Sao_Paulo.jpg) by Wilfredo Rodríguez (Wilfredor), CC0
