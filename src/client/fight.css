@@ -298,11 +298,33 @@ html[data-theme='c'] .uitoggle { margin: 0 0 8px; border-color: #111; }
   .f-app:has(.f-stagewrap) > .f-stagewrap { grid-column: 1; grid-row: 2 / -1; min-height: 0; }
   .f-app:has(.f-stagewrap) > :not(.f-top):not(.f-stagewrap) { grid-column: 2; }
   .f-app:has(.f-stagewrap) .f-shelf.mini { display: block; }
-  .f-home { overflow-y: auto; }
-  .hcols { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 28px; align-items: start; }
-  .hl, .hr { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
-  .f-home > .f-bar, .f-home > .th-studio { max-width: 760px; width: 100%; margin-left: auto; margin-right: auto; }
-  .f-modes { grid-template-columns: repeat(4, 1fr); }
+  .f-home { overflow-y: auto; gap: 10px; }
+  .f-home > .f-bar { justify-content: center; gap: 10px; flex: none; }
+  .f-home > .f-bar .f-snd { width: 36px; height: 36px; }
+  .hcols { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 28px; align-items: stretch; flex: 1; min-height: 0; }
+  .hl, .hr { display: flex; flex-direction: column; gap: clamp(6px, 1.6vh, 12px); min-width: 0; min-height: 0; }
+  .hl { display: grid; grid-template-columns: 3fr 2fr; grid-template-rows: auto auto auto auto; align-content: space-between; column-gap: 10px; }
+  .hl > .f-logo, .hl > .th-tag, .hl > .f-bill, .hl > .f-rules { grid-column: 1 / -1; }
+  .hl > .f-cta { align-self: stretch; } .hl .f-cta:not(.big) { font-size: clamp(16px, 3vh, 22px); line-height: 1.05; }
+  .hl .f-logo { width: auto; max-width: 100%; height: clamp(84px, 19vh, 170px); justify-self: center; }
+  .hl .f-bill { margin-top: 10px; padding: 20px 12px 10px; }
+  .hl .vsrow .side .bust { width: clamp(52px, 10vh, 86px); height: clamp(69px, 13.2vh, 114px); }
+  .hl .evt b { font-size: clamp(26px, 5.4vh, 36px); }
+  .hl .evt { margin-top: 6px; padding-top: 6px; }
+  .hl .f-cta { min-height: clamp(44px, 7vh, 58px); font-size: clamp(22px, 3.8vh, 28px); }
+  .hl .f-cta.big { min-height: clamp(48px, 8vh, 66px); font-size: clamp(24px, 4.4vh, 32px); }
+  .hl .f-rules div { padding: 5px 2px 4px; } .hl .f-rules b { font-size: clamp(20px, 3.8vh, 28px); }
+  .hr .f-cast { padding: 8px 10px 6px; }
+  .hr .f-cast h4, .hr .f-board-t h4 { margin-bottom: 4px; }
+  .hr .f-cast .c .bust { max-width: clamp(44px, 9vh, 70px); }
+  .hr .f-board-t { padding: 8px 10px 4px; }
+  .hr .f-board-t .r { padding: 3px 0; } .hr .f-board-t .r:nth-of-type(n+5) { display: none; }
+  .hr .f-modes { grid-template-columns: repeat(4, 1fr); grid-auto-rows: 1fr; flex: 1; min-height: 0; gap: clamp(5px, 1.2vh, 8px); }
+  .hr .f-mode { min-height: 0; padding: 4px 6px; gap: 6px; min-width: 0; }
+  .hr .f-mode .e { font-size: clamp(18px, 3.4vh, 24px); }
+  .hr .f-mode .n { font-size: clamp(12px, 2.1vh, 15px); overflow-wrap: anywhere; }
+  .f-home > .f-end { display: none; }
+  .f-home > .th-studio { max-width: 760px; width: 100%; margin-left: auto; margin-right: auto; }
 }
 @media (min-width: 900px) and (max-height: 640px) { .f-app:has(.f-stagewrap) .f-shelf.mini { display: none; } }
 .f-top .byp-back + .f-title b { font-size: 21px; }
@@ -313,3 +335,27 @@ html[data-theme='c'] .uitoggle { margin: 0 0 8px; border-color: #111; }
 html[data-theme='c'] .today .nm { font-size: clamp(30px, 9.5vw, 46px); position: relative; z-index: 1; }
 html[data-theme='c'] .today .em { font-size: 58px; z-index: 0; right: 8px; }
 html[data-theme='c'] .today .tg { position: relative; z-index: 1; max-width: 62%; }
+@media (min-width: 900px) and (max-height: 600px) { .hl > .f-rules { display: none; } .hl .f-bill .chips { margin-top: 6px; } }
+
+.f-res .rl, .f-res .rm, .f-res .rr { display: contents; }
+@media (min-width: 900px) and (min-height: 520px) {
+  .f-resapp { max-width: min(1200px, 100%); padding: 12px 28px 12px; }
+  .f-resapp .f-res { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 26px; row-gap: 10px; align-content: start; padding-top: 34px; }
+  .f-res .rl { display: flex; flex-direction: column; gap: 8px; grid-column: 1; grid-row: 1; min-width: 0; }
+  .f-res .rm { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; grid-column: 1; grid-row: 2; align-content: start; min-width: 0; }
+  .f-res .rr { display: flex; flex-direction: column; gap: 10px; grid-column: 2; grid-row: 1 / span 2; min-width: 0; }
+  .f-res > * > * { flex-shrink: 0; }
+  .f-res .f-podium { padding: 6px; } .f-res .pod .bust { width: clamp(56px, 12vh, 90px); height: clamp(74px, 16vh, 119px); }
+  .f-res .f-verdict { font-size: clamp(26px, 5.4vh, 38px); } .f-res .f-sc { font-size: clamp(28px, 5.4vh, 40px); }
+  .f-res .f-scene-wrap .sc { max-height: 24vh; width: 100%; }
+}
+
+@media (min-width: 900px) and (min-height: 520px) {
+  .f-home > .th-studio { max-width: none; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); grid-auto-rows: min-content; column-gap: 18px; row-gap: 8px; padding: 8px 10px; }
+  .th-studio > * { grid-column: 1; }
+  .th-studio > .th-presets { grid-column: 2; grid-row: 1 / span 5; grid-template-columns: repeat(4, 1fr); align-self: start; }
+  .th-studio > .th-tweak { grid-column: 1 / -1; }
+  .th-presets button { padding: 5px 6px; font-size: 10px; gap: 5px; } .th-presets button i { width: 14px; height: 14px; }
+  .f-home > .th-tag { display: none; }
+}
+@media (min-width: 900px) and (min-height: 520px) { .f-app:has(.th-studio) .hl .th-tag { display: none; } .f-app:has(.th-studio) .hl .f-logo { height: clamp(56px, 11vh, 96px); } .f-app:has(.th-studio) .hr .f-cast .c .bust { max-width: 52px; } }

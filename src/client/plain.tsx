@@ -201,16 +201,18 @@ export const PlainResults = ({ g, meta, onHome, onAgain }: { g: G; meta: Meta; o
   return (
     <div className="app" style={cssVars(g.setup.mode)}>
       <BackBtn fixed onClick={onHome} label="Back" />
-      <div className="res">
+      <div className="res"><div className="rl">
         <div className="verdict">
           <div className={`big ${won ? 'w' : tie ? 't' : 'l'}`}>{won ? 'You win' : tie ? 'Dead heat' : 'Outbid'}</div>
           <div className="sc"><Count to={me} /><span>vs</span><Count to={them} /></div>
           <div className="sub">{gr.label} · {gr.line}</div>
         </div>
+        </div><div className="rr">
         <div className="duel">
           <Col title="You" seat={g.you} win={won} />
           <Col title={g.rival.name.length > 11 ? g.rival.name.slice(0, 10) + '…' : g.rival.name} seat={g.rival} win={!won && !tie} />
         </div>
+        </div><div className="rl2">
         <div className="stats">
           <div className="stat"><b>${seatSpent(g.you)}</b><span>spent</span></div>
           {meta.daily && meta.res ? (
@@ -228,6 +230,7 @@ export const PlainResults = ({ g, meta, onHome, onAgain }: { g: G; meta: Meta; o
         <button className="cta" onClick={post}>Post my build to the thread</button>
         <button className="cta alt" onClick={onAgain}>Rematch</button>
         <button className="cta alt" onClick={onHome}>All modes</button>
+        </div>
       </div>
       {toast && <div className="toast">{toast}</div>}
     </div>
@@ -242,6 +245,7 @@ export const PlainHome = ({ init, onDaily, onPractice, onVersus, ui, setUi }: { 
     <div className="app" style={cssVars(mode)}>
       <div className="home">
         <div className="uitoggle"><button className={ui === 'fight' ? 'on' : ''} onClick={() => setUi('fight')}>Fight Night</button><button className={ui === 'plain' ? 'on' : ''} onClick={() => setUi('plain')}>Plain</button><button className={ui === 'custom' ? 'on' : ''} onClick={() => setUi('custom')}>Custom</button></div>
+        <div className="hcols"><div className="hl">
         <div className="logo"><span className="b">Build your</span><span className="p">Perfect</span></div>
         <div className="meta">
           <span className="chip">{date}</span>
@@ -263,6 +267,7 @@ export const PlainHome = ({ init, onDaily, onPractice, onVersus, ui, setUi }: { 
           <div><b>10</b>items drop</div>
           <div><b>5</b>max in hand</div>
         </div>
+        </div><div className="hr">
         <div className="sec"><span>Practice vs bots</span><span>{MODES.length} modes</span></div>
         <div className="modes">
           {MODES.map((m) => (
@@ -272,6 +277,7 @@ export const PlainHome = ({ init, onDaily, onPractice, onVersus, ui, setUi }: { 
             </button>
           ))}
         </div>
+        </div></div>
       </div>
     </div>
   );

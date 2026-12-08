@@ -137,7 +137,7 @@ body::before {
 .verdict { text-align: center; padding-top: 4px; }
 .verdict .big { font-family: var(--disp); text-transform: uppercase; font-size: clamp(54px, 18vw, 84px); line-height: .9; animation: stampin .4s cubic-bezier(.2,1.6,.4,1) both; }
 .verdict .big.w { color: var(--money); } .verdict .big.l { color: var(--red); } .verdict .big.t { color: #fff; }
-.verdict .sc { font-family: var(--disp); font-size: 40px; margin-top: 2px; }
+.verdict .sc { font-family: var(--disp); font-size: 40px; margin-top: 2px; background: none; border: 0; border-radius: 0; width: auto; display: block; }
 .verdict .sc span { color: #777; padding: 0 8px; }
 .verdict .sub { font-size: 12px; color: #c9c9d0; margin-top: 2px; }
 .duel { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 8px; }
@@ -444,5 +444,31 @@ html[data-theme=f] .toast{background:#000;color:#fff;border-radius:0}
 .gtop .byp-back { margin-right: 8px; }
 @media (min-width: 900px) and (min-height: 520px) {
   html[data-theme='c'] .app { max-width: 720px; }
+  html[data-theme] .app:has(.home), html[data-theme] .app:has(.stage), html[data-theme] .app:has(.res) { max-width: min(1200px, 100%); padding: 12px 28px calc(12px + env(safe-area-inset-bottom)); }
+  html[data-theme] .app:has(.home) .hcols { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 30px; align-items: start; }
+  html[data-theme] .app:has(.home) .hl, html[data-theme] .app:has(.home) .hr { display: flex; flex-direction: column; gap: clamp(8px, 1.8vh, 14px); min-width: 0; }
+  html[data-theme] .app:has(.home) .home { gap: 10px; }
+  html[data-theme] .app:has(.home) .uitoggle { align-self: center; }
+  html[data-theme] .app:has(.home) .logo { font-size: clamp(44px, 10vh, 80px); margin: 0 0 8px; }
+  html[data-theme] .app:has(.home) .today { padding: 12px 16px 16px; } html[data-theme] .app:has(.home) .today .nm { font-size: clamp(34px, 7vh, 46px); } html[data-theme] .app:has(.home) .today .em { font-size: clamp(54px, 10vh, 76px); } html[data-theme] .app:has(.home) .today .vs { margin-top: 8px; }
+  html[data-theme] .app:has(.home) .cta { font-size: clamp(20px, 4vh, 26px); padding: clamp(9px, 1.8vh, 14px) 10px; } html[data-theme] .app:has(.home) .cta.alt { font-size: clamp(17px, 3vh, 20px); padding: 8px; }
+  html[data-theme] .app:has(.home) .rules b { font-size: clamp(20px, 3.6vh, 26px); }
+  html[data-theme] .app:has(.home) .hl > *, html[data-theme] .app:has(.home) .hr > * { flex-shrink: 0; }
+  html[data-theme] .app:has(.home) .modes { grid-template-columns: repeat(3, 1fr); } html[data-theme] .app:has(.home) .mode { min-height: clamp(40px, 7.4vh, 56px); }
+  html[data-theme] .app:has(.stage) { display: grid; grid-template-columns: minmax(0, 1fr) clamp(400px, 36vw, 500px); grid-template-rows: auto auto auto auto auto auto 1fr; column-gap: 28px; row-gap: 8px; align-content: stretch; }
+  html[data-theme] .app:has(.stage) > .gtop { grid-column: 1 / -1; grid-row: 1; }
+  html[data-theme] .app:has(.stage) > .stage { grid-column: 1; grid-row: 2 / -1; min-height: 0; }
+  html[data-theme] .app:has(.stage) > :not(.gtop):not(.stage) { grid-column: 2; }
+  html[data-theme] .app:has(.stage) .card { width: min(100%, 400px); }
+  html[data-theme] .app:has(.stage) .builds .row { grid-template-columns: 54px repeat(5, 1fr); }
+  html[data-theme] .app:has(.res) .res { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); grid-template-rows: auto 1fr; gap: 12px 26px; align-content: start; }
+  html[data-theme] .app:has(.res) .rl, html[data-theme] .app:has(.res) .rl2 { display: flex; flex-direction: column; gap: 10px; min-width: 0; grid-column: 1; }
+  html[data-theme] .app:has(.res) .rr { display: flex; flex-direction: column; gap: 10px; min-width: 0; grid-column: 2; grid-row: 1 / span 2; }
+  html[data-theme] .app:has(.res) .res > * > * { flex-shrink: 0; }
+  html[data-theme] .app:has(.res) .verdict .big { font-size: clamp(44px, 9vh, 72px); }
+
+  html[data-theme] .app:has(.stage) .gtop .gtitle { margin-right: auto; }
   .vs-wrap { max-width: 560px; }
 }
+
+@media (min-width: 900px) and (max-height: 620px) { html[data-theme] .app:has(.home) .rules { display: none; } html[data-theme] .app:has(.home) .modes { grid-template-columns: repeat(4, 1fr); } html[data-theme] .app:has(.home) .mode { min-height: 40px; padding: 5px 7px; } html[data-theme] .app:has(.home) .mode .n { font-size: 14px; } html[data-theme] .app:has(.home) .logo { font-size: 44px; } }

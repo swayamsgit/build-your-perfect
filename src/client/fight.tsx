@@ -379,7 +379,7 @@ export const FightResults = ({ g, meta, onHome, onAgain }: { g: G; meta: Meta; o
     <div className="f-app f-resapp">
       <BackBtn fixed onClick={onHome} label="Back" />
       {won && <div className="f-confetti">{Array.from({ length: 36 }, (_, i) => <i key={i} style={{ left: `${(i * 29) % 100}%`, background: ['#ffd23f', '#d1261b', '#f6e8c3', '#2d6cdf'][i % 4], animationDelay: `${(i % 9) * 0.12}s`, animationDuration: `${2 + (i % 5) * 0.3}s` }} />)}</div>}
-      <div className="f-res">
+      <div className="f-res"><div className="rl">
         <div className="f-podium">
           <div className={`pod ${won ? 'w' : ''}`}><StaticFace id="you" mood={yourMood} /><b>YOU</b></div>
           <div className="mid">
@@ -389,8 +389,10 @@ export const FightResults = ({ g, meta, onHome, onAgain }: { g: G; meta: Meta; o
           <div className={`pod ${!won && !tie ? 'w' : ''}`}><StaticFace id={rid} mood={theirMood} /><b>{short(nameOf(g.rival).toUpperCase(), 11)}</b></div>
         </div>
         <div className="f-grade"><b>{gr.label}</b> · {gr.line}</div>
+        </div><div className="rm">
         <div className="f-scene-wrap"><BuildScene seat={g.you} mode={g.setup.mode} base={400} step={300} /><span className="tag">YOUR BUILD</span></div>
         <div className="f-scene-wrap"><BuildScene seat={g.rival} mode={g.setup.mode} base={700} step={300} /><span className="tag">{short(nameOf(g.rival).toUpperCase(), 14)}'S BUILD</span></div>
+        </div><div className="rr">
         <div className="f-displays">
           <Display seat={g.you} title="Your build" win={won} delay={300} />
           <Display seat={g.rival} title={short(nameOf(g.rival), 14)} win={!won && !tie} delay={500} />
@@ -422,7 +424,7 @@ export const FightResults = ({ g, meta, onHome, onAgain }: { g: G; meta: Meta; o
           <button className="f-alt" onClick={onAgain}>{meta.daily ? 'Practice' : 'Rematch'}</button>
           <button className="f-alt" onClick={onHome}>All modes</button>
         </div>
-      </div>
+      </div></div>
       {toast && <div className="f-toast">{toast}</div>}
     </div>
   );
