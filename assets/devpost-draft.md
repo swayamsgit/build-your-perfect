@@ -33,3 +33,5 @@ Devvit Web, React, TypeScript, Express, Redis, SVG, WebAudio
 - Demo post: https://www.reddit.com/r/BuildYourPerfect/comments/1yg48u8/build_your_perfect_todays_20_draft_5_items_one/
 - Code: https://github.com/swayamsgit/build-your-perfect
 - Video: (under 1 min, optional)
+
+There's also a plain sticker-style mode of the same bidding game, one tap away on the home screen.

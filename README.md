@@ -4,6 +4,8 @@ A daily Reddit game for two. You get $20 and eight items come up for auction one
 
 Made with Devvit Web (React, Express, Redis) for the Reddit Game of the Day hackathon. It runs as an interactive post, and the whole thing is one card in the feed that opens into a full-screen ring.
 
+There is also a Plain mode, a flat sticker-style version of the same bidding game, switchable from the home screen.
+
 ## The fight
 
 The auction is staged as a boxing match. Mr. Gavel is the ref, your rival is across the ring, and every bid is a punch. When someone quits, the towel flies, the loser hits the canvas and a card slams in showing what was just won. Each rival has their own mouth: Hype Kyle screams, Gran Doris heckles, The Sniper says almost nothing, Tightwad Tom checks with his wife.
@@ -41,7 +43,7 @@ npm run build
 npx devvit upload
 ```
 
-`src/shared` holds the 20 modes and the deterministic auction engine, `src/server` is the Express API, `src/client` is the React UI (`fight.tsx` is Fight Night, `cast.ts` draws the characters).
+`src/shared` holds the 20 modes and the deterministic auction engine, `src/server` is the Express API, `src/client` is the React UI (`fight.tsx` is Fight Night, `plain.tsx` is the sticker mode, `cast.ts` draws the characters).
 
 Fonts: Anton and Space Mono (SIL OFL), shipped through @fontsource.
 

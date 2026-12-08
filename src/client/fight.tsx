@@ -5,6 +5,7 @@ import { MODES, tierOf, type Item, type Mode } from '../shared/modes';
 import { BUDGET, MAX_PICKS, ROUNDS, dailyModeFor, emojiLine, grade, hashStr, seatLeft, seatScore, seatSpent, todayKey, type Seat } from '../shared/engine';
 import type { InitResponse } from '../shared/api';
 import { postComment } from './api';
+import type { UiMode } from './plain';
 import { reduce, TICK, type G } from './logic';
 import { Count, type Meta } from './ui';
 import { bust, CAST, glove, type CastId, type Mood } from './cast';
@@ -16,6 +17,12 @@ const RIVALS: CastId[] = ['doris', 'kyle', 'sniper', 'tom'];
 export const faceFor = (s: Seat): CastId => (s.kind === 'bot' ? (s.id as CastId) : RIVALS[hashStr(s.name) % 4]!);
 const short = (n: string, k = 12) => (n.length > k ? n.slice(0, k - 1) + '…' : n);
 
+const Toggle = ({ ui, setUi }: { ui: UiMode; setUi: (u: UiMode) => void }) => (
+  <div className="uitoggle">
+    <button className={ui === 'fight' ? 'on' : ''} onClick={() => setUi('fight')}>Fight Night</button>
+    <button className={ui === 'plain' ? 'on' : ''} onClick={() => setUi('plain')}>Plain</button>
+  </div>
+);
 const useTicker = (ms = 110) => {
   const [t, setT] = useState(0);
   useEffect(() => {
@@ -413,7 +420,7 @@ export const FightResults = ({ g, meta, onHome, onAgain }: { g: G; meta: Meta; o
 
 /* ---------------------------------------------------------------- home */
 
-export const FightHome = ({ init, onDaily, onPractice }: { init: InitResponse | null; onDaily: () => void; onPractice: (m: Mode) => void }) => {
+export const FightHome = ({ init, onDaily, onPractice, ui, setUi }: { init: InitResponse | null; onDaily: () => void; onPractice: (m: Mode) => void; ui: UiMode; setUi: (u: UiMode) => void }) => {
   const date = init?.date ?? todayKey();
   const mode = dailyModeFor(date);
   const rv = init?.rival;
@@ -421,7 +428,7 @@ export const FightHome = ({ init, onDaily, onPractice }: { init: InitResponse | 
   return (
     <div className="f-app">
       <div className="f-home">
-        <div className="f-bar"><Sound /></div>
+        <div className="f-bar"><Toggle ui={ui} setUi={setUi} /><Sound /></div>
         <Logo />
         <div className="f-bill">
           <div className="ribbon">TONIGHT'S MAIN EVENT</div>
