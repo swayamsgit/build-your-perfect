@@ -7,7 +7,14 @@ export const FONTS: Record<FontId, string> = {
   marker: "'Permanent Marker', 'Impact', cursive",
 };
 
+export const HATS = ['none', 'cowl', 'pirate', 'crown', 'helmet', 'wizard', 'cowboy', 'chef', 'tophat', 'hood', 'viking', 'headband', 'bunny', 'robot', 'beret', 'cap'] as const;
+export const FACES = ['none', 'mask', 'eyepatch', 'shades', 'beard', 'moustache', 'monocle', 'goggles', 'scar', 'fangs'] as const;
+export const BODIES = ['none', 'cape', 'armor', 'tux', 'scarf', 'vest', 'collar', 'robe'] as const;
+export type Look = { hat: (typeof HATS)[number]; face: (typeof FACES)[number]; body: (typeof BODIES)[number]; cl: string; hr: string; sk: string };
+
 export type Theme = {
+  /** [you, rival1..rival4] outfits drawn in SVG; absent means the stock Fight Night cast */
+  looks?: Look[];
   id: string;
   name: string;
   bg: string;
@@ -85,7 +92,20 @@ export const sanitize = (raw: unknown, base: Theme = DEFAULT): Theme => {
   const font = (typeof r.font === 'string' && r.font in FONTS ? r.font : base.font) as FontId;
   const rivalsRaw = Array.isArray(r.rivals) ? r.rivals : [];
   const rivals = base.rivals.map((d, i) => text(rivalsRaw[i], d, 18)) as Theme['rivals'];
+  const pick = <T extends readonly string[]>(arr: T, v: unknown, d: T[number]): T[number] => (typeof v === 'string' && (arr as readonly string[]).includes(v) ? (v as T[number]) : d);
+  const looksRaw = Array.isArray(r.looks) ? r.looks : null;
+  const looks: Look[] | undefined = looksRaw
+    ? Array.from({ length: 5 }, (_, i) => {
+        const l = (looksRaw[i] && typeof looksRaw[i] === 'object' ? looksRaw[i] : {}) as Record<string, unknown>;
+        const d = base.looks?.[i];
+        return {
+          hat: pick(HATS, l.hat, d?.hat ?? 'none'), face: pick(FACES, l.face, d?.face ?? 'none'), body: pick(BODIES, l.body, d?.body ?? 'none'),
+          cl: color(l.cl, d?.cl ?? '#4b5563'), hr: color(l.hr, d?.hr ?? '#2a1c14'), sk: color(l.sk, d?.sk ?? '#e9b58b'),
+        };
+      })
+    : base.looks;
   return {
+    ...(looks ? { looks } : {}),
     id: text(r.id, base.id, 24).replace(/ /g, '-').toLowerCase(),
     name: text(r.name, base.name, 24),
     bg, gold, red, blue, cream, font,
@@ -118,14 +138,14 @@ export const cssVarsOf = (t: Theme): Record<string, string> => {
 const P = (o: Partial<Theme> & Pick<Theme, 'id' | 'name' | 'bg' | 'gold' | 'red' | 'blue' | 'font' | 'cta' | 'tagline' | 'ref' | 'rivals'>): Theme => sanitize({ ...o }, DEFAULT);
 
 export const PRESETS: Theme[] = [
-  P({ id: 'gotham', name: 'Gotham Night', bg: '#0a0c12', gold: '#f5c518', red: '#8f1a26', blue: '#2c4a6e', cream: '#d7dbe3', font: 'bangers', cta: 'Enter the Batcave', tagline: 'justice has a budget of twenty dollars', ref: 'Alfred',
+  P({ id: 'gotham', name: 'Shadow Watch', bg: '#0a0c12', gold: '#f5c518', red: '#8f1a26', blue: '#2c4a6e', cream: '#d7dbe3', font: 'bangers', cta: 'Enter the cave', tagline: 'justice has a budget of twenty dollars', ref: 'The Butler',
     rivals: ['Madame Mystery', 'Riddle Kyle', 'The Shadow', 'Penny Pincher'],
-    gavelBid: ['{p}. The city needs more.', '{p}. Do I hear {q}, Gotham?', '{p}. Alfred is judging you.'], soldYou: ['SOLD. Justice is served.', 'SOLD. To the hero.'], soldRival: ['SOLD. The night wins.', 'SOLD. Not tonight.'],
+    gavelBid: ['{p}. The city needs more.', '{p}. Do I hear {q}, city?', '{p}. The butler is judging you.'], soldYou: ['SOLD. Justice is served.', 'SOLD. To the hero.'], soldRival: ['SOLD. The night wins.', 'SOLD. Not tonight.'],
     rivalBid: ['I am vengeance.', 'Riddle me this.', '...'], rivalDrop: ['This city is mine anyway.', 'Retreat.'], rivalWin: ['Too slow.', 'Justice denied.'] }),
-  P({ id: 'barbie', name: 'Dream House', bg: '#2a0f26', gold: '#ff9fd8', red: '#c2185b', blue: '#7b4fd1', cream: '#ffe9f6', font: 'marker', cta: 'Come on, let us go shopping', tagline: 'everything is pink and nothing is refundable', ref: 'Ken',
-    rivals: ['Auntie Glam', 'Kenough Kyle', 'Sparkle Sniper', 'Penny Pink'],
+  P({ id: 'barbie', name: 'Pink Palace', bg: '#2a0f26', gold: '#ff9fd8', red: '#c2185b', blue: '#7b4fd1', cream: '#ffe9f6', font: 'marker', cta: 'Let us go shopping', tagline: 'everything is pink and nothing is refundable', ref: 'Ken',
+    rivals: ['Auntie Glam', 'Pretty Kyle', 'Sparkle Sniper', 'Penny Pink'],
     gavelBid: ['{p}! Fabulous.', '{p}! Do I hear {q}, darling?', '{p}! Pink looks expensive.'], soldYou: ['SOLD! Iconic.', 'SOLD! Obviously.'], soldRival: ['SOLD! Ouch, babe.', 'SOLD! Not your day.'],
-    rivalBid: ['Hi Barbie!', 'Slay.', 'Obsessed.'], rivalDrop: ['I am so over it.', 'Fine, take it.'], rivalWin: ['Kenough.', 'Obviously mine.'] }),
+    rivalBid: ['Hi doll!', 'Slay.', 'Obsessed.'], rivalDrop: ['I am so over it.', 'Fine, take it.'], rivalWin: ['Fabulous.', 'Obviously mine.'] }),
   P({ id: 'pirate', name: 'High Seas', bg: '#0f1a1c', gold: '#e9b44c', red: '#7a2a1a', blue: '#1f6f78', cream: '#f0e2bf', font: 'cinzel', cta: 'Hoist the sails', tagline: 'twenty doubloons and a dream', ref: 'Quartermaster',
     rivals: ['Old Salty Doris', 'Captain Kyle', 'The Corsair', 'Tightwad Tom'],
     gavelBid: ['{p} doubloons! Arr.', '{p}! Do I hear {q}, ye scallywags?', '{p}! The tide is rising.'], soldYou: ['SOLD! To the captain.', 'SOLD! Yo ho ho.'], soldRival: ['SOLD! Walk the plank.', 'SOLD! The sea takes it.'],
@@ -135,7 +155,7 @@ export const PRESETS: Theme[] = [
     gavelBid: ['{p} credits.', '{p}. Do I hear {q}?', '{p}. Latency is a lie.'], soldYou: ['SOLD. Transfer complete.', 'SOLD. Nice hack.'], soldRival: ['SOLD. Access denied.', 'SOLD. Outbid.'],
     rivalBid: ['01001', 'bidding.', 'overclocked.'], rivalDrop: ['connection lost.', 'folding.'], rivalWin: ['winning.', 'owned.'] }),
   P({ id: 'arcade', name: 'Retro Arcade', bg: '#0e1230', gold: '#ffe14d', red: '#d9302f', blue: '#1fa2ff', cream: '#fff7d6', font: 'pixel', cta: 'Insert coin', tagline: 'high score or no score', ref: 'Player Two',
-    rivals: ['Grandma Pac', 'Hype Kyle', 'Sniper Sam', 'Tightwad Tom'],
+    rivals: ['Grandma Pixel', 'Hype Kyle', 'Sniper Sam', 'Tightwad Tom'],
     gavelBid: ['{p} points!', '{p}! Do I hear {q}?', '{p}! Combo!'], soldYou: ['SOLD! Level up.', 'SOLD! Nice.'], soldRival: ['SOLD! Game over.', 'SOLD! Try again.'],
     rivalBid: ['Ready!', 'Player two!', 'Insert coin.'], rivalDrop: ['Continue? No.', 'Out of lives.'], rivalWin: ['Fatality.', 'High score.'] }),
   P({ id: 'forest', name: 'Enchanted Woods', bg: '#0c1a12', gold: '#c8e66a', red: '#7d2f2a', blue: '#2f6b4f', cream: '#eaf3da', font: 'cinzel', cta: 'Enter the grove', tagline: 'twenty acorns and a bad feeling', ref: 'The Old Oak',
@@ -151,6 +171,19 @@ export const PRESETS: Theme[] = [
     gavelBid: ['{p}! Making waves.', '{p}! Do I hear {q}?', '{p}! The water is deep.'], soldYou: ['SOLD! Smooth sailing.', 'SOLD! Splash.'], soldRival: ['SOLD! Sunk.', 'SOLD! Swept away.'],
     rivalBid: ['Glub.', 'Bite.', 'Surf is up.'], rivalDrop: ['Swimming away.', 'Too deep for me.'], rivalWin: ['Mine.', 'Caught.'] }),
 ];
+
+const L = (hat: Look['hat'], face: Look['face'], body: Look['body'], cl: string, hr: string, sk: string): Look => ({ hat, face, body, cl, hr, sk });
+const LOOKS: Record<string, Look[]> = {
+  gotham: [L('cowl', 'none', 'cape', '#1b2233', '#111111', '#e0b08c'), L('beret', 'mask', 'scarf', '#6b2c91', '#2a1030', '#efc2a0'), L('tophat', 'monocle', 'vest', '#1f7a3a', '#0a2a14', '#c98d5f'), L('hood', 'mask', 'collar', '#2a2a33', '#111111', '#d9ad86'), L('cap', 'moustache', 'tux', '#3a3a44', '#222222', '#f2cfa9')],
+  barbie: [L('crown', 'none', 'vest', '#ff7ac8', '#f5d36a', '#efc2a0'), L('beret', 'shades', 'scarf', '#ff9fd8', '#d6d6e2', '#efc2a0'), L('cap', 'shades', 'collar', '#ff4fa8', '#f5d36a', '#c98d5f'), L('hood', 'goggles', 'none', '#b04fd8', '#23282d', '#d9ad86'), L('bunny', 'none', 'tux', '#ff7ac8', '#7a4a2a', '#f2cfa9')],
+  pirate: [L('pirate', 'eyepatch', 'vest', '#7a2a1a', '#2a1c14', '#e9b58b'), L('headband', 'none', 'scarf', '#1f6f78', '#d6d6e2', '#efc2a0'), L('pirate', 'moustache', 'cape', '#7a1f1f', '#1e1a18', '#c98d5f'), L('hood', 'eyepatch', 'collar', '#222222', '#23282d', '#d9ad86'), L('cap', 'beard', 'vest', '#6b4a1c', '#7a4a2a', '#f2cfa9')],
+  cyber: [L('robot', 'goggles', 'collar', '#5a2dd6', '#ff2bd6', '#d9ad86'), L('robot', 'none', 'scarf', '#b0126b', '#444444', '#b9c3d6'), L('cap', 'shades', 'collar', '#0a8f99', '#00f0ff', '#c98d5f'), L('hood', 'goggles', 'armor', '#2a2a44', '#111111', '#d9ad86'), L('robot', 'monocle', 'tux', '#444455', '#222222', '#8fa3bf')],
+  arcade: [L('headband', 'none', 'collar', '#1fa2ff', '#2a1c14', '#e9b58b'), L('chef', 'none', 'scarf', '#e6c200', '#d6d6e2', '#efc2a0'), L('cap', 'shades', 'vest', '#d9302f', '#1e1a18', '#c98d5f'), L('helmet', 'goggles', 'collar', '#2f5a63', '#23282d', '#d9ad86'), L('tophat', 'moustache', 'tux', '#222222', '#7a4a2a', '#f2cfa9')],
+  forest: [L('hood', 'none', 'robe', '#2f6b4f', '#5a3a1a', '#e9b58b'), L('wizard', 'none', 'robe', '#3f7a4a', '#d6d6e2', '#efc2a0'), L('bunny', 'none', 'vest', '#6b8f3a', '#1e1a18', '#c98d5f'), L('hood', 'mask', 'cape', '#4a3a2a', '#23282d', '#d9ad86'), L('beret', 'beard', 'vest', '#7a4a2a', '#7a4a2a', '#f2cfa9')],
+  gold: [L('tophat', 'monocle', 'tux', '#111111', '#2a1c14', '#e9b58b'), L('crown', 'none', 'scarf', '#6b1d1d', '#d6d6e2', '#efc2a0'), L('beret', 'shades', 'collar', '#a88a2a', '#1e1a18', '#c98d5f'), L('tophat', 'monocle', 'cape', '#2a2a2a', '#23282d', '#d9ad86'), L('beret', 'moustache', 'vest', '#3a2a1a', '#7a4a2a', '#f2cfa9')],
+  ocean: [L('helmet', 'goggles', 'collar', '#0f6a8a', '#2a1c14', '#e9b58b'), L('hood', 'none', 'scarf', '#7b4fd1', '#d6d6e2', '#efc2a0'), L('cap', 'shades', 'vest', '#1b4fa8', '#1e1a18', '#c98d5f'), L('hood', 'fangs', 'collar', '#5c6f7f', '#23282d', '#8fa3b1'), L('helmet', 'none', 'armor', '#d9302f', '#7a4a2a', '#f2cfa9')],
+};
+for (const p of PRESETS) { const l = LOOKS[p.id]; if (l) p.looks = l; }
 
 export const presetById = (id: string): Theme | undefined => PRESETS.find((p) => p.id === id);
 

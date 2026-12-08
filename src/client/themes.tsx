@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import type { Dress } from './cast';
 import { BOTS, type Seat } from '../shared/engine';
 import { DEFAULT, FONTS, PRESETS, cssVarsOf, sanitize, type FontId, type Theme } from '../shared/theme';
 import { BackBtn } from './ui';
@@ -22,6 +23,13 @@ export const applyTheme = (t: Theme | null) => {
   const st = document.documentElement.style;
   ALL.forEach((k) => st.removeProperty(k));
   if (t) Object.entries(cssVarsOf(t)).forEach(([k, v]) => st.setProperty(k, v));
+};
+
+export const dressFor = (id: string): Dress | undefined => {
+  const l = CUR?.looks;
+  if (!l) return undefined;
+  const i = id === 'you' ? 0 : ['doris', 'kyle', 'sniper', 'tom'].indexOf(id) + 1;
+  return i > 0 || id === 'you' ? l[i] : undefined;
 };
 
 export const nameOf = (s: Seat): string => {

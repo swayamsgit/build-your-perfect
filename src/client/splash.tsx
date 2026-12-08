@@ -27,9 +27,8 @@ const Splash = () => {
         <div className="f-sp-mid"><div className="vs">VS</div><div className="md">{m.emoji}</div></div>
         <StaticFace id={rid} mood="shout" cls="sp-b" />
       </div>
-      <div className="f-sp-line"><b>{m.name}</b> · $20, 5 items{init ? <> · {init.players} played{init.streak ? ` · 🔥${init.streak}` : ''}</> : null}</div>
       <button className="f-cta big" onClick={(e) => requestExpandedMode(e.nativeEvent, 'game')}>
-        {init?.played ? 'See your result' : 'Play'}
+        Click to play
       </button>
     </div>
   );

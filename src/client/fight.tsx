@@ -6,7 +6,7 @@ import { BOTS, BUDGET, MAX_PICKS, ROUNDS, dailyModeFor, emojiLine, grade, hashSt
 import type { InitResponse } from '../shared/api';
 import { postComment } from './api';
 import type { UiMode } from './plain';
-import { CUR, nameOf, ThemeStudio } from './themes';
+import { CUR, dressFor, nameOf, ThemeStudio } from './themes';
 import type { Theme } from '../shared/theme';
 import { reduce, TICK, type G, type Remote } from './logic';
 import { BackBtn, Count, LeaveConfirm, type Meta, PurseChip } from './ui';
@@ -38,11 +38,11 @@ const useTicker = (ms = 110) => {
 
 export const Face = ({ id, mood = 'idle', look, cls = '' }: { id: CastId; mood?: Mood; look?: { x: number; y: number }; cls?: string }) => {
   const t = useTicker();
-  return <div className={`bust ${cls}`} dangerouslySetInnerHTML={{ __html: bust(id, mood, t, look) }} />;
+  return <div className={`bust ${cls}`} dangerouslySetInnerHTML={{ __html: bust(id, mood, t, look, dressFor(id)) }} />;
 };
 
 export const StaticFace = ({ id, mood = 'idle', cls = '' }: { id: CastId; mood?: Mood; cls?: string }) => (
-  <div className={`bust ${cls}`} dangerouslySetInnerHTML={{ __html: bust(id, mood, 0.4) }} />
+  <div className={`bust ${cls}`} dangerouslySetInnerHTML={{ __html: bust(id, mood, 0.4, undefined, dressFor(id)) }} />
 );
 
 const Glove = ({ color, cls }: { color: string; cls: string }) => <div className={`glove ${cls}`} dangerouslySetInnerHTML={{ __html: glove(color) }} />;
@@ -275,10 +275,10 @@ export const FightPlay = ({ start, onDone, label, remote, onExit, versus }: { st
             <div className={`f-fighter riv ${!sold ? `bob s${Math.round(strain * 4)}` : ''} ${!sold && p > 0 && side === 'riv' ? 'jab' : ''} ${loserSide === 'riv' ? 'down' : ''} ${w === 'rival' ? 'cheer' : ''}`} key={'fr' + (sold ? 's' : p)} style={{ ['--bc' as string]: CAST[rid].cl }}>
               <Face id={rid} mood={rm} look={{ x: -0.7, y: 0 }} />
             </div>
-            <Glove color={CAST.you.glove} cls={`gy1 ${!sold && p > 0 && side === 'you' ? 'jabg' : ''} ${loserSide === 'you' ? 'dn' : ''}`} />
-            <Glove color={CAST.you.glove} cls={`gy2 ${!sold && p > 0 && side === 'you' ? 'jabg2' : ''} ${loserSide === 'you' ? 'dn' : ''}`} />
-            <Glove color={CAST[rid].glove} cls={`gr1 ${!sold && p > 0 && side === 'riv' ? 'jabg' : ''} ${loserSide === 'riv' ? 'dn' : ''}`} />
-            <Glove color={CAST[rid].glove} cls={`gr2 ${!sold && p > 0 && side === 'riv' ? 'jabg2' : ''} ${loserSide === 'riv' ? 'dn' : ''}`} />
+            <Glove color={dressFor('you')?.cl ?? CAST.you.glove} cls={`gy1 ${!sold && p > 0 && side === 'you' ? 'jabg' : ''} ${loserSide === 'you' ? 'dn' : ''}`} />
+            <Glove color={dressFor('you')?.cl ?? CAST.you.glove} cls={`gy2 ${!sold && p > 0 && side === 'you' ? 'jabg2' : ''} ${loserSide === 'you' ? 'dn' : ''}`} />
+            <Glove color={dressFor(rid)?.cl ?? CAST[rid].glove} cls={`gr1 ${!sold && p > 0 && side === 'riv' ? 'jabg' : ''} ${loserSide === 'riv' ? 'dn' : ''}`} />
+            <Glove color={dressFor(rid)?.cl ?? CAST[rid].glove} cls={`gr2 ${!sold && p > 0 && side === 'riv' ? 'jabg2' : ''} ${loserSide === 'riv' ? 'dn' : ''}`} />
 
             {!sold && p > 0 && <div className={`f-fx ${side}`} key={'fx' + p}>{fxw}</div>}
             {sold && <div className="f-fx bell" key={'bell' + g.round}>DING DING!</div>}
