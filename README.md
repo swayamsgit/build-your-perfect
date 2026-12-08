@@ -51,6 +51,21 @@ Fonts: Anton and Space Mono (SIL OFL), shipped through @fontsource.
 
 Item photos are from Wikimedia Commons under their open licenses (CC0, public domain, CC BY, CC BY-SA). Cropped square and resized. Items without a photo use drawn art.
 
+- band-accordion: [Blind accordion player.jpg](https://commons.wikimedia.org/wiki/File:Blind_accordion_player.jpg) by Tomascastelazo, CC BY-SA 3.0
+- band-banjo-player: [1870s Tree of Life Banjo at American Banjo Museum.jpg](https://commons.wikimedia.org/wiki/File:1870s_Tree_of_Life_Banjo_at_American_Banjo_Museum.jpg) by Jacqke, CC BY-SA 4.0
+- band-lead-guitarist: [Guitarra eléctrica.JPG](https://commons.wikimedia.org/wiki/File:Guitarra_el%C3%A9ctrica.JPG) by Rjcastillo, CC BY-SA 3.0
+- band-saxophonist: [A Saxophone.jpg](https://commons.wikimedia.org/wiki/File:A_Saxophone.jpg) by Sally V, CC BY-SA 4.0
+- band-synth-wizard: [Electronic Dream Plant Wasp Synthesizer.jpg](https://commons.wikimedia.org/wiki/File:Electronic_Dream_Plant_Wasp_Synthesizer.jpg) by R.Bartz, CC BY-SA 2.5
+- band-tight-drummer: [A drum kit made by Mapex Drums - Cacon Photos- Copyleft - Creative Commons 06.jpg](https://commons.wikimedia.org/wiki/File:A_drum_kit_made_by_Mapex_Drums_-_Cacon_Photos-_Copyleft_-_Creative_Commons_06.jpg) by Mostafameraji, CC BY 4.0
+- band-trumpet: [Trompette - corps.JPG](https://commons.wikimedia.org/wiki/File:Trompette_-_corps.JPG) by Eusebius, CC BY 3.0
+- bunker-compass-and-map: [Compass and map.jpg](https://commons.wikimedia.org/wiki/File:Compass_and_map.jpg) by Smorteza, CC BY-SA 4.0
+- bunker-emergency-radio: [Radio Shack 20-238 Emergency Crank Radio.jpg](https://commons.wikimedia.org/wiki/File:Radio_Shack_20-238_Emergency_Crank_Radio.jpg) by Daniel X. O'Neil, CC BY 2.0
+- bunker-first-aid-kit: [Erste Hilfe 003 2026 02 17.jpg](https://commons.wikimedia.org/wiki/File:Erste_Hilfe_003_2026_02_17.jpg) by Friedrich Haag, CC BY-SA 4.0
+- bunker-hand-crank-torch: [Crank powered flashlight disassembled.jpg](https://commons.wikimedia.org/wiki/File:Crank_powered_flashlight_disassembled.jpg) by Chetvorno, CC0
+- bunker-matches-and-a-lighter: [Streichholz.jpg](https://commons.wikimedia.org/wiki/File:Streichholz.jpg) by Sebastian Ritter (Rise0011), CC BY-SA 2.5
+- bunker-solar-charger: [Solar phone charger hawaii.jpg](https://commons.wikimedia.org/wiki/File:Solar_phone_charger_hawaii.jpg) by Energypeg, CC BY-SA 4.0
+- bunker-teddy-bear: [2023 Pluszowy miś.jpg](https://commons.wikimedia.org/wiki/File:2023_Pluszowy_mi%C5%9B.jpg) by Jacek Halicki, CC BY-SA 4.0
+- bunker-toilet-paper-40-rolls: [Stacked rolls of toilet paper, Tunnicliff's Tavern.jpg](https://commons.wikimedia.org/wiki/File:Stacked_rolls_of_toilet_paper,_Tunnicliff%27s_Tavern.jpg) by Ser Amantio di Nicolao, CC BY-SA 4.0
 - bunker-water-filter: [Neutral density filter demonstration.jpg](https://commons.wikimedia.org/wiki/File:Neutral_density_filter_demonstration.jpg) by Robert Emperley from Strasbourg, Alsace, France, CC BY-SA 2.0
 - car-auto-rickshaw: [Tuk-tuk taxi sidecar in Laos.jpg](https://commons.wikimedia.org/wiki/File:Tuk-tuk_taxi_sidecar_in_Laos.jpg) by Basile Morin, CC BY-SA 4.0
 - car-camper-van: [Camper van Volkswagen T2 in 2023.jpg](https://commons.wikimedia.org/wiki/File:Camper_van_Volkswagen_T2_in_2023.jpg) by JoachimKohler-HB, CC BY-SA 4.0
@@ -94,6 +109,14 @@ Item photos are from Wikimedia Commons under their open licenses (CC0, public do
 - dessert-vanilla-ice-cream: [Crumble and ice cream at Black Horse Inn, Nuthurst, West Sussex, England.jpg](https://commons.wikimedia.org/wiki/File:Crumble_and_ice_cream_at_Black_Horse_Inn,_Nuthurst,_West_Sussex,_England.jpg) by Acabashi, CC BY-SA 4.0
 - dessert-waffle: [Waffle, Baytree Waffle House, Remerton.jpg](https://commons.wikimedia.org/wiki/File:Waffle,_Baytree_Waffle_House,_Remerton.jpg) by Michael Rivera, CC BY-SA 4.0
 - dessert-warm-apple-pie: [Apple cake with vanilla ice cream 2.jpg](https://commons.wikimedia.org/wiki/File:Apple_cake_with_vanilla_ice_cream_2.jpg) by W.carter, CC0
+- island-coconut-peeler: [Coconuts - single and cracked open.jpg](https://commons.wikimedia.org/wiki/File:Coconuts_-_single_and_cracked_open.jpg) by Ivar Leidus, CC BY-SA 4.0
+- island-fishing-line: [Fishing reel 2025 G1.jpg](https://commons.wikimedia.org/wiki/File:Fishing_reel_2025_G1.jpg) by George Chernilevsky, CC BY 4.0
+- island-phone-no-signal: [Smartphone display screen.jpg](https://commons.wikimedia.org/wiki/File:Smartphone_display_screen.jpg) by Skitterphoto, CC0
+- island-strong-rope: [Coiled rope 03235.jpg](https://commons.wikimedia.org/wiki/File:Coiled_rope_03235.jpg) by Nevit Dilmen, CC BY-SA 3.0
+- island-sunscreen: [Suncademy airless bottle sunscreen citronella active ingredients.jpg](https://commons.wikimedia.org/wiki/File:Suncademy_airless_bottle_sunscreen_citronella_active_ingredients.jpg) by Alpantex, CC BY-SA 4.0
+- island-volleyball-named-dave: [Beach volleyball ball.png](https://commons.wikimedia.org/wiki/File:Beach_volleyball_ball.png) by Beach_volleyball_ball.jpg: Thue
+derivative work: Amada44  ta, Public domain
+- island-water-bottle: [Metal Water Bottles.jpeg](https://commons.wikimedia.org/wiki/File:Metal_Water_Bottles.jpeg) by Amraepowell, CC0
 - meal-avocado: [Avocado Hass - single and halved.jpg](https://commons.wikimedia.org/wiki/File:Avocado_Hass_-_single_and_halved.jpg) by Ivar Leidus, CC BY-SA 4.0
 - meal-bananas: [Bunch of bananas on sale.jpg](https://commons.wikimedia.org/wiki/File:Bunch_of_bananas_on_sale.jpg) by Wilfredo Rodríguez (Wilfredor), CC0
 - meal-broccoli: [Romanesco broccoli 2025 G2.jpg](https://commons.wikimedia.org/wiki/File:Romanesco_broccoli_2025_G2.jpg) by George Chernilevsky, CC BY 4.0
@@ -132,7 +155,6 @@ Edited, Public domain
 - pet-otter: [LutraCanadensis fullres.jpg](https://commons.wikimedia.org/wiki/File:LutraCanadensis_fullres.jpg) by Dmitry Azovtsev, CC BY-SA 3.0
 - pet-owl: [Eurasian eagle-owl (44088).jpg](https://commons.wikimedia.org/wiki/File:Eurasian_eagle-owl_(44088).jpg) by Rhododendrites, CC BY-SA 4.0
 - pet-pony: [IcelandicHorseInWinter.jpg](https://commons.wikimedia.org/wiki/File:IcelandicHorseInWinter.jpg) by Andreas Tille, CC BY-SA 3.0
-- pet-single-goldfish: [Fountain with goldfish in Jardí del Bisbe 03.jpg](https://commons.wikimedia.org/wiki/File:Fountain_with_goldfish_in_Jard%C3%AD_del_Bisbe_03.jpg) by Kritzolina, CC BY-SA 4.0
 - pet-talking-parrot: [Ara ararauna Luc Viatour.jpg](https://commons.wikimedia.org/wiki/File:Ara_ararauna_Luc_Viatour.jpg) by Luc Viatour, CC BY 2.0
 - pet-tortoise: [Tortoise portrait.JPG](https://commons.wikimedia.org/wiki/File:Tortoise_portrait.JPG) by Moise Nicu, CC BY 3.0
 - pizza-anchovies: [Anchovy closeup.jpg](https://commons.wikimedia.org/wiki/File:Anchovy_closeup.jpg) by unknown author, Public domain
@@ -143,9 +165,7 @@ Edited, Public domain
 - pizza-fresh-basil: [Basil leaves.jpg](https://commons.wikimedia.org/wiki/File:Basil_leaves.jpg) by Paul Goyette, CC BY-SA 2.0
 - pizza-hot-honey-drizzle: [Runny hunny.jpg](https://commons.wikimedia.org/wiki/File:Runny_hunny.jpg) by Scott Bauer, USDA ARS, Public domain
 - pizza-mushrooms: [Edible fungi in basket 2012 G1.jpg](https://commons.wikimedia.org/wiki/File:Edible_fungi_in_basket_2012_G1.jpg) by George Chernilevsky, Public domain
-- pizza-pepperoni: [Vegetarian Pizza.jpg](https://commons.wikimedia.org/wiki/File:Vegetarian_Pizza.jpg) by Petar Milošević, CC BY-SA 4.0
 - pizza-pineapple: [കൈതച്ചക്ക.jpg](https://commons.wikimedia.org/wiki/File:%E0%B4%95%E0%B5%88%E0%B4%A4%E0%B4%9A%E0%B5%8D%E0%B4%9A%E0%B4%95%E0%B5%8D%E0%B4%95.jpg) by Suniltg at Malayalam Wikipedia, CC BY 3.0
-- pizza-raw-kale: [KaleSlo1.jpg](https://commons.wikimedia.org/wiki/File:KaleSlo1.jpg) by Sl-Ziga, CC BY-SA 3.0
 - pizza-roasted-garlic: [Roasted garlic toast.jpg](https://commons.wikimedia.org/wiki/File:Roasted_garlic_toast.jpg) by Fumikas Sagisavas, CC0
 - pizza-san-marzano-sauce: [Fresh Tomato Sauce (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Fresh_Tomato_Sauce_(Unsplash).jpg) by Dennis Klein klein2, CC0
 - pizza-sweetcorn: [VegCorn.jpg](https://commons.wikimedia.org/wiki/File:VegCorn.jpg) by The original Uploader was wstoakLL at English Wikipedia, Public domain
@@ -160,4 +180,5 @@ Derivative work:  Radomianin, CC BY-SA 4.0
 - wardrobe-sunglasses: [2 الحداد.jpg](https://commons.wikimedia.org/wiki/File:2_%D8%A7%D9%84%D8%AD%D8%AF%D8%A7%D8%AF.jpg) by Sofiane mohammed amri, CC BY-SA 4.0
 - wardrobe-top-hat: [Constantin Hansen, Et selskab af danske kunstnere i Rom, 1837, KMS3236, SMK.jpg](https://commons.wikimedia.org/wiki/File:Constantin_Hansen,_Et_selskab_af_danske_kunstnere_i_Rom,_1837,_KMS3236,_SMK.jpg) by Constantin Hansen, CC0
 - wardrobe-tracksuit: [Tracksuit pants (AM 2017.66.26-15).jpg](https://commons.wikimedia.org/wiki/File:Tracksuit_pants_(AM_2017.66.26-15).jpg) by Adidas, CC BY 4.0
+- wardrobe-waterproof-boots: [Old friends.jpg](https://commons.wikimedia.org/wiki/File:Old_friends.jpg) by Herbythyme, CC BY-SA 4.0
 - wardrobe-wool-scarf: [Dura-Europos archival photograph, YUAG negative number 1933'510c-a~01 -object-id-3285.jpg](https://commons.wikimedia.org/wiki/File:Dura-Europos_archival_photograph,_YUAG_negative_number_1933%27510c-a~01_-object-id-3285.jpg) by anonymous, CC0

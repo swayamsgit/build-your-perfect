@@ -263,12 +263,6 @@
   "author": "George Chernilevsky",
   "url": "https://commons.wikimedia.org/wiki/File:Edible_fungi_in_basket_2012_G1.jpg"
  },
- "pizza-pepperoni": {
-  "title": "File:Vegetarian Pizza.jpg",
-  "lic": "CC BY-SA 4.0",
-  "author": "Petar Milo\u0161evi\u0107",
-  "url": "https://commons.wikimedia.org/wiki/File:Vegetarian_Pizza.jpg"
- },
  "pizza-fresh-basil": {
   "title": "File:Basil leaves.jpg",
   "lic": "CC BY-SA 2.0",
@@ -322,12 +316,6 @@
   "lic": "CC0",
   "author": "Dennis Klein klein2",
   "url": "https://commons.wikimedia.org/wiki/File:Fresh_Tomato_Sauce_(Unsplash).jpg"
- },
- "pizza-raw-kale": {
-  "title": "File:KaleSlo1.jpg",
-  "lic": "CC BY-SA 3.0",
-  "author": "Sl-Ziga",
-  "url": "https://commons.wikimedia.org/wiki/File:KaleSlo1.jpg"
  },
  "pizza-hot-honey-drizzle": {
   "title": "File:Runny hunny.jpg",
@@ -400,12 +388,6 @@
   "lic": "CC BY 3.0",
   "author": "Acarpentier",
   "url": "https://commons.wikimedia.org/wiki/File:Male_mallard_duck_2.jpg"
- },
- "pet-single-goldfish": {
-  "title": "File:Fountain with goldfish in Jard\u00ed del Bisbe 03.jpg",
-  "lic": "CC BY-SA 4.0",
-  "author": "Kritzolina",
-  "url": "https://commons.wikimedia.org/wiki/File:Fountain_with_goldfish_in_Jard%C3%AD_del_Bisbe_03.jpg"
  },
  "pet-otter": {
   "title": "File:LutraCanadensis fullres.jpg",
@@ -533,6 +515,12 @@
   "author": "Punker1999",
   "url": "https://commons.wikimedia.org/wiki/File:Cargo_shorts.jpg"
  },
+ "wardrobe-waterproof-boots": {
+  "title": "File:Old friends.jpg",
+  "lic": "CC BY-SA 4.0",
+  "author": "Herbythyme",
+  "url": "https://commons.wikimedia.org/wiki/File:Old_friends.jpg"
+ },
  "wardrobe-sunglasses": {
   "title": "File:2 \u0627\u0644\u062d\u062f\u0627\u062f.jpg",
   "lic": "CC BY-SA 4.0",
@@ -646,5 +634,137 @@
   "lic": "CC BY-SA 2.0",
   "author": "Robert Emperley from Strasbourg, Alsace, France",
   "url": "https://commons.wikimedia.org/wiki/File:Neutral_density_filter_demonstration.jpg"
+ },
+ "bunker-hand-crank-torch": {
+  "title": "File:Crank powered flashlight disassembled.jpg",
+  "lic": "CC0",
+  "author": "Chetvorno",
+  "url": "https://commons.wikimedia.org/wiki/File:Crank_powered_flashlight_disassembled.jpg"
+ },
+ "bunker-emergency-radio": {
+  "title": "File:Radio Shack 20-238 Emergency Crank Radio.jpg",
+  "lic": "CC BY 2.0",
+  "author": "Daniel X. O'Neil",
+  "url": "https://commons.wikimedia.org/wiki/File:Radio_Shack_20-238_Emergency_Crank_Radio.jpg"
+ },
+ "bunker-first-aid-kit": {
+  "title": "File:Erste Hilfe 003 2026 02 17.jpg",
+  "lic": "CC BY-SA 4.0",
+  "author": "Friedrich Haag",
+  "url": "https://commons.wikimedia.org/wiki/File:Erste_Hilfe_003_2026_02_17.jpg"
+ },
+ "bunker-matches-and-a-lighter": {
+  "title": "File:Streichholz.jpg",
+  "lic": "CC BY-SA 2.5",
+  "author": "Sebastian Ritter (Rise0011)",
+  "url": "https://commons.wikimedia.org/wiki/File:Streichholz.jpg"
+ },
+ "bunker-compass-and-map": {
+  "title": "File:Compass and map.jpg",
+  "lic": "CC BY-SA 4.0",
+  "author": "Smorteza",
+  "url": "https://commons.wikimedia.org/wiki/File:Compass_and_map.jpg"
+ },
+ "bunker-teddy-bear": {
+  "title": "File:2023 Pluszowy mi\u015b.jpg",
+  "lic": "CC BY-SA 4.0",
+  "author": "Jacek Halicki",
+  "url": "https://commons.wikimedia.org/wiki/File:2023_Pluszowy_mi%C5%9B.jpg"
+ },
+ "bunker-solar-charger": {
+  "title": "File:Solar phone charger hawaii.jpg",
+  "lic": "CC BY-SA 4.0",
+  "author": "Energypeg",
+  "url": "https://commons.wikimedia.org/wiki/File:Solar_phone_charger_hawaii.jpg"
+ },
+ "bunker-toilet-paper-40-rolls": {
+  "title": "File:Stacked rolls of toilet paper, Tunnicliff's Tavern.jpg",
+  "lic": "CC BY-SA 4.0",
+  "author": "Ser Amantio di Nicolao",
+  "url": "https://commons.wikimedia.org/wiki/File:Stacked_rolls_of_toilet_paper,_Tunnicliff%27s_Tavern.jpg"
+ },
+ "island-sunscreen": {
+  "title": "File:Suncademy airless bottle sunscreen citronella active ingredients.jpg",
+  "lic": "CC BY-SA 4.0",
+  "author": "Alpantex",
+  "url": "https://commons.wikimedia.org/wiki/File:Suncademy_airless_bottle_sunscreen_citronella_active_ingredients.jpg"
+ },
+ "island-strong-rope": {
+  "title": "File:Coiled rope 03235.jpg",
+  "lic": "CC BY-SA 3.0",
+  "author": "Nevit Dilmen",
+  "url": "https://commons.wikimedia.org/wiki/File:Coiled_rope_03235.jpg"
+ },
+ "island-coconut-peeler": {
+  "title": "File:Coconuts - single and cracked open.jpg",
+  "lic": "CC BY-SA 4.0",
+  "author": "Ivar Leidus",
+  "url": "https://commons.wikimedia.org/wiki/File:Coconuts_-_single_and_cracked_open.jpg"
+ },
+ "island-fishing-line": {
+  "title": "File:Fishing reel 2025 G1.jpg",
+  "lic": "CC BY 4.0",
+  "author": "George Chernilevsky",
+  "url": "https://commons.wikimedia.org/wiki/File:Fishing_reel_2025_G1.jpg"
+ },
+ "island-phone-no-signal": {
+  "title": "File:Smartphone display screen.jpg",
+  "lic": "CC0",
+  "author": "Skitterphoto",
+  "url": "https://commons.wikimedia.org/wiki/File:Smartphone_display_screen.jpg"
+ },
+ "island-volleyball-named-dave": {
+  "title": "File:Beach volleyball ball.png",
+  "lic": "Public domain",
+  "author": "Beach_volleyball_ball.jpg: Thue\nderivative work: Amada44 \u00a0ta",
+  "url": "https://commons.wikimedia.org/wiki/File:Beach_volleyball_ball.png"
+ },
+ "island-water-bottle": {
+  "title": "File:Metal Water Bottles.jpeg",
+  "lic": "CC0",
+  "author": "Amraepowell",
+  "url": "https://commons.wikimedia.org/wiki/File:Metal_Water_Bottles.jpeg"
+ },
+ "band-lead-guitarist": {
+  "title": "File:Guitarra el\u00e9ctrica.JPG",
+  "lic": "CC BY-SA 3.0",
+  "author": "Rjcastillo",
+  "url": "https://commons.wikimedia.org/wiki/File:Guitarra_el%C3%A9ctrica.JPG"
+ },
+ "band-tight-drummer": {
+  "title": "File:A drum kit made by Mapex Drums - Cacon Photos- Copyleft - Creative Commons 06.jpg",
+  "lic": "CC BY 4.0",
+  "author": "Mostafameraji",
+  "url": "https://commons.wikimedia.org/wiki/File:A_drum_kit_made_by_Mapex_Drums_-_Cacon_Photos-_Copyleft_-_Creative_Commons_06.jpg"
+ },
+ "band-synth-wizard": {
+  "title": "File:Electronic Dream Plant Wasp Synthesizer.jpg",
+  "lic": "CC BY-SA 2.5",
+  "author": "R.Bartz",
+  "url": "https://commons.wikimedia.org/wiki/File:Electronic_Dream_Plant_Wasp_Synthesizer.jpg"
+ },
+ "band-saxophonist": {
+  "title": "File:A Saxophone.jpg",
+  "lic": "CC BY-SA 4.0",
+  "author": "Sally V",
+  "url": "https://commons.wikimedia.org/wiki/File:A_Saxophone.jpg"
+ },
+ "band-banjo-player": {
+  "title": "File:1870s Tree of Life Banjo at American Banjo Museum.jpg",
+  "lic": "CC BY-SA 4.0",
+  "author": "Jacqke",
+  "url": "https://commons.wikimedia.org/wiki/File:1870s_Tree_of_Life_Banjo_at_American_Banjo_Museum.jpg"
+ },
+ "band-trumpet": {
+  "title": "File:Trompette - corps.JPG",
+  "lic": "CC BY 3.0",
+  "author": "Eusebius",
+  "url": "https://commons.wikimedia.org/wiki/File:Trompette_-_corps.JPG"
+ },
+ "band-accordion": {
+  "title": "File:Blind accordion player.jpg",
+  "lic": "CC BY-SA 3.0",
+  "author": "Tomascastelazo",
+  "url": "https://commons.wikimedia.org/wiki/File:Blind_accordion_player.jpg"
  }
 }
