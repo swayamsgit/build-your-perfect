@@ -1,24 +1,22 @@
 # Build Your Perfect
 
-A daily Reddit game for two. You get $20 and eight items come up for auction one at a time. The price climbs a dollar a bell. Stay in, or throw in the towel. Whoever is left wins the lot and pays what the other one quit at. Five items max, then the hidden scores come out and the better build wins.
+A daily Reddit game for two. You get $20 and eight items come up for auction one at a time. Either side can open the bid at any amount, and the opener is random per lot. Then it is a real bidding war: the rival raises $1, or $2 to $3 when it badly wants the lot, and you raise by $1, by a custom amount, or throw in the towel. Whoever quits first loses the lot, and the top bidder pays their own bid. Five items max, then the hidden scores come out and the better build wins.
 
 Made with Devvit Web (React, Express, Redis) for the Reddit Game of the Day hackathon. It runs as an interactive post, and the whole thing is one card in the feed that opens into a full-screen ring.
 
 ## The fight
 
-The auction is staged as a boxing match. Mr. Gavel is the ref, your rival is across the ring, and every price tick is a punch. When someone quits, the towel flies, the loser hits the canvas and a card slams in showing what was just won. Each rival has their own mouth: Hype Kyle screams, Gran Doris heckles, The Sniper says almost nothing, Tightwad Tom checks with his wife.
+The auction is staged as a boxing match. Mr. Gavel is the ref, your rival is across the ring, and every bid is a punch. When someone quits, the towel flies, the loser hits the canvas and a card slams in showing what was just won. Each rival has their own mouth: Hype Kyle screams, Gran Doris heckles, The Sniper says almost nothing, Tightwad Tom checks with his wife.
 
 Everything on screen is drawn in code. The characters are SVG busts with eight moods each (blink, sweat, KO, heart eyes and so on), no image files.
 
 Won items land in a scene of the thing you are building. In Battlestation the desk starts empty and fills up as you win: monitor, keyboard, lamp, plant, chair, router, RGB strip and so on, each drawn in SVG and animated. Other modes show your items on a themed backdrop. The results screen shows both builds as scenes.
 
-There is also a Plain mode, a flat sticker-style version of the same game, switchable from the home screen.
-
 ## How a round works
 
 1. Every day has one mode out of 20 (house, forever meal, garage, wardrobe, battlestation, wedding, bunker and more). Everyone gets the same eight items in the same order.
 2. A lot comes up with a tier, S to D. The real score stays hidden until the end.
-3. The price starts at $1 and climbs on every bell. Tap the towel button to drop out.
+3. Either you or the rival opens at any price. Raise with the stepper or the +$1 / +$3 / +$5 chips, go all in, or give up to throw in the towel. Your bid can never go over your remaining budget.
 4. Last one in wins the item and pays the price the other player dropped at. A tie is settled by a seeded draw.
 5. You can hold five items and spend $20 in total. Spend early and you will be broke when the S-tier shows up.
 6. After lot eight the scores are revealed and both builds go on display shelves.
@@ -43,7 +41,7 @@ npm run build
 npx devvit upload
 ```
 
-`src/shared` holds the 20 modes and the deterministic auction engine, `src/server` is the Express API, `src/client` is the React UI (`fight.tsx` is Fight Night, `plain.tsx` is the sticker mode, `cast.ts` draws the characters).
+`src/shared` holds the 20 modes and the deterministic auction engine, `src/server` is the Express API, `src/client` is the React UI (`fight.tsx` is Fight Night, `cast.ts` draws the characters).
 
 Fonts: Anton and Space Mono (SIL OFL), shipped through @fontsource.
 
@@ -51,6 +49,21 @@ Fonts: Anton and Space Mono (SIL OFL), shipped through @fontsource.
 
 Item photos are from Wikimedia Commons under their open licenses (CC0, public domain, CC BY, CC BY-SA). Cropped square and resized. Items without a photo use drawn art.
 
+- bunker-water-filter: [Neutral density filter demonstration.jpg](https://commons.wikimedia.org/wiki/File:Neutral_density_filter_demonstration.jpg) by Robert Emperley from Strasbourg, Alsace, France, CC BY-SA 2.0
+- car-auto-rickshaw: [Tuk-tuk taxi sidecar in Laos.jpg](https://commons.wikimedia.org/wiki/File:Tuk-tuk_taxi_sidecar_in_Laos.jpg) by Basile Morin, CC BY-SA 4.0
+- car-camper-van: [Camper van Volkswagen T2 in 2023.jpg](https://commons.wikimedia.org/wiki/File:Camper_van_Volkswagen_T2_in_2023.jpg) by JoachimKohler-HB, CC BY-SA 4.0
+- car-electric-sedan: [Zeekr 007 electric sedan 04.jpg](https://commons.wikimedia.org/wiki/File:Zeekr_007_electric_sedan_04.jpg) by Nuo Nuo cars, CC0
+- car-four-spare-tyres: [Stack of car tyres at Steamer Quay - geograph.org.uk - 6189086.jpg](https://commons.wikimedia.org/wiki/File:Stack_of_car_tyres_at_Steamer_Quay_-_geograph.org.uk_-_6189086.jpg) by John C, CC BY-SA 2.0
+- car-helicopter: [LAPD Bell 206 Jetranger.jpg](https://commons.wikimedia.org/wiki/File:LAPD_Bell_206_Jetranger.jpg) by Mfield - Matthew Field, http://www.photography.mattfield.com, CC BY 2.5
+- car-kick-scooter: [Ex scooter, Frankfurt am Main (LRM 20210815 134347).jpg](https://commons.wikimedia.org/wiki/File:Ex_scooter,_Frankfurt_am_Main_(LRM_20210815_134347).jpg) by Matti Blume, CC BY-SA 4.0
+- car-motorbike: [Five children on a motorcycle.jpg](https://commons.wikimedia.org/wiki/File:Five_children_on_a_motorcycle.jpg) by Basile Morin, CC BY-SA 4.0
+- car-pickup-truck: [Chevy Pickup 1956.jpg](https://commons.wikimedia.org/wiki/File:Chevy_Pickup_1956.jpg) by Palauenc05, CC BY-SA 4.0
+- car-reliable-hatchback: [Paris Motor Show 2018, Paris (1Y7A1960).jpg](https://commons.wikimedia.org/wiki/File:Paris_Motor_Show_2018,_Paris_(1Y7A1960).jpg) by Matti Blume, CC BY-SA 4.0
+- car-school-bus: [2026-03-27 D500-2061 Achim-Lammerts Bus-595-Rheinzabern.jpg](https://commons.wikimedia.org/wiki/File:2026-03-27_D500-2061_Achim-Lammerts_Bus-595-Rheinzabern.jpg) by Achim Lammerts (Syntaxys), CC BY-SA 4.0
+- car-speedboat: [Motorboat Ryds 435DL and cloud reflections in Sämstad harbor 3.jpg](https://commons.wikimedia.org/wiki/File:Motorboat_Ryds_435DL_and_cloud_reflections_in_S%C3%A4mstad_harbor_3.jpg) by W.carter, CC BY-SA 4.0
+- car-sports-coupe: [1959 Buckle Sports Coupe (20348154230).jpg](https://commons.wikimedia.org/wiki/File:1959_Buckle_Sports_Coupe_(20348154230).jpg) by Jeremy from Sydney, Australia, CC BY 2.0
+- car-tractor: [Tractor New Holland T6.165 plowing (Zadobrova, Ljubljana).jpg](https://commons.wikimedia.org/wiki/File:Tractor_New_Holland_T6.165_plowing_(Zadobrova,_Ljubljana).jpg) by Petar Milošević, CC BY-SA 4.0
+- car-used-police-car: [Swedish police car with lights on.jpg](https://commons.wikimedia.org/wiki/File:Swedish_police_car_with_lights_on.jpg) by ThibautRe, CC BY-SA 4.0
 - desk-cooling-pad: [Laptop cooler.JPG](https://commons.wikimedia.org/wiki/File:Laptop_cooler.JPG) by User:Littletung, CC BY-SA 3.0
 - desk-cup-warmer: [Atom Editor coffee mug, 2025-05-04.jpeg](https://commons.wikimedia.org/wiki/File:Atom_Editor_coffee_mug,_2025-05-04.jpeg) by Nylki, CC BY-SA 4.0
 - desk-desk-plant: [Modern workspace with a laptop, books, an apple, and a small potted plant on a bright desk.jpg](https://commons.wikimedia.org/wiki/File:Modern_workspace_with_a_laptop,_books,_an_apple,_and_a_small_potted_plant_on_a_bright_desk.jpg) by Shixart1985, CC BY 2.0
@@ -93,6 +106,19 @@ Item photos are from Wikimedia Commons under their open licenses (CC0, public do
 - meal-salmon: [Grilled plated salmon fillet (cropped).jpg](https://commons.wikimedia.org/wiki/File:Grilled_plated_salmon_fillet_(cropped).jpg) by DanaTentis, CC0
 - meal-steamed-rice: [Steamed rice in bowl 01.jpg](https://commons.wikimedia.org/wiki/File:Steamed_rice_in_bowl_01.jpg) by Anna Frodesiak, CC0
 - meal-tacos: [001 Tacos de carnitas, carne asada y al pastor.jpg](https://commons.wikimedia.org/wiki/File:001_Tacos_de_carnitas,_carne_asada_y_al_pastor.jpg) by Larry Miller, CC BY-SA 2.0
+- morning-cereal: [Cereal-Fruity-Pebbles.jpg](https://commons.wikimedia.org/wiki/File:Cereal-Fruity-Pebbles.jpg) by Evan-Amos, Public domain
+- morning-fresh-juice: [Orange juice 1 edit1.jpg](https://commons.wikimedia.org/wiki/File:Orange_juice_1_edit1.jpg) by Agency of the United States Department of Agriculture
+Edited, Public domain
+- morning-good-playlist: [Headphones 1.jpg](https://commons.wikimedia.org/wiki/File:Headphones_1.jpg) by No machine-readable author provided. PJ assumed (based on co, CC BY-SA 3.0
+- morning-hot-shower: [Country Shower in LO.jpg](https://commons.wikimedia.org/wiki/File:Country_Shower_in_LO.jpg) by Florstein (Telegram:WikiPhoto.Space), CC BY-SA 4.0
+- morning-pancake-breakfast: [Foodiesfeed.com pouring-honey-on-pancakes-with-walnuts.jpg](https://commons.wikimedia.org/wiki/File:Foodiesfeed.com_pouring-honey-on-pancakes-with-walnuts.jpg) by Mae Mu, CC0
+- morning-perfect-coffee: [A small cup of coffee.JPG](https://commons.wikimedia.org/wiki/File:A_small_cup_of_coffee.JPG) by Julius Schorzman, CC BY-SA 2.0
+- morning-quiet-reading: [Senior person reading a book indoors closeup.jpg](https://commons.wikimedia.org/wiki/File:Senior_person_reading_a_book_indoors_closeup.jpg) by Nenad Stojkovic, CC BY 4.0
+- morning-short-run: [Running with a baby jogger (jogging stroller).jpg](https://commons.wikimedia.org/wiki/File:Running_with_a_baby_jogger_(jogging_stroller).jpg) by Amaury Laporte, CC BY 2.0
+- morning-snooze-once: [Classic alarm clock 20180513.jpg](https://commons.wikimedia.org/wiki/File:Classic_alarm_clock_20180513.jpg) by Santeri Viinamäki, CC BY-SA 4.0
+- morning-sun-on-the-balcony: [Wooden table and chairs on a balcony over the Mekong at sunrise in Don Det Si Phan Don Laos.jpg](https://commons.wikimedia.org/wiki/File:Wooden_table_and_chairs_on_a_balcony_over_the_Mekong_at_sunrise_in_Don_Det_Si_Phan_Don_Laos.jpg) by Basile Morin, CC BY-SA 4.0
+- morning-ten-minutes-of-stretching: [Close-up of a woman stretching on a yoga mat.jpg](https://commons.wikimedia.org/wiki/File:Close-up_of_a_woman_stretching_on_a_yoga_mat.jpg) by Shixart1985, CC BY 2.0
+- morning-walk-with-the-dog: [Autumn Oak - Broadhall Way - Stevenage.jpg](https://commons.wikimedia.org/wiki/File:Autumn_Oak_-_Broadhall_Way_-_Stevenage.jpg) by Colin, CC BY-SA 3.0
 - pet-alligator: [Alligator mississippiensis 113744549.jpg](https://commons.wikimedia.org/wiki/File:Alligator_mississippiensis_113744549.jpg) by Zygy, CC0
 - pet-duck: [Male mallard duck 2.jpg](https://commons.wikimedia.org/wiki/File:Male_mallard_duck_2.jpg) by Acarpentier, CC BY 3.0
 - pet-fluffy-rabbit: [Lapin blanc.jpg](https://commons.wikimedia.org/wiki/File:Lapin_blanc.jpg) by Fabien1309, CC BY-SA 3.0
@@ -104,6 +130,7 @@ Item photos are from Wikimedia Commons under their open licenses (CC0, public do
 - pet-otter: [LutraCanadensis fullres.jpg](https://commons.wikimedia.org/wiki/File:LutraCanadensis_fullres.jpg) by Dmitry Azovtsev, CC BY-SA 3.0
 - pet-owl: [Eurasian eagle-owl (44088).jpg](https://commons.wikimedia.org/wiki/File:Eurasian_eagle-owl_(44088).jpg) by Rhododendrites, CC BY-SA 4.0
 - pet-pony: [IcelandicHorseInWinter.jpg](https://commons.wikimedia.org/wiki/File:IcelandicHorseInWinter.jpg) by Andreas Tille, CC BY-SA 3.0
+- pet-single-goldfish: [Fountain with goldfish in Jardí del Bisbe 03.jpg](https://commons.wikimedia.org/wiki/File:Fountain_with_goldfish_in_Jard%C3%AD_del_Bisbe_03.jpg) by Kritzolina, CC BY-SA 4.0
 - pet-talking-parrot: [Ara ararauna Luc Viatour.jpg](https://commons.wikimedia.org/wiki/File:Ara_ararauna_Luc_Viatour.jpg) by Luc Viatour, CC BY 2.0
 - pet-tortoise: [Tortoise portrait.JPG](https://commons.wikimedia.org/wiki/File:Tortoise_portrait.JPG) by Moise Nicu, CC BY 3.0
 - pizza-anchovies: [Anchovy closeup.jpg](https://commons.wikimedia.org/wiki/File:Anchovy_closeup.jpg) by unknown author, Public domain
@@ -114,7 +141,21 @@ Item photos are from Wikimedia Commons under their open licenses (CC0, public do
 - pizza-fresh-basil: [Basil leaves.jpg](https://commons.wikimedia.org/wiki/File:Basil_leaves.jpg) by Paul Goyette, CC BY-SA 2.0
 - pizza-hot-honey-drizzle: [Runny hunny.jpg](https://commons.wikimedia.org/wiki/File:Runny_hunny.jpg) by Scott Bauer, USDA ARS, Public domain
 - pizza-mushrooms: [Edible fungi in basket 2012 G1.jpg](https://commons.wikimedia.org/wiki/File:Edible_fungi_in_basket_2012_G1.jpg) by George Chernilevsky, Public domain
+- pizza-pepperoni: [Vegetarian Pizza.jpg](https://commons.wikimedia.org/wiki/File:Vegetarian_Pizza.jpg) by Petar Milošević, CC BY-SA 4.0
 - pizza-pineapple: [കൈതച്ചക്ക.jpg](https://commons.wikimedia.org/wiki/File:%E0%B4%95%E0%B5%88%E0%B4%A4%E0%B4%9A%E0%B5%8D%E0%B4%9A%E0%B4%95%E0%B5%8D%E0%B4%95.jpg) by Suniltg at Malayalam Wikipedia, CC BY 3.0
+- pizza-raw-kale: [KaleSlo1.jpg](https://commons.wikimedia.org/wiki/File:KaleSlo1.jpg) by Sl-Ziga, CC BY-SA 3.0
 - pizza-roasted-garlic: [Roasted garlic toast.jpg](https://commons.wikimedia.org/wiki/File:Roasted_garlic_toast.jpg) by Fumikas Sagisavas, CC0
 - pizza-san-marzano-sauce: [Fresh Tomato Sauce (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Fresh_Tomato_Sauce_(Unsplash).jpg) by Dennis Klein klein2, CC0
 - pizza-sweetcorn: [VegCorn.jpg](https://commons.wikimedia.org/wiki/File:VegCorn.jpg) by The original Uploader was wstoakLL at English Wikipedia, Public domain
+- wardrobe-cargo-shorts: [Cargo shorts.jpg](https://commons.wikimedia.org/wiki/File:Cargo_shorts.jpg) by Punker1999, CC0
+- wardrobe-comfy-white-sneakers: [Converse Jack Purcell sneakers on white canvas.jpg](https://commons.wikimedia.org/wiki/File:Converse_Jack_Purcell_sneakers_on_white_canvas.jpg) by Mizael Contreras, CC BY-SA 4.0
+- wardrobe-flip-flops: [Flip Flops on feet.jpg](https://commons.wikimedia.org/wiki/File:Flip_Flops_on_feet.jpg) by Dandro08, CC BY-SA 4.0
+- wardrobe-leather-jacket: [Black worn leather jacket detail 1.jpg](https://commons.wikimedia.org/wiki/File:Black_worn_leather_jacket_detail_1.jpg) by W.carter, CC0
+- wardrobe-lucky-cap: [Baseball cap.png](https://commons.wikimedia.org/wiki/File:Baseball_cap.png) by Original photograph by TexasRebelDerivative version by Renee, CC BY 4.0
+- wardrobe-perfect-fit-jeans: [Max Giesinger - 2021-09-12 - Mannheim - Sven Mandel - 1D X MK II - 0229 - B70I3683 (re-developed).jpg](https://commons.wikimedia.org/wiki/File:Max_Giesinger_-_2021-09-12_-_Mannheim_-_Sven_Mandel_-_1D_X_MK_II_-_0229_-_B70I3683_(re-developed).jpg) by Original:  Sven Mandel
+Derivative work:  Radomianin, CC BY-SA 4.0
+- wardrobe-plain-black-tee: [Yerevan armenia black t-shirt.webp](https://commons.wikimedia.org/wiki/File:Yerevan_armenia_black_t-shirt.webp) by Schwittshot, CC0
+- wardrobe-sunglasses: [2 الحداد.jpg](https://commons.wikimedia.org/wiki/File:2_%D8%A7%D9%84%D8%AD%D8%AF%D8%A7%D8%AF.jpg) by Sofiane mohammed amri, CC BY-SA 4.0
+- wardrobe-top-hat: [Constantin Hansen, Et selskab af danske kunstnere i Rom, 1837, KMS3236, SMK.jpg](https://commons.wikimedia.org/wiki/File:Constantin_Hansen,_Et_selskab_af_danske_kunstnere_i_Rom,_1837,_KMS3236,_SMK.jpg) by Constantin Hansen, CC0
+- wardrobe-tracksuit: [Tracksuit pants (AM 2017.66.26-15).jpg](https://commons.wikimedia.org/wiki/File:Tracksuit_pants_(AM_2017.66.26-15).jpg) by Adidas, CC BY 4.0
+- wardrobe-wool-scarf: [Dura-Europos archival photograph, YUAG negative number 1933'510c-a~01 -object-id-3285.jpg](https://commons.wikimedia.org/wiki/File:Dura-Europos_archival_photograph,_YUAG_negative_number_1933%27510c-a~01_-object-id-3285.jpg) by anonymous, CC0

@@ -155,7 +155,7 @@ export const SpreadScene = ({ seat, mode, base = 0, step = 120 }: { seat: Seat; 
       <Backdrop kind={kind} color={mode.color} />
       {!n && <text x="150" y="160" textAnchor="middle" fontFamily="Bangers, Impact, sans-serif" fontSize="20" fill="#111" opacity=".4">NOTHING YET</text>}
       {seat.picks.map((p, i) => {
-        const [x, y] = pos[i] ?? [150, 120];
+        const [x = 150, y = 120] = pos[i] ?? [150, 120];
         return (
           <g key={p.item.id} className="sc-in" style={{ animationDelay: `${base + i * step}ms`, transformOrigin: `${x}px ${y}px` }}>
             <ellipse cx={x} cy={y + 22} rx="22" ry="5" fill="#000" opacity=".3" />

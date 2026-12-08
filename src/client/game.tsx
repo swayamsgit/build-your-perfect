@@ -8,7 +8,6 @@ import type { InitResponse, Rival, SubmitResponse } from '../shared/api';
 import { getInit, postSubmit } from './api';
 import { initGame, type G } from './logic';
 import type { Meta } from './ui';
-import { PlainHome, PlainPlay, PlainResults, type UiMode } from './plain';
 import { FightHome, FightPlay, FightResults } from './fight';
 
 type View =
@@ -20,9 +19,6 @@ const App = () => {
   const [init, setInit] = useState<InitResponse | null>(null);
   const [view, setView] = useState<View>({ v: 'home' });
   const initRef = useRef<InitResponse | null>(null);
-  const [ui, setUi] = useState<UiMode>(() => { try { return localStorage.getItem('byp:ui') === 'plain' ? 'plain' : 'fight'; } catch { return 'fight'; } });
-  const setUiP = (u: UiMode) => { setUi(u); try { localStorage.setItem('byp:ui', u); } catch { /* ignore */ } };
-  useEffect(() => { document.documentElement.dataset.theme = ui === 'fight' ? 'fight' : 'c'; }, [ui]);
 
   useEffect(() => {
     getInit().then((i) => { setInit(i); initRef.current = i; }).catch(() => undefined);
@@ -99,9 +95,9 @@ const App = () => {
     document.documentElement.style.setProperty('--c', c);
   }, [modeOf, init]);
 
-  if (view.v === 'home') return (ui === 'fight' ? <FightHome init={init} onDaily={playDaily} onPractice={playPractice} ui={ui} setUi={setUiP} /> : <PlainHome init={init} onDaily={playDaily} onPractice={playPractice} ui={ui} setUi={setUiP} />);
-  const Play = ui === 'fight' ? FightPlay : PlainPlay;
-  const Results = ui === 'fight' ? FightResults : PlainResults;
+  if (view.v === 'home') return <FightHome init={init} onDaily={playDaily} onPractice={playPractice} />;
+  const Play = FightPlay;
+  const Results = FightResults;
   if (view.v === 'play')
     return (
       <Play

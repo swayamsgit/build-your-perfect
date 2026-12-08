@@ -9,7 +9,6 @@ import { reduce, TICK, type G } from './logic';
 import { Count, type Meta } from './ui';
 import { bust, CAST, glove, type CastId, type Mood } from './cast';
 import { sfx } from './sfx';
-import type { UiMode } from './plain';
 
 /* ---------------------------------------------------------------- bits */
 
@@ -62,12 +61,6 @@ export const Logo = ({ small = false }: { small?: boolean }) => (
   </svg>
 );
 
-const Toggle = ({ ui, setUi }: { ui: UiMode; setUi: (u: UiMode) => void }) => (
-  <div className="uitoggle">
-    <button className={ui === 'fight' ? 'on' : ''} onClick={() => setUi('fight')}>Fight Night</button>
-    <button className={ui === 'plain' ? 'on' : ''} onClick={() => setUi('plain')}>Plain</button>
-  </div>
-);
 
 const Sound = () => {
   const [m, setM] = useState(sfx.isMuted());
@@ -163,14 +156,19 @@ export const FightPlay = ({ start, onDone, label }: { start: G; onDone: (g: G) =
     return () => ro.disconnect();
   }, []);
 
+  const [amt, setAmt] = useState(1);
   useEffect(() => {
-    if (g.phase !== 'bidding') return;
-    const id = setTimeout(() => dispatch({ t: 'tick' }), g.price === 1 ? 1000 : TICK);
+    if (g.phase !== 'bidding' || g.turn !== 'rival') return;
+    const id = setTimeout(() => dispatch({ t: 'rival' }), g.holder === null ? 1100 : TICK);
     return () => clearTimeout(id);
-  }, [g.phase, g.price, g.key]);
+  }, [g.phase, g.turn, g.price, g.key]);
 
   useEffect(() => {
-    if (g.phase === 'bidding' && g.price > 1) sfx.punch(g.price);
+    setAmt(Math.min(g.youCap, g.price + 1));
+  }, [g.price, g.key, g.youCap]);
+
+  useEffect(() => {
+    if (g.phase === 'bidding' && g.price > 0) sfx.punch(g.price);
   }, [g.phase, g.price]);
 
   useEffect(() => {
@@ -189,7 +187,9 @@ export const FightPlay = ({ start, onDone, label }: { start: G; onDone: (g: G) =
   }, [g, onDone]);
 
   const p = g.price;
-  const youIn = g.youIn && p <= g.youCap && g.phase === 'bidding';
+  const myTurn = g.phase === 'bidding' && g.turn === 'you';
+  const canRaise = myTurn && g.youCap > g.price;
+  const open = g.holder === null;
   const sold = g.phase === 'sold';
   const w = g.outcome?.who ?? null;
   const tier = tierOf(item.score);
@@ -212,24 +212,25 @@ export const FightPlay = ({ start, onDone, label }: { start: G; onDone: (g: G) =
   const rl = LINES[rid as 'kyle'];
   let gavelSay: string;
   if (sold) gavelSay = w === 'you' ? pick(LINES.gavel.soldYou, seed) : w === 'rival' ? pick(LINES.gavel.soldRival, seed) : LINES.gavel.none[0];
-  else if (p <= 1) gavelSay = `Lot ${g.round + 1}: ${item.name}!`;
+  else if (open) gavelSay = g.turn === 'you' ? `Lot ${g.round + 1}: ${item.name}! Who opens?` : `Lot ${g.round + 1}: ${item.name}!`;
   else gavelSay = fill(pick(LINES.gavel.bid, seed), p);
   let rivSay: string;
   if (sold) rivSay = w === 'you' ? pick(rl.drop, seed) : w === 'rival' ? pick(rl.win, seed) : '...';
-  else rivSay = p <= 1 ? (rid === 'sniper' ? '...' : 'Bring it.') : pick(rl.bid, seed + (p >> 1));
+  else rivSay = open ? (g.turn === 'rival' ? '...' : rid === 'sniper' ? '...' : 'Bring it.') : g.holder === 'you' && g.turn === 'rival' ? '...' : pick(rl.bid, seed + (p >> 1));
   const youSay = sold ? (w === 'you' ? pick(LINES.you.win, seed) : w === 'rival' ? pick(LINES.you.lose, seed) : '') : '';
 
-  const side = p % 2 === 0 ? 'riv' : 'you';
-  const fxw = ['POW!', 'BAM!', 'WHAP!', 'THWACK!', 'KAPOW!'][p % 5]!;
+  const side = g.holder === 'you' ? 'you' : 'riv';
+  const fxw = g.holder === 'rival' && g.lastRaise >= 2 ? 'SMASH!' : ['POW!', 'BAM!', 'WHAP!', 'THWACK!', 'KAPOW!'][p % 5]!;
   const loserSide = w === 'you' ? 'riv' : w === 'rival' ? 'you' : null;
   const strain = !sold ? Math.max(0, Math.min(1, (p - 1) / 5)) : 0;
   const shown = sold && w ? g.outcome!.price : p;
+  const thinking = g.phase === 'bidding' && g.turn === 'rival';
   const revealWho = w === 'you' ? 'you' : 'riv';
 
   const foot = sold
-    ? w === 'you' ? `${rname.toUpperCase()} THREW IN THE TOWEL AT $${g.outcome!.price + 1} · YOU PAY $${g.outcome!.price}`
-      : w === 'rival' ? `YOU THREW IN THE TOWEL AT $${g.outcome!.price + 1} · ${rname.toUpperCase()} PAYS $${g.outcome!.price}` : 'NO TAKERS'
-    : first ? 'PRICE CLIMBS $1 A BELL · TAP THE TOWEL TO DROP OUT · LAST ONE IN PAYS WHAT THE OTHER QUIT AT' : `TIER ${tier} · REAL SCORE STAYS HIDDEN TILL THE FINAL BELL`;
+    ? w === 'you' ? `${rname.toUpperCase()} THREW IN THE TOWEL · YOU TAKE IT FOR $${g.outcome!.price}`
+      : w === 'rival' ? `YOU THREW IN THE TOWEL · ${rname.toUpperCase()} TAKES IT FOR $${g.outcome!.price}` : 'NO TAKERS'
+    : first && open ? 'OPEN AT ANY PRICE · OUT-RAISE THEM OR THROW IN THE TOWEL · TOP BID WINS AND PAYS IT' : `TIER ${tier} · REAL SCORE STAYS HIDDEN TILL THE FINAL BELL`;
 
   return (
     <div className="f-app">
@@ -254,18 +255,18 @@ export const FightPlay = ({ start, onDone, label }: { start: G; onDone: (g: G) =
             <div className="f-ref"><Face id="gavel" mood={sold ? 'smug' : p >= 2 ? 'shout' : 'idle'} look={{ x: 0, y: 0.4 }} /></div>
             <div className="f-placard" key={'pl' + p + sold}>${shown}</div>
 
-            <div className={`f-fighter you ${!sold ? `bob s${Math.round(strain * 4)}` : ''} ${!sold && p > 1 && side === 'you' ? 'jab' : ''} ${loserSide === 'you' ? 'down' : ''} ${w === 'you' ? 'cheer' : ''}`} key={'fy' + (sold ? 's' : p)} style={{ ['--bc' as string]: CAST.you.cl }}>
+            <div className={`f-fighter you ${!sold ? `bob s${Math.round(strain * 4)}` : ''} ${!sold && p > 0 && side === 'you' ? 'jab' : ''} ${loserSide === 'you' ? 'down' : ''} ${w === 'you' ? 'cheer' : ''}`} key={'fy' + (sold ? 's' : p)} style={{ ['--bc' as string]: CAST.you.cl }}>
               <Face id="you" mood={ym} look={{ x: 0.7, y: 0 }} />
             </div>
-            <div className={`f-fighter riv ${!sold ? `bob s${Math.round(strain * 4)}` : ''} ${!sold && p > 1 && side === 'riv' ? 'jab' : ''} ${loserSide === 'riv' ? 'down' : ''} ${w === 'rival' ? 'cheer' : ''}`} key={'fr' + (sold ? 's' : p)} style={{ ['--bc' as string]: CAST[rid].cl }}>
+            <div className={`f-fighter riv ${!sold ? `bob s${Math.round(strain * 4)}` : ''} ${!sold && p > 0 && side === 'riv' ? 'jab' : ''} ${loserSide === 'riv' ? 'down' : ''} ${w === 'rival' ? 'cheer' : ''}`} key={'fr' + (sold ? 's' : p)} style={{ ['--bc' as string]: CAST[rid].cl }}>
               <Face id={rid} mood={rm} look={{ x: -0.7, y: 0 }} />
             </div>
-            <Glove color={CAST.you.glove} cls={`gy1 ${!sold && p > 1 && side === 'you' ? 'jabg' : ''} ${loserSide === 'you' ? 'dn' : ''}`} />
-            <Glove color={CAST.you.glove} cls={`gy2 ${!sold && p > 1 && side === 'you' ? 'jabg2' : ''} ${loserSide === 'you' ? 'dn' : ''}`} />
-            <Glove color={CAST[rid].glove} cls={`gr1 ${!sold && p > 1 && side === 'riv' ? 'jabg' : ''} ${loserSide === 'riv' ? 'dn' : ''}`} />
-            <Glove color={CAST[rid].glove} cls={`gr2 ${!sold && p > 1 && side === 'riv' ? 'jabg2' : ''} ${loserSide === 'riv' ? 'dn' : ''}`} />
+            <Glove color={CAST.you.glove} cls={`gy1 ${!sold && p > 0 && side === 'you' ? 'jabg' : ''} ${loserSide === 'you' ? 'dn' : ''}`} />
+            <Glove color={CAST.you.glove} cls={`gy2 ${!sold && p > 0 && side === 'you' ? 'jabg2' : ''} ${loserSide === 'you' ? 'dn' : ''}`} />
+            <Glove color={CAST[rid].glove} cls={`gr1 ${!sold && p > 0 && side === 'riv' ? 'jabg' : ''} ${loserSide === 'riv' ? 'dn' : ''}`} />
+            <Glove color={CAST[rid].glove} cls={`gr2 ${!sold && p > 0 && side === 'riv' ? 'jabg2' : ''} ${loserSide === 'riv' ? 'dn' : ''}`} />
 
-            {!sold && p > 1 && <div className={`f-fx ${side}`} key={'fx' + p}>{fxw}</div>}
+            {!sold && p > 0 && <div className={`f-fx ${side}`} key={'fx' + p}>{fxw}</div>}
             {sold && <div className="f-fx bell" key={'bell' + g.round}>DING DING!</div>}
             {sold && loserSide && <div className={`f-towel ${loserSide}`} key={'tw' + g.round}>🏳️</div>}
             {sold && w && (
@@ -290,10 +291,28 @@ export const FightPlay = ({ start, onDone, label }: { start: G; onDone: (g: G) =
       </div>
       <Shelf seat={g.you} mode={g.setup.mode} label="Your shelf" justRound={sold && w === 'you' ? g.round : undefined} />
       <Shelf seat={g.rival} mode={g.setup.mode} label={short(rname, 14)} mini justRound={sold && w === 'rival' ? g.round : undefined} />
-      <button className="f-drop" disabled={!youIn} onClick={() => { sfx.tap(); dispatch({ t: 'drop' }); }}>
-        <span>{youIn ? 'Throw in the towel' : sold ? '…' : seatLeft(g.you) < 1 ? "You're broke" : 'Hand full'}</span>
+      <div className={`f-bidbar ${myTurn ? 'my' : ''}`}>
+        {myTurn && g.youCap >= 1 && canRaise ? (
+          <>
+            <div className="row">
+              <button className="step" onClick={() => setAmt((a) => Math.max(g.price + 1, a - 1))} aria-label="Lower bid">−</button>
+              <div className="amt">${amt}</div>
+              <button className="step" onClick={() => setAmt((a) => Math.min(g.youCap, a + 1))} aria-label="Raise bid">+</button>
+              <button className="go" onClick={() => { sfx.tap(); dispatch({ t: 'bid', amt }); }}>{open ? 'OPEN' : amt === g.price + 1 ? 'RAISE $1' : 'RAISE TO $' + amt}</button>
+            </div>
+            <div className="row chips">
+              {[1, 2, 3, 5].filter((k) => g.price + k <= g.youCap).map((k) => <button key={k} className={amt === g.price + k ? 'on' : ''} onClick={() => setAmt(g.price + k)}>+${k}</button>)}
+              <button className={amt === g.youCap ? 'on' : ''} onClick={() => setAmt(g.youCap)}>ALL IN ${g.youCap}</button>
+              <button className="towel" onClick={() => { sfx.tap(); dispatch({ t: 'fold' }); }}>{open ? 'PASS' : '🏳️ GIVE UP'}</button>
+            </div>
+          </>
+        ) : myTurn ? (
+          <div className="row"><div className="msg">{g.youCap < 1 ? (seatLeft(g.you) < 1 ? "You're broke." : 'Hand full.') : 'Out of budget for a raise.'}</div><button className="towel big" onClick={() => { sfx.tap(); dispatch({ t: 'fold' }); }}>{open ? 'PASS' : '🏳️ GIVE UP'}</button></div>
+        ) : (
+          <div className="row"><div className="msg">{sold ? '…' : thinking ? `${short(rname, 14)} is thinking…` : '…'}</div></div>
+        )}
         <small>{label}</small>
-      </button>
+      </div>
     </div>
   );
 };
@@ -394,7 +413,7 @@ export const FightResults = ({ g, meta, onHome, onAgain }: { g: G; meta: Meta; o
 
 /* ---------------------------------------------------------------- home */
 
-export const FightHome = ({ init, onDaily, onPractice, ui, setUi }: { init: InitResponse | null; onDaily: () => void; onPractice: (m: Mode) => void; ui: UiMode; setUi: (u: UiMode) => void }) => {
+export const FightHome = ({ init, onDaily, onPractice }: { init: InitResponse | null; onDaily: () => void; onPractice: (m: Mode) => void }) => {
   const date = init?.date ?? todayKey();
   const mode = dailyModeFor(date);
   const rv = init?.rival;
@@ -402,7 +421,7 @@ export const FightHome = ({ init, onDaily, onPractice, ui, setUi }: { init: Init
   return (
     <div className="f-app">
       <div className="f-home">
-        <div className="f-bar"><Toggle ui={ui} setUi={setUi} /><Sound /></div>
+        <div className="f-bar"><Sound /></div>
         <Logo />
         <div className="f-bill">
           <div className="ribbon">TONIGHT'S MAIN EVENT</div>

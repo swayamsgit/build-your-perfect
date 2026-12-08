@@ -248,3 +248,18 @@ html[data-theme='c'] .uitoggle { margin: 0 0 8px; border-color: #111; }
 .f-disp .it .e .pic { width: 34px; height: 34px; border-radius: 5px; }
 .f-belt-i .pic { width: 44px; height: 44px; border-radius: 8px; margin: 0 auto; }
 .f-reveal .em .pic { width: 118px; height: 118px; border-radius: 12px; border-width: 3px; margin: 0 auto; box-shadow: 0 6px 0 rgba(0,0,0,.25); }
+
+.f-bidbar { background: #1b1440; border: 4px solid #111; border-radius: 12px; box-shadow: 0 5px 0 #111; padding: 8px; display: flex; flex-direction: column; gap: 7px; min-height: 56px; justify-content: center; }
+.f-bidbar.my { background: #2a1d63; }
+.f-bidbar .row { display: flex; gap: 6px; align-items: stretch; }
+.f-bidbar .amt { flex: 0 0 64px; background: #111; color: #ffd23f; border-radius: 8px; font: 400 26px/1 var(--disp); display: flex; align-items: center; justify-content: center; }
+.f-bidbar button { border: 3px solid #111; border-radius: 8px; font: 400 14px/1 var(--disp); text-transform: uppercase; padding: 8px 6px; background: #efe6ff; color: #111; box-shadow: 0 3px 0 #111; }
+.f-bidbar button:active { transform: translateY(2px); box-shadow: 0 1px 0 #111; }
+.f-bidbar .step { flex: 0 0 40px; font-size: 22px; padding: 0; }
+.f-bidbar .go { flex: 1; background: #ffd23f; font-size: 17px; }
+.f-bidbar .chips button { flex: 1; font-size: 12px; padding: 7px 2px; }
+.f-bidbar .chips button.on { background: #ffd23f; }
+.f-bidbar .chips .towel, .f-bidbar .towel { background: var(--red); color: #fff; }
+.f-bidbar .towel.big { flex: 1; font-size: 18px; padding: 12px; }
+.f-bidbar .msg { flex: 1; color: #cfc6ff; font: 700 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; display: flex; align-items: center; justify-content: center; padding: 8px; }
+.f-bidbar > small { font: 700 9px var(--mono); letter-spacing: .12em; color: #8c82c4; text-align: center; }

@@ -263,6 +263,12 @@
   "author": "George Chernilevsky",
   "url": "https://commons.wikimedia.org/wiki/File:Edible_fungi_in_basket_2012_G1.jpg"
  },
+ "pizza-pepperoni": {
+  "title": "File:Vegetarian Pizza.jpg",
+  "lic": "CC BY-SA 4.0",
+  "author": "Petar Milo\u0161evi\u0107",
+  "url": "https://commons.wikimedia.org/wiki/File:Vegetarian_Pizza.jpg"
+ },
  "pizza-fresh-basil": {
   "title": "File:Basil leaves.jpg",
   "lic": "CC BY-SA 2.0",
@@ -316,6 +322,12 @@
   "lic": "CC0",
   "author": "Dennis Klein klein2",
   "url": "https://commons.wikimedia.org/wiki/File:Fresh_Tomato_Sauce_(Unsplash).jpg"
+ },
+ "pizza-raw-kale": {
+  "title": "File:KaleSlo1.jpg",
+  "lic": "CC BY-SA 3.0",
+  "author": "Sl-Ziga",
+  "url": "https://commons.wikimedia.org/wiki/File:KaleSlo1.jpg"
  },
  "pizza-hot-honey-drizzle": {
   "title": "File:Runny hunny.jpg",
@@ -389,6 +401,12 @@
   "author": "Acarpentier",
   "url": "https://commons.wikimedia.org/wiki/File:Male_mallard_duck_2.jpg"
  },
+ "pet-single-goldfish": {
+  "title": "File:Fountain with goldfish in Jard\u00ed del Bisbe 03.jpg",
+  "lic": "CC BY-SA 4.0",
+  "author": "Kritzolina",
+  "url": "https://commons.wikimedia.org/wiki/File:Fountain_with_goldfish_in_Jard%C3%AD_del_Bisbe_03.jpg"
+ },
  "pet-otter": {
   "title": "File:LutraCanadensis fullres.jpg",
   "lic": "CC BY-SA 3.0",
@@ -400,5 +418,233 @@
   "lic": "CC0",
   "author": "Zygy",
   "url": "https://commons.wikimedia.org/wiki/File:Alligator_mississippiensis_113744549.jpg"
+ },
+ "car-sports-coupe": {
+  "title": "File:1959 Buckle Sports Coupe (20348154230).jpg",
+  "lic": "CC BY 2.0",
+  "author": "Jeremy from Sydney, Australia",
+  "url": "https://commons.wikimedia.org/wiki/File:1959_Buckle_Sports_Coupe_(20348154230).jpg"
+ },
+ "car-reliable-hatchback": {
+  "title": "File:Paris Motor Show 2018, Paris (1Y7A1960).jpg",
+  "lic": "CC BY-SA 4.0",
+  "author": "Matti Blume",
+  "url": "https://commons.wikimedia.org/wiki/File:Paris_Motor_Show_2018,_Paris_(1Y7A1960).jpg"
+ },
+ "car-pickup-truck": {
+  "title": "File:Chevy Pickup 1956.jpg",
+  "lic": "CC BY-SA 4.0",
+  "author": "Palauenc05",
+  "url": "https://commons.wikimedia.org/wiki/File:Chevy_Pickup_1956.jpg"
+ },
+ "car-camper-van": {
+  "title": "File:Camper van Volkswagen T2 in 2023.jpg",
+  "lic": "CC BY-SA 4.0",
+  "author": "JoachimKohler-HB",
+  "url": "https://commons.wikimedia.org/wiki/File:Camper_van_Volkswagen_T2_in_2023.jpg"
+ },
+ "car-electric-sedan": {
+  "title": "File:Zeekr 007 electric sedan 04.jpg",
+  "lic": "CC0",
+  "author": "Nuo Nuo cars",
+  "url": "https://commons.wikimedia.org/wiki/File:Zeekr_007_electric_sedan_04.jpg"
+ },
+ "car-motorbike": {
+  "title": "File:Five children on a motorcycle.jpg",
+  "lic": "CC BY-SA 4.0",
+  "author": "Basile Morin",
+  "url": "https://commons.wikimedia.org/wiki/File:Five_children_on_a_motorcycle.jpg"
+ },
+ "car-school-bus": {
+  "title": "File:2026-03-27 D500-2061 Achim-Lammerts Bus-595-Rheinzabern.jpg",
+  "lic": "CC BY-SA 4.0",
+  "author": "Achim Lammerts (Syntaxys)",
+  "url": "https://commons.wikimedia.org/wiki/File:2026-03-27_D500-2061_Achim-Lammerts_Bus-595-Rheinzabern.jpg"
+ },
+ "car-auto-rickshaw": {
+  "title": "File:Tuk-tuk taxi sidecar in Laos.jpg",
+  "lic": "CC BY-SA 4.0",
+  "author": "Basile Morin",
+  "url": "https://commons.wikimedia.org/wiki/File:Tuk-tuk_taxi_sidecar_in_Laos.jpg"
+ },
+ "car-tractor": {
+  "title": "File:Tractor New Holland T6.165 plowing (Zadobrova, Ljubljana).jpg",
+  "lic": "CC BY-SA 4.0",
+  "author": "Petar Milo\u0161evi\u0107",
+  "url": "https://commons.wikimedia.org/wiki/File:Tractor_New_Holland_T6.165_plowing_(Zadobrova,_Ljubljana).jpg"
+ },
+ "car-kick-scooter": {
+  "title": "File:Ex scooter, Frankfurt am Main (LRM 20210815 134347).jpg",
+  "lic": "CC BY-SA 4.0",
+  "author": "Matti Blume",
+  "url": "https://commons.wikimedia.org/wiki/File:Ex_scooter,_Frankfurt_am_Main_(LRM_20210815_134347).jpg"
+ },
+ "car-used-police-car": {
+  "title": "File:Swedish police car with lights on.jpg",
+  "lic": "CC BY-SA 4.0",
+  "author": "ThibautRe",
+  "url": "https://commons.wikimedia.org/wiki/File:Swedish_police_car_with_lights_on.jpg"
+ },
+ "car-speedboat": {
+  "title": "File:Motorboat Ryds 435DL and cloud reflections in S\u00e4mstad harbor 3.jpg",
+  "lic": "CC BY-SA 4.0",
+  "author": "W.carter",
+  "url": "https://commons.wikimedia.org/wiki/File:Motorboat_Ryds_435DL_and_cloud_reflections_in_S%C3%A4mstad_harbor_3.jpg"
+ },
+ "car-helicopter": {
+  "title": "File:LAPD Bell 206 Jetranger.jpg",
+  "lic": "CC BY 2.5",
+  "author": "Mfield - Matthew Field, http://www.photography.mattfield.com",
+  "url": "https://commons.wikimedia.org/wiki/File:LAPD_Bell_206_Jetranger.jpg"
+ },
+ "car-four-spare-tyres": {
+  "title": "File:Stack of car tyres at Steamer Quay - geograph.org.uk - 6189086.jpg",
+  "lic": "CC BY-SA 2.0",
+  "author": "John C",
+  "url": "https://commons.wikimedia.org/wiki/File:Stack_of_car_tyres_at_Steamer_Quay_-_geograph.org.uk_-_6189086.jpg"
+ },
+ "wardrobe-perfect-fit-jeans": {
+  "title": "File:Max Giesinger - 2021-09-12 - Mannheim - Sven Mandel - 1D X MK II - 0229 - B70I3683 (re-developed).jpg",
+  "lic": "CC BY-SA 4.0",
+  "author": "Original:  Sven Mandel\nDerivative work:  Radomianin",
+  "url": "https://commons.wikimedia.org/wiki/File:Max_Giesinger_-_2021-09-12_-_Mannheim_-_Sven_Mandel_-_1D_X_MK_II_-_0229_-_B70I3683_(re-developed).jpg"
+ },
+ "wardrobe-leather-jacket": {
+  "title": "File:Black worn leather jacket detail 1.jpg",
+  "lic": "CC0",
+  "author": "W.carter",
+  "url": "https://commons.wikimedia.org/wiki/File:Black_worn_leather_jacket_detail_1.jpg"
+ },
+ "wardrobe-comfy-white-sneakers": {
+  "title": "File:Converse Jack Purcell sneakers on white canvas.jpg",
+  "lic": "CC BY-SA 4.0",
+  "author": "Mizael Contreras",
+  "url": "https://commons.wikimedia.org/wiki/File:Converse_Jack_Purcell_sneakers_on_white_canvas.jpg"
+ },
+ "wardrobe-wool-scarf": {
+  "title": "File:Dura-Europos archival photograph, YUAG negative number 1933'510c-a~01 -object-id-3285.jpg",
+  "lic": "CC0",
+  "author": "anonymous",
+  "url": "https://commons.wikimedia.org/wiki/File:Dura-Europos_archival_photograph,_YUAG_negative_number_1933%27510c-a~01_-object-id-3285.jpg"
+ },
+ "wardrobe-cargo-shorts": {
+  "title": "File:Cargo shorts.jpg",
+  "lic": "CC0",
+  "author": "Punker1999",
+  "url": "https://commons.wikimedia.org/wiki/File:Cargo_shorts.jpg"
+ },
+ "wardrobe-sunglasses": {
+  "title": "File:2 \u0627\u0644\u062d\u062f\u0627\u062f.jpg",
+  "lic": "CC BY-SA 4.0",
+  "author": "Sofiane mohammed amri",
+  "url": "https://commons.wikimedia.org/wiki/File:2_%D8%A7%D9%84%D8%AD%D8%AF%D8%A7%D8%AF.jpg"
+ },
+ "wardrobe-top-hat": {
+  "title": "File:Constantin Hansen, Et selskab af danske kunstnere i Rom, 1837, KMS3236, SMK.jpg",
+  "lic": "CC0",
+  "author": "Constantin Hansen",
+  "url": "https://commons.wikimedia.org/wiki/File:Constantin_Hansen,_Et_selskab_af_danske_kunstnere_i_Rom,_1837,_KMS3236,_SMK.jpg"
+ },
+ "wardrobe-plain-black-tee": {
+  "title": "File:Yerevan armenia black t-shirt.webp",
+  "lic": "CC0",
+  "author": "Schwittshot",
+  "url": "https://commons.wikimedia.org/wiki/File:Yerevan_armenia_black_t-shirt.webp"
+ },
+ "wardrobe-tracksuit": {
+  "title": "File:Tracksuit pants (AM 2017.66.26-15).jpg",
+  "lic": "CC BY 4.0",
+  "author": "Adidas",
+  "url": "https://commons.wikimedia.org/wiki/File:Tracksuit_pants_(AM_2017.66.26-15).jpg"
+ },
+ "wardrobe-flip-flops": {
+  "title": "File:Flip Flops on feet.jpg",
+  "lic": "CC BY-SA 4.0",
+  "author": "Dandro08",
+  "url": "https://commons.wikimedia.org/wiki/File:Flip_Flops_on_feet.jpg"
+ },
+ "wardrobe-lucky-cap": {
+  "title": "File:Baseball cap.png",
+  "lic": "CC BY 4.0",
+  "author": "Original photograph by TexasRebelDerivative version by Renee",
+  "url": "https://commons.wikimedia.org/wiki/File:Baseball_cap.png"
+ },
+ "morning-perfect-coffee": {
+  "title": "File:A small cup of coffee.JPG",
+  "lic": "CC BY-SA 2.0",
+  "author": "Julius Schorzman",
+  "url": "https://commons.wikimedia.org/wiki/File:A_small_cup_of_coffee.JPG"
+ },
+ "morning-hot-shower": {
+  "title": "File:Country Shower in LO.jpg",
+  "lic": "CC BY-SA 4.0",
+  "author": "Florstein (Telegram:WikiPhoto.Space)",
+  "url": "https://commons.wikimedia.org/wiki/File:Country_Shower_in_LO.jpg"
+ },
+ "morning-short-run": {
+  "title": "File:Running with a baby jogger (jogging stroller).jpg",
+  "lic": "CC BY 2.0",
+  "author": "Amaury Laporte",
+  "url": "https://commons.wikimedia.org/wiki/File:Running_with_a_baby_jogger_(jogging_stroller).jpg"
+ },
+ "morning-quiet-reading": {
+  "title": "File:Senior person reading a book indoors closeup.jpg",
+  "lic": "CC BY 4.0",
+  "author": "Nenad Stojkovic",
+  "url": "https://commons.wikimedia.org/wiki/File:Senior_person_reading_a_book_indoors_closeup.jpg"
+ },
+ "morning-pancake-breakfast": {
+  "title": "File:Foodiesfeed.com pouring-honey-on-pancakes-with-walnuts.jpg",
+  "lic": "CC0",
+  "author": "Mae Mu",
+  "url": "https://commons.wikimedia.org/wiki/File:Foodiesfeed.com_pouring-honey-on-pancakes-with-walnuts.jpg"
+ },
+ "morning-ten-minutes-of-stretching": {
+  "title": "File:Close-up of a woman stretching on a yoga mat.jpg",
+  "lic": "CC BY 2.0",
+  "author": "Shixart1985",
+  "url": "https://commons.wikimedia.org/wiki/File:Close-up_of_a_woman_stretching_on_a_yoga_mat.jpg"
+ },
+ "morning-good-playlist": {
+  "title": "File:Headphones 1.jpg",
+  "lic": "CC BY-SA 3.0",
+  "author": "No machine-readable author provided. PJ assumed (based on co",
+  "url": "https://commons.wikimedia.org/wiki/File:Headphones_1.jpg"
+ },
+ "morning-sun-on-the-balcony": {
+  "title": "File:Wooden table and chairs on a balcony over the Mekong at sunrise in Don Det Si Phan Don Laos.jpg",
+  "lic": "CC BY-SA 4.0",
+  "author": "Basile Morin",
+  "url": "https://commons.wikimedia.org/wiki/File:Wooden_table_and_chairs_on_a_balcony_over_the_Mekong_at_sunrise_in_Don_Det_Si_Phan_Don_Laos.jpg"
+ },
+ "morning-walk-with-the-dog": {
+  "title": "File:Autumn Oak - Broadhall Way - Stevenage.jpg",
+  "lic": "CC BY-SA 3.0",
+  "author": "Colin",
+  "url": "https://commons.wikimedia.org/wiki/File:Autumn_Oak_-_Broadhall_Way_-_Stevenage.jpg"
+ },
+ "morning-cereal": {
+  "title": "File:Cereal-Fruity-Pebbles.jpg",
+  "lic": "Public domain",
+  "author": "Evan-Amos",
+  "url": "https://commons.wikimedia.org/wiki/File:Cereal-Fruity-Pebbles.jpg"
+ },
+ "morning-fresh-juice": {
+  "title": "File:Orange juice 1 edit1.jpg",
+  "lic": "Public domain",
+  "author": "Agency of the United States Department of Agriculture\nEdited",
+  "url": "https://commons.wikimedia.org/wiki/File:Orange_juice_1_edit1.jpg"
+ },
+ "morning-snooze-once": {
+  "title": "File:Classic alarm clock 20180513.jpg",
+  "lic": "CC BY-SA 4.0",
+  "author": "Santeri Viinam\u00e4ki",
+  "url": "https://commons.wikimedia.org/wiki/File:Classic_alarm_clock_20180513.jpg"
+ },
+ "bunker-water-filter": {
+  "title": "File:Neutral density filter demonstration.jpg",
+  "lic": "CC BY-SA 2.0",
+  "author": "Robert Emperley from Strasbourg, Alsace, France",
+  "url": "https://commons.wikimedia.org/wiki/File:Neutral_density_filter_demonstration.jpg"
  }
 }
