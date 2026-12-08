@@ -5,7 +5,7 @@ import { DEFAULT, nearestPreset, sanitize } from '../../shared/theme';
 export const theme = new Hono();
 
 const MODELS = ['gemini-3.5-flash-lite', 'gemini-3.5-flash'];
-const DAILY = 6;
+const DAILY = 10;
 const BLOCK = /(nazi|hitler|swastika|porn|nsfw|sex|nude|rape|kill yourself|slur|n[i1]gg|fag)/i;
 
 const SYS = `You design a visual theme for a mobile auction game called Build Your Perfect. The player gives a short theme idea (a movie, a vibe, a place). Reply with ONE JSON object only.
@@ -68,6 +68,7 @@ theme.post('/generate', async (c) => {
     try {
       const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
         method: 'POST',
+        signal: AbortSignal.timeout(12000),
         headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: SYS }] },
@@ -85,5 +86,6 @@ theme.post('/generate', async (c) => {
       return c.json({ ok: true, theme: t, source: 'ai' });
     } catch { /* try next */ }
   }
+  await redis.incrBy(rk, -1).catch(() => undefined);
   return c.json({ ok: true, theme: nearestPreset(prompt), source: 'preset', message: 'The designer is busy. Used the closest built-in look.' });
 });
