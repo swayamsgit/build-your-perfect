@@ -55,7 +55,7 @@ export const ThemeStudio = ({ theme, onChange, onBack }: { theme: Theme; onChang
     setBusy(true); setMsg('Designing your theme…');
     try {
       const r = await themeGenerate(p);
-      if (r.theme) { onChange(sanitize(r.theme, theme)); setMsg(r.message ?? (r.source === 'ai' ? 'Done. Your theme is saved.' : 'Used the closest built-in look.')); }
+      if (r.theme) { onChange(sanitize(r.theme, theme)); setMsg(r.message ?? (r.source === 'ai' || r.source === 'cache' ? 'Done. Your theme is saved.' : 'Used the closest built-in look.')); }
       else setMsg(r.message ?? 'Could not make that one. Try different words.');
     } catch { setMsg('Could not reach the designer. Try a preset below.'); }
     setBusy(false);

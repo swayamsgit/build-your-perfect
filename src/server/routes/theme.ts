@@ -51,7 +51,7 @@ theme.post('/generate', async (c) => {
   if (prompt.length < 3) return c.json({ ok: false, message: 'Type a few words first.' });
   if (BLOCK.test(prompt)) return c.json({ ok: false, message: 'Pick something a bit friendlier.' });
 
-  const ck = `theme:c:${hash(prompt.toLowerCase())}`;
+  const ck = `theme:c2:${hash(prompt.toLowerCase())}`;
   const cached = await redis.get(ck).catch(() => undefined);
   if (cached) return c.json({ ok: true, theme: JSON.parse(cached), source: 'cache' });
 
