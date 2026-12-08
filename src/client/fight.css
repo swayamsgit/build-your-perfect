@@ -360,3 +360,4 @@ html[data-theme='c'] .today .tg { position: relative; z-index: 1; max-width: 62%
 }
 @media (min-width: 900px) and (min-height: 520px) { .f-app:has(.th-studio) .hl .th-tag { display: none; } .f-app:has(.th-studio) .hl .f-logo { height: clamp(56px, 11vh, 96px); } .f-app:has(.th-studio) .hr .f-cast .c .bust { max-width: 52px; } }
 .f-res .rl > *, .f-res .rm > *, .f-res .rr > * { flex-shrink: 0; }
+@media (min-width: 900px) and (min-height: 520px) { .f-app:has(.th-studio) .hl .f-logo { display: none; } .f-app:has(.th-studio) .hl { justify-content: start; } }
